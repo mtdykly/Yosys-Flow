@@ -39,6 +39,8 @@ class Budget:
         self.used=0.0;self.started=None;self.phase=None;self.stages=[]
 
     def block(self,code,**detail):
+        if hasattr(self,'last_missing_relation'):
+            detail.setdefault('missing_relation',self.last_missing_relation)
         raise EvidenceBlocked(code,{'missing_evidence_stage':self.phase or 'region_selection',
             'budget_seconds':self.seconds,'node_limit':self.node_limit,'proven_safe':False,**detail})
 

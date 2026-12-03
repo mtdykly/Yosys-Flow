@@ -137,6 +137,8 @@ class ContractContext:
         self.plans = {}
         self._users = None
         self._share_plan_sources = True
+        self._source_encoding = 'shared_source_sets_v2'
+        self._origin_pool = OriginSets()
         self.progress = None
         self._operation_descendants = {}
         self.proof_timings = {}
@@ -146,6 +148,29 @@ class ContractContext:
     def notify(self, step, **details):
         callback = getattr(self, 'progress', None)
         if callback: callback(step, **details)
+
+    def final_names(self):
+        """One name/ref projection per immutable baseline context."""
+        if not hasattr(self, '_final_names'):
+            objects = self.trace.objects
+            project = getattr(objects, 'project', None)
+            self._final_names = {unescape(project(r, 'state', 'name') if project else
+                                          objects[r]['state']['name']):r for r in self.trace.final}
+            require(len(self._final_names)==len(self.trace.final), 'duplicate final object name')
+        return self._final_names
+
+    def final_drivers(self):
+        if not hasattr(self, '_final_drivers'):
+            rows = {}
+            for name, cell in self.module['cells'].items():
+                for port, direction in cell['port_directions'].items():
+                    if direction != 'output':continue
+                    for bit in cell['connections'][port]:
+                        if isinstance(bit,int):
+                            require(bit not in rows, 'multiple final drivers')
+                            rows[bit] = (name,cell)
+            self._final_drivers = rows
+        return self._final_drivers
 
     def input_changes(self):
         return [r['path'] for r in self.manifest['inputs'] if not Path(r['path']).is_file() or digest(r['path'])!=r['sha256']]
@@ -273,7 +298,8 @@ class ContractContext:
         key = document['contract_id']
         if key not in self.validated:
             expected = self._build_mode(document['derivation'],depth,compact=schema==2,
-                                        shared_origins='source_sets' in document)
+                                        shared_origins='source_sets' in document,
+                                        source_encoding=document.get('source_set_encoding','shared_source_sets_v1'))
             require(document==expected, 'contract differs from replayed region, outputs, evidence or obligations')
             self.validated[key] = True
         return document
@@ -286,9 +312,11 @@ class ContractContext:
             return document
         return self.build({'kind':'source_cut','parent':document})
 
-    def _build_mode(self, derivation, depth, *, compact, shared_origins=None):
+    def _build_mode(self, derivation, depth, *, compact, shared_origins=None, source_encoding=None):
         original = self.compact
         original_sharing = self._share_plan_sources
+        original_encoding = self._source_encoding
+        if source_encoding is not None:self._source_encoding = source_encoding
         self.compact = compact
         if shared_origins is not None: self._share_plan_sources = shared_origins
         try:
@@ -300,6 +328,7 @@ class ContractContext:
         finally:
             self.compact = original
             self._share_plan_sources = original_sharing
+            self._source_encoding = original_encoding
 
     def _parent(self, item, depth):
         if not self.compact or 'schema_version' in item:
@@ -342,7 +371,16 @@ class ContractContext:
                     result['verification']['status']='verified_old_region'
                     for output in result['outputs']:
                         output['rtl_function_of_this_output_proven']=True
-                        output['functional_correspondence']='archived_source_independent_cut_sat'
+                        output['functional_correspondence']=('archived_source_original_input_functions'
+                            if proof.get('requires_edit_input_preservation') else 'archived_source_independent_cut_sat')
+                    if proof.get('requires_edit_input_preservation'):
+                        result['conditions']['inputs_are_independent_in_function_proof']=False
+                        result['conditions']['requires_edit_input_preservation']=True
+                        result['conditions']['input_relation_domain']='original_primary_inputs'
+                        result['conditions']['functional_edit_requirements'].extend([
+                            'rederive_patch_from_complete_new_source_cones',
+                            'prove_all_reused_input_source_definitions_unchanged',
+                            'retain_entire_actual_input_driver_cones'])
             # Keep all candidate refs, original precision and causal-history
             # flags. This is a separate region-level functional certificate.
             return seal(result)
@@ -449,7 +487,7 @@ class ContractContext:
         edges = [e for _,e in indexed_edges]
         indexed_associations = indexed_rows(self.trace,'abc_associations','ref',supporting)
         associations = [r for _,r in indexed_associations]
-        origin_sets = OriginSets()
+        origin_sets = self._origin_pool
         origin_ids = origin_sets.union([c['origin_ids'] for c in cells]+[c['origins'] for c in connection_rows])
         invocation_ids = {a['invocation_id'] for a in associations}
         provenance = {'record_event_ids':sorted({e['event_id'] for e in edges}),
@@ -516,7 +554,12 @@ class ContractContext:
         blockers = []
         if not functions['all_outputs_verified']: blockers.append('output_functions_not_fully_proven')
         if not closed['complete_for_recorded_groups']: blockers.append('recorded_group_not_closed')
-        if candidates: blockers.append('candidate_source_associations')
+        conditional=bool(partition and partition['proof'].get('requires_edit_input_preservation'))
+        if conditional:
+            conditions['inputs_are_independent_in_function_proof']=False
+            conditions['requires_edit_input_preservation']=True
+            conditions['input_relation_domain']='original_primary_inputs'
+        if candidates or conditional: blockers.append('candidate_source_associations')
         if unresolved_connections: blockers.append('connection_consumers_not_fully_bound')
         result = {'schema_version':2 if self.compact else 1,
             'report_type':'replacement_plan' if self.compact else 'region_contract',
@@ -566,7 +609,7 @@ class ContractContext:
                 'parent_boundary_mapping':mappings, 'all_outputs_recomputed':True,
                 'reused_association_refs':sorted({a['ref'] for p in parents for a in p['provenance']['abc_associations']})}
         if self.compact and self._share_plan_sources:
-            pack_plan_sources(result)
+            pack_plan_sources(result, origin_sets, self._source_encoding)
         self.notify('region_plan_encoding', cells=len(cells))
         return seal(deepcopy(result))
 

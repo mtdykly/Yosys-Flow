@@ -37,14 +37,8 @@ def bind(context, region, proof):
         y=unescape(row['ports']['\\Y'][0]['wire']);gate_by_wire[y]=(name,row)
     for i in region['input_ports']:
         wires['ys__n'+str(i)]=resolve_bit(region['signals'][i],module)
-    by_driver={}
-    for name,cell in module['cells'].items():
-        for port,direction in cell['port_directions'].items():
-            if direction=='output':
-                for bit in cell['connections'][port]:
-                    if isinstance(bit,int):
-                        require(bit not in by_driver,'multiple final drivers');by_driver[bit]=(name,cell)
-    refs_by_name={unescape(trace.objects[r]['state']['name']):r for r in trace.final}
+    by_driver=context.final_drivers()
+    refs_by_name=context.final_names()
     refs=[]
     for wire in proof['export_nodes']:
         if wire not in gate_by_wire:continue

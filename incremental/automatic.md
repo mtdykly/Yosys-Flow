@@ -58,7 +58,19 @@ hyp 使用精确恒等映射路径；testcases 保留三轮有界名称对齐。
 
 `replacement-plan.json` 是本次计划的唯一主文件；替换报告的 `selection_document` 记录其路径和哈希，不再另写同内容的 `contract.json`。`bindings.json` 继续以 `contract_id` 字段绑定计划内容，兼容显式接口。需要完整来源说明时，仍可独立使用 `yosys_flow contract` / `contract-validate` / `contract-merge`，默认生成完整 v1 契约；这些工具不在自动路径中重复执行。
 
-较大 v2 计划使用 `source_set_encoding=shared_source_sets_v1`：`source_sets` 保存唯一来源集合，区域门的 `origin_set_id`、输出的 `recorded_source_set_id` 引用它们。集合内容和引用都参与计划哈希及重建验证；这是保存格式优化，不改变来源精度。较小计划和历史 v2 内联计划仍保留原字段。
+较大 v2 计划默认使用 `source_set_encoding=shared_source_sets_v2`：`source_set_base` 保存公共成员，`source_sets` 保存各集合在公共部分之外的成员，区域门的 `origin_set_id`、输出的 `recorded_source_set_id` 引用它们。完整集合是公共部分与对应增量的并集。成员、引用均参与计划哈希及重建验证；这是无损表示，不改变来源精度。历史 `shared_source_sets_v1` 和内联计划继续按原规则重建验证。集合池在本次上下文内复用，相同并集避免重复排序；父计划和缓存编码处理共享后的表示，不先复制一份完整大数组。
+
+选区建立最终门名称表时，通过 SQLite/gzip 共用的字段投影只读 `state.name`，不会连带展开整个对象的来源。同一认证上下文共用名称和驱动索引。条件型选区沿实际输出和新版依赖查询源函数锚点，完整输入定义、极性、全部共享输出和保留驱动锥仍须核对。
+
+`prepare-evidence` 和 `reindex --prepare-evidence` 在旧阶段新增 `frontend/`：保存每个公开位的局部语句指纹、完整依赖指纹和定义位置。该库只使用旧归档，与具体修改无关；签名绑定旧 manifest、前端摘要、算法版本和数据库内容，不接收新版 RTL 或目标信号。环、未驱动和不支持结构保留为拒绝结果，不能借缓存变成正面证明。缺少库时沿原路径在线构图，成本计入在线时间；内容损坏或版本不符则拒绝，需重建。
+
+当前实现和函数库版本一致时，可以只补这份旧表示索引：
+
+```bash
+python3 -m incremental prepare-frontends --base-run runs/base --out runs/base.proofs
+```
+
+若本次升级使原索引/证据实现指纹不匹配，使用 `yosys_flow reindex <旧归档> --out <新归档> --prepare-evidence` 严格重建；无需重跑插桩综合。在线仍读取完整新版，结构 token 在模块差分和依赖图间共享，新图在同次选区只建一次。选区结束释放大图与 token 缓存，避免后续整网验证期间继续占用内存。`statement-plan.json` 的 `timings_seconds` 单列旧图读取、新图构造和语句差分，`anchor_queries` 记录按需查询范围；主报告 `dependency_preparation` 区分旧索引命中与在线构图。
 
 ## 功能不变时直接复用
 

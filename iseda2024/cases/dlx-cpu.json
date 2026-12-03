@@ -1,0 +1,14 @@
+{
+  "name": "ANUBIS DLX CPU",
+  "root": "../../benchmarks/anubis/upstream/dlx",
+  "top": "cpu_bug",
+  "sources": ["cpu.v", "alu.v", "alu_control.v", "bypass_ex.v", "bypass_id.v", "decode.v",
+              "ff.v", "quick_compare.v", "regfile.v", "wb_control.v"],
+  "support": ["dlx_defs.v"],
+  "include_dirs": ["."],
+  "revisions": [
+    {"name": "enable ANUBIS_LOCAL_1 in the ALU", "changes": [
+      {"file": "alu.v", "old": "\u0060ifndef ANUBIS_LOCAL_1", "new": "\u0060ifdef ANUBIS_LOCAL_1"}
+    ]}
+  ]
+}

@@ -57,6 +57,10 @@ class PipelineTests(unittest.TestCase):
         context=ContractContext(self.old,proof_evidence=False)
         a=Reader(context,Path(str(self.old)+'.proofs'));b=Reader(context,out)
         try:
+            self.assertIsNotNone(a.source_bridge);self.assertIsNotNone(b.source_bridge)
+            for table in ('sources','entry','final'):
+                self.assertEqual(a.source_bridge.db.execute('SELECT * FROM '+table+' ORDER BY 1,2').fetchall(),
+                                 b.source_bridge.db.execute('SELECT * FROM '+table+' ORDER BY 1,2').fetchall())
             for inv in a.document['invocations']:
                 x,y=StoredPartitioner(a,inv),StoredPartitioner(b,inv)
                 for output in x.first.pos:self.assertEqual(x.region([output]),y.region([output]))

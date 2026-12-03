@@ -3,8 +3,7 @@
 Samples only propose candidates. Each union follows an independent local proof;
 checkpoint names and equal output names are never an equivalence assumption.
 """
-from collections import Counter, defaultdict
-import random
+from collections import Counter
 
 from .abc_partition import Classes, Partitioner
 from .abc_lemmas import congruence
@@ -12,7 +11,7 @@ from .boolean import ProofBudgetExceeded
 from .common import require
 
 
-def hop_engine(endpoint, first, final, *, sat_timeout_ms=50):
+def hop_engine(endpoint, first, final, *, sat_timeout_ms=50, samples=None):
     require(set(first.pis)==set(final.pis)==set(endpoint.first.pis),
             'boundary scan captured input interface differs')
     # Output sets can differ (e.g. an internal mapping checkpoint). Inputs,
@@ -29,14 +28,8 @@ def hop_engine(endpoint, first, final, *, sat_timeout_ms=50):
     engine.classes=Classes(engine.a,engine.b)
     from .boundary_forms import install as install_forms
     engine.form_summary=install_forms(engine)
-    engine.mask=(1<<256)-1;rng=random.Random(73129)
-    samples={n:rng.getrandbits(256) for n in sorted(first.pis)}
-    engine.sa=first.values(first.order,samples,engine.mask)
-    engine.sb=final.values(final.order,samples,engine.mask);engine.sb[None]=0
-    engine.candidates=defaultdict(list)
-    for n in final.order:
-        sig=engine.sb[n];engine.candidates[min(sig,sig^engine.mask)].append(n)
-    engine.candidates[0].insert(0,None)
+    from .boundary_candidates import configure
+    configure(engine, samples)
     engine.sat_timeout_ms=sat_timeout_ms;engine.sat_backend='abc'
     engine.cec_timeout_seconds=1;engine.cec_attempt_limit=0;engine.cec_attempts={}
     engine.proofs=[];engine.diagnostics=[];engine.attempts=Counter()
@@ -45,31 +38,46 @@ def hop_engine(endpoint, first, final, *, sat_timeout_ms=50):
 
 def sweep(engine, *, limit=64, check=lambda:None, progress=None):
     """Visit every old node in topological order, regardless of future edits."""
+    from .boundary_candidates import unique
     tried=set();matched=0;unknown=0
+    engine.boundary_coverage=[]
     for ordinal,a in enumerate(engine.first.order):
         if ordinal%256==0:check()
-        cls=engine.classes
-        if cls.sides[cls.find(engine.a[a])//2]==3:
-            matched+=1;continue
-        sig=engine.sa[a]
-        for b in engine.candidates.get(min(sig,sig^engine.mask),())[:32]:
-            phase=int(sig!=engine.sb[b]);key=(cls.find(engine.a[a]),cls.find(engine.b[b]),phase)
-            if key in tried:continue
-            tried.add(key);check()
-            try:
-                ok=engine.prove(a,b,phase,limit=limit)
-                engine.attempts['verified' if ok else 'independent_functions_differ']+=1
-                if ok:break
-            except ProofBudgetExceeded as exc:engine.attempts[str(exc)]+=1
-        if cls.sides[cls.find(engine.a[a])//2]==3:matched+=1
-        else:unknown+=1
         if progress and ordinal%5000==0:
             progress('boundary_scan_nodes',visited=ordinal,total=len(engine.first.order),
                      verified=len(engine.proofs),unknown=unknown)
+        cls=engine.classes
+        if cls.sides[cls.find(engine.a[a])//2]==3:
+            matched+=1;continue
+        candidates=list(unique(engine,a));reasons=Counter()
+        for b,phase in candidates:
+            key=(cls.find(engine.a[a]),cls.find(engine.b[b]),phase)
+            if key in tried:continue
+            tried.add(key);check()
+            try:
+                try:ok=engine.prove(a,b,phase,limit=limit)
+                except ProofBudgetExceeded as exc:
+                    # Retry a promising small cut once, still wholly offline.
+                    # Do not grow process timeouts or the online region limit.
+                    if str(exc)!='partition_window_node_limit' or limit>=256:raise
+                    check();ok=engine.prove(a,b,phase,limit=min(4*limit,256))
+                engine.attempts['verified' if ok else 'independent_functions_differ']+=1
+                if not ok:reasons['independent_functions_differ']+=1
+                if ok:break
+            except ProofBudgetExceeded as exc:
+                engine.attempts[str(exc)]+=1;reasons[str(exc)]+=1
+        if cls.sides[cls.find(engine.a[a])//2]==3:matched+=1
+        else:
+            unknown+=1
+            engine.boundary_coverage.append(dict(node=a,literal=engine.a[a],
+                status='candidate_unproved' if candidates else 'no_sample_candidate',
+                candidate_count=len(candidates),reasons=dict(reasons)))
     unresolved=[n for n in engine.first.order if engine.classes.sides[engine.classes.find(engine.a[n])//2]!=3]
     return dict(visited=len(engine.first.order),matched=len(engine.first.order)-len(unresolved),
                 unknown=len(unresolved),unknown_preview=unresolved[:16],
-                new_proofs=len(engine.proofs),attempts=dict(engine.attempts))
+                new_proofs=len(engine.proofs),attempts=dict(engine.attempts),
+                candidate_sampling=getattr(engine,'candidate_summary',{}),
+                retry_node_limit=max(limit,min(4*limit,256)))
 
 
 def install(endpoint, hop, descriptor):
@@ -80,6 +88,7 @@ def install(endpoint, hop, descriptor):
     endpoint.proofs.append(dict(proof='bounded_checkpoint_function_closure_v1',
         checkpoint=descriptor,local_proofs=hop.proofs,congruence_unions=unions,
         gate_forms=hop.form_summary,
+        unresolved_boundaries=getattr(hop,'boundary_coverage',[]),
         target_independent=True,complete_causal_history=False))
     return unions
 
@@ -99,6 +108,8 @@ def prepare(endpoint, witnesses, store, key, metadata, progress, check, *, limit
     from .proof_checkpoint import atomic_json
 
     descriptors=[*witnesses.stages,{'endpoint':'captured_output'}]
+    from .boundary_candidates import inputs
+    samples=inputs(endpoint.first.pis)
     done=metadata.setdefault('boundary_scan_completed',[])
     reports=metadata.setdefault('boundary_scan_reports',{})
     previous=endpoint.first
@@ -113,7 +124,7 @@ def prepare(endpoint, witnesses, store, key, metadata, progress, check, *, limit
             previous=graph;continue
         started=time.perf_counter()
         progress('boundary_scan_checkpoint',ordinal=ordinal,total=len(descriptors),checkpoint=descriptor)
-        hop=hop_engine(endpoint,previous,graph,sat_timeout_ms=sat_timeout_ms)
+        hop=hop_engine(endpoint,previous,graph,sat_timeout_ms=sat_timeout_ms,samples=samples)
         journal_key=key+':boundary:'+label
         cached=store.completed.get(journal_key)
         finished=False;summary={}
@@ -129,6 +140,10 @@ def prepare(endpoint, witnesses, store, key, metadata, progress, check, *, limit
                 require(a in hop.a and b in hop.b,'boundary proof journal root missing')
                 hop.classes.join(hop.a[a],hop.b[b]^int(row['inverted']))
             hop.proofs.extend(document['proofs'])
+            hop.boundary_coverage=[]
+            for row in document.get('unresolved_boundaries',[]):
+                require(row['node'] in hop.a,'boundary observation node missing')
+                hop.boundary_coverage.append({**row,'literal':hop.a[row['node']]})
             finished=document['complete'];summary=document['summary']
         try:
             if not finished:
@@ -139,7 +154,8 @@ def prepare(endpoint, witnesses, store, key, metadata, progress, check, *, limit
             # never upgrades a candidate or the unfinished stage to verified.
             if not finished:
                 summary=dict(new_proofs=len(hop.proofs),attempts=dict(hop.attempts),interrupted=True)
-            payload={'binding':binding,'proofs':hop.proofs,'complete':finished,'summary':summary}
+            payload={'binding':binding,'proofs':hop.proofs,'complete':finished,'summary':summary,
+                     'unresolved_boundaries':getattr(hop,'boundary_coverage',[])}
             path=store.directory/('boundary-'+uuid.uuid4().hex+'.json')
             atomic_json(path,payload)
             store.completed[journal_key]={'artifact':path.name,'sha256':digest(path)}

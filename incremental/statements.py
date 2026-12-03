@@ -2,6 +2,7 @@
 from collections import defaultdict
 from copy import deepcopy
 import json
+import time
 from types import SimpleNamespace
 from urllib.parse import quote
 
@@ -97,6 +98,11 @@ class Slice:
         self.context=context;self.units=units;self.coarse=coarse;self.endpoints=endpoints
         self.aliases=defaultdict(list);self.by_new=defaultdict(list);self.drivers={};self.constants={}
         self.output_polarities={}
+        from yosys_flow.partition_store import certificates
+        conditional=any(c['proof'].get('requires_edit_input_preservation') for c in certificates(context))
+        bridge=getattr(getattr(context,'proof_evidence',None),'source_bridge',None) if conditional else None
+        self.conditional=conditional
+        self.bridge=bridge;self.pending=defaultdict(list);self.loaded=set();self.loaded_final=set()
         for path,(old,new) in units.items():
             module=coarse[new.module.name]
             for name,wire in old.wires.items():
@@ -104,7 +110,11 @@ class Slice:
                 net=module['netnames'].get(unescape(name))
                 if not net or len(net['bits'])!=wire['width']:continue
                 for offset,bit in enumerate(net['bits']):
-                    for original,inverted in endpoints.signals(path,name,offset):
+                    if bridge is not None:
+                        self.pending[path,bit].append((name,offset))
+                        continue
+                    signals=bridge.signals(path,name,offset) if bridge is not None else endpoints.signals(path,name,offset)
+                    for original,inverted in signals:
                         if original in {'0','1'} and (name,offset) in old.inputs and (name,offset) in new.inputs:
                             self.constants[path,bit]=original
                         if not isinstance(original,int):continue
@@ -127,9 +137,52 @@ class Slice:
                             ir_graph.check(key not in self.drivers,'multiple drivers in coarse module')
                             self.drivers[key]=(path,name)
 
+    def ensure_new(self,key):
+        """Resolve only source anchors reached by this patch's dependency walk."""
+        if not getattr(self,'bridge',None) or key in self.loaded:return
+        self.loaded.add(key)
+        path,bit=key;old,new=self.units[path]
+        for name,offset in self.pending.get(key,[]):
+            signals=self.bridge.signals(path,name,offset)
+            if not signals:continue
+            old_hash=new_hash=None
+            for original,inverted in signals:
+                if original in {'0','1'} and (name,offset) in old.inputs and (name,offset) in new.inputs:
+                    self.constants[key]=original
+                if not isinstance(original,int):continue
+                if old_hash is None:
+                    old_hash=old.value((name,offset),root=True)
+                    new_hash=new.value((name,offset),root=True)
+                row={'instance':path,'wire':name,'offset':offset,'old_bit':original,'new_bit':bit,
+                     'old_inverted':inverted,'old_function_fingerprint':old_hash,'new_function_fingerprint':new_hash,
+                     'unchanged_full_definition':old_hash==new_hash}
+                self.aliases[original].append(row);self.by_new[key].append(row)
+
+    def ensure_final(self,bit):
+        if not getattr(self,'bridge',None) or bit in self.loaded_final:return
+        self.loaded_final.add(bit)
+        for row in self.bridge.aliases(bit):
+            path=row['instance']
+            if path not in self.units:continue
+            module=self.coarse[self.units[path][1].module.name]
+            net=module['netnames'].get(unescape(row['wire']))
+            if net and row['offset']<len(net['bits']):self.ensure_new((path,net['bits'][row['offset']]))
+
     def output(self,row):
+        self.ensure_final(row['original_bit'])
         candidates=self.aliases.get(row['original_bit'],[])
         if not candidates:return None
+        # A conditional group closes physical fanout. At top-only outputs the
+        # actual port identities, not every globally equal old expression, are
+        # the obligations. Other expressions are rebuilt inside this patch.
+        users=row.get('external_users',[])
+        if self.conditional and users and all(u['kind']=='module_port' for u in users):
+            ports={(u['name'],u['offset']) for u in users}
+            observed=[c for c in candidates if c['instance']==self.context.baseline['module'] and
+                      (unescape(c['wire']),c['offset']) in ports]
+            ir_graph.check({(unescape(c['wire']),c['offset']) for c in observed}==ports,
+                           'missing source identity for physical output consumers: '+row['port'])
+            candidates=observed
         # An old shared wire cannot be rebound to two different new functions.
         ir_graph.check(len({(c['new_function_fingerprint'],c['old_inverted']) for c in candidates})==1 or
                        all(c['unchanged_full_definition'] for c in candidates),
@@ -155,15 +208,24 @@ class Slice:
         if missing:return None,missing
 
         cuts={};used_cuts={};chosen=set();active=set();visited=set()
-        for key,rows in self.by_new.items():
+        from .conditioned_edit import cut_policy,choose_cut
+        policy=cut_policy(context.module,selected) if self.conditional else None
+        def find_cut(key):
+            self.ensure_new(key)
+            rows=self.by_new.get(key,[])
             options={(r['old_bit'],r['old_inverted']) for r in rows if r['unchanged_full_definition'] and r['old_bit'] not in old_driven}
-            if len(options)==1 and isinstance(key[1],int):cuts[key]=next(iter(options))
+            if not isinstance(key[1],int):return
+            if policy is not None:
+                chosen_cut=choose_cut(options,policy)
+                if chosen_cut is not None:cuts[key]=chosen_cut
+            elif len(options)==1:cuts[key]=next(iter(options))
         stack=[(value,False) for value in reversed(list(outputs.values()))]
         while stack:
             key,done=stack.pop()
             if done:
                 active.remove(key);visited.add(key);continue
             if isinstance(key[1],str):continue
+            find_cut(key)
             if key in self.constants:continue
             if key in cuts:
                 used_cuts[key]=cuts[key];continue
@@ -292,11 +354,24 @@ def plan(context,old,new,oc,nc,coarse,scopes,report,work,yosys):
     report.update(rule='changed_pre_proc_assignments_v1',seeds=[],expansions=[])
     try:
         endpoints=Endpoints(context)
+        from .graph_cache import old_graph
         for path in scopes:
-            a,b=ir_graph.Graph(old[oc[path]],old),ir_graph.Graph(new[nc[path]],new)
+            started=time.perf_counter()
+            a=old_graph(context,old[oc[path]],old)
+            timing=report.setdefault('timings_seconds',{})
+            timing['old_graph_load_or_build']=timing.get('old_graph_load_or_build',0)+time.perf_counter()-started
+            module=new[nc[path]]
+            started=time.perf_counter()
+            if not hasattr(module,'_dependency_graph'):
+                module._dependency_graph=ir_graph.Graph(module,new)
+                context.dependency_metrics['new_graph_builds']+=1
+            b=module._dependency_graph
+            timing['new_graph_build']=timing.get('new_graph_build',0)+time.perf_counter()-started
             ir_graph.check(a.module.ports()==b.module.ports(),'local interface changed')
             units[path]=(a,b)
-            for change in ir_graph.differences(a,b):
+            started=time.perf_counter();changes=ir_graph.differences(a,b)
+            timing['statement_difference']=timing.get('statement_difference',0)+time.perf_counter()-started
+            for change in changes:
                 endpoint=endpoints.bit(path,change['wire'],change['offset'])
                 ir_graph.check(endpoint not in {'0','1','x','z'},
                                'changed constant assignment requires consumer rebinding')
@@ -330,9 +405,8 @@ def plan(context,old,new,oc,nc,coarse,scopes,report,work,yosys):
         progress=getattr(context,'progress',None) or (lambda *args,**kwargs:None)
         progress('source_anchor_fingerprints',instances=len(units))
         slicer=Slice(context,units,coarse,endpoints)
-        refs={unescape(context.trace.objects[r]['state']['name']):r for r in context.trace.final}
-        drivers={b:refs[n] for n,c in context.module['cells'].items() for p,bs in c['connections'].items()
-                 if c['port_directions'][p]=='output' for b in bs if isinstance(b,int)}
+        refs=context.final_names()
+        drivers={b:refs[n] for b,(n,c) in context.final_drivers().items()}
         while len(report['expansions']) < 32:
             progress('local_dependency_slice',expansions=len(report['expansions']))
             result,missing=slicer.build(contract)
@@ -363,10 +437,26 @@ def plan(context,old,new,oc,nc,coarse,scopes,report,work,yosys):
                     'read_json statement-slice.json\nhierarchy -check -top __auto_patch\ncheck -assert\nwrite_rtlil statement-slice.il')
                 report.update(status='ready',selected_cell_count=len(contract['region']['cells']),
                               copied_coarse_cell_count=spec['local_coarse_cell_count'])
-                return contract,(work/'statement-slice.il').read_text(),bindings,spec
+                patch=(work/'statement-slice.il').read_text()
+                if contract['conditions'].get('requires_edit_input_preservation'):
+                    from .conditioned_edit import authorize
+                    for row in contract['boundary']:
+                        if row['direction']=='input':slicer.ensure_final(row['original_bit'])
+                    spec['conditional_input_verification']=authorize(context,contract,slicer.aliases,patch,bindings,work/'new.frontend.il')
+                report['anchor_queries']={'on_demand':slicer.bridge is not None,
+                    'available_new_bits':len(slicer.pending),'visited_new_bits':len(slicer.loaded),
+                    'resolved_source_rows':sum(map(len,slicer.by_new.values()))}
+                return contract,patch,bindings,spec
             contract=close_missing_outputs(context,slicer,contract,missing,refs,report)
         raise ir_graph.Unsupported('statement region expansion budget exceeded')
     except ir_graph.Unsupported as exc:
         report.update(status='module_fallback',reason=str(exc))
         return None
-    finally:write_json(work.parent/'statement-plan.json',report)
+    finally:
+        # Token sharing is scoped to this difference/selection, not the later
+        # full-reference synthesis and solver. Do not pin huge frontend graphs.
+        for modules in (old,new):
+            for module in modules.values():
+                module.__dict__.pop('_dependency_graph',None)
+                module.__dict__.pop('_tokens',None)
+        write_json(work.parent/'statement-plan.json',report)

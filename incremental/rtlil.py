@@ -20,7 +20,7 @@ IGNORED = {'\\src','\\hdlname','\\top','\\module_not_derived','\\cells_not_proce
 IGNORED_PREFIXES = tuple('attribute '+name+' ' for name in sorted(IGNORED))
 
 
-def tokens(line): return TOKEN.findall(line)
+def tokens(line): return TOKEN.findall(line) if '"' in line else line.split()
 
 
 @dataclass
@@ -29,10 +29,18 @@ class Module:
     attributes: list
     lines: list
 
+    def tokenize(self, line):
+        # Attributes are large and are ignored by canonical comparison. Share
+        # structural tokens across difference and graph construction instead.
+        if line.lstrip().startswith('attribute '):return tokens(line)
+        cache = self.__dict__.setdefault('_tokens', {})
+        if line not in cache:cache[line] = tokens(line)
+        return cache[line]
+
     @property
     def source(self):
         for line in self.attributes:
-            ts=tokens(line)
+            ts=self.tokenize(line)
             if ts[:2]==['attribute','\\src']: return json.loads(ts[2])
         return None
 
@@ -43,7 +51,7 @@ class Module:
             # Necessary substring filter only; token membership below remains
             # authoritative, including identifiers containing "input".
             if not any(word in line for word in ('input','output','inout')): continue
-            ts=tokens(line)
+            ts=self.tokenize(line)
             if not {'input','output','inout'}&set(ts): continue
             def value(key,default): return int(ts[ts.index(key)+1]) if key in ts else default
             direction=next(k for k in ('input','output','inout') if k in ts)
@@ -68,7 +76,7 @@ class Module:
         generated={}
         for line in self.lines:
             if not line.lstrip().startswith(('wire','cell','process')): continue
-            ts=tokens(line)
+            ts=list(self.tokenize(line))
             if ts and ts[0] in {'wire','cell','process'} and ts[-1].startswith('$'):
                 generated.setdefault(ts[-1], '@generated_'+str(len(generated)))
         result=[]; starts=[0]; pending=None
@@ -77,7 +85,7 @@ class Module:
             # still takes the token-based check below. Retained attributes and
             # similarly named attributes must never be dropped.
             if line.lstrip().startswith(IGNORED_PREFIXES): continue
-            ts=tokens(line)
+            ts=list(self.tokenize(line))
             if not ts or ts[0].startswith('#'): continue
             if ts[0]=='attribute' and ts[1] in IGNORED: continue
             top_level=line.startswith('  ') and not line.startswith('    ')

@@ -475,6 +475,7 @@ def _run(args):
         (out/'failure-traceback.txt').write_text(traceback.format_exc())
         report['failure']['traceback']='failure-traceback.txt'
     if context is not None:
+        report['dependency_preparation']=getattr(context,'dependency_metrics',{})
         if hasattr(context,'evidence_budget'):
             report['old_region_budget']={'used_seconds':context.evidence_budget.used,
                 'stages':context.evidence_budget.stages,'limit_seconds':context.evidence_budget.seconds,
@@ -490,11 +491,11 @@ def _run(args):
                 'source_representation':'authenticated offline lowering; cells/drivers/aliases read on demand, not a proof verdict'}
             proof_timings['boundary_function_proof_seconds']=store.metrics['boundary_function_proof_seconds']
         report['proof_timings']=proof_timings
-        required=sum(proof_timings.get(k,0.0) for k in ('old_source_cut_proof_seconds','boundary_function_proof_seconds'))
+        required=sum(proof_timings.get(k,0.0) for k in ('old_source_cut_proof_seconds','boundary_function_proof_seconds','conditional_input_preservation_seconds'))
         report['timings']['required_old_region_proof_seconds']=required
         report['timing_scope']['required_old_region_proof_seconds']=(
             'subset of online selection/generation, not an additional stage; includes old source cut preparation and solving; '
-            'required on evidence misses, never subtract it from reported online time')
+            'includes edit-specific conditional input preservation; never subtract it from reported online time')
         report['timing_scope']['proof_timings']=(
             'old source certificate lookup is authenticated reuse; boundary/source proofs are required region evidence; '
             'old_source_representation_seconds, old_source_cut_assembly_seconds and old_source_miter_and_sat_seconds '
@@ -503,4 +504,5 @@ def _run(args):
     report['timings']['total_seconds']=time.perf_counter()-started
     write_json(out/'report.json',report)
     if context is not None and getattr(context,'proof_evidence',None): context.proof_evidence.close()
+    if context is not None and getattr(context,'_old_dependency_reader',None):context._old_dependency_reader.close()
     return report

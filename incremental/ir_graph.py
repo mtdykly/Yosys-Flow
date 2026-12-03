@@ -24,7 +24,9 @@ def check(condition, message):
 def elements(module):
     pending=[]; lines=module.lines; i=1
     while i<len(lines)-1:
-        ts=tokens(lines[i]); kind=ts[0]
+        if lines[i].lstrip().startswith('attribute '):
+            pending.append(lines[i]);i+=1;continue
+        ts=module.tokenize(lines[i]); kind=ts[0]
         if kind=='attribute': pending.append(lines[i]);i+=1;continue
         body=[lines[i]];i+=1
         if kind in {'cell','process'}:
@@ -35,6 +37,7 @@ def elements(module):
 
 
 def source(element):
+    if '_source' in element:return element['_source']
     for line in element['attributes']:
         ts=tokens(line)
         if ts[:2]==['attribute','\\src']:return json.loads(ts[2])
@@ -59,7 +62,7 @@ class Graph:
                 check(ts[1].lstrip('\\') not in modules,'hierarchical cell requires module fallback')
                 ports={};params=[]
                 for line in item['lines'][1:-1]:
-                    row=tokens(line)
+                    row=module.tokenize(line)
                     if row[0]=='connect':ports[row[1]]=self.one(row[2:])
                     elif row[0]=='parameter':params.append(row[1:])
                     else:check(False,'unsupported cell record')
@@ -114,7 +117,7 @@ class Graph:
     def process(self,item):
         actions=defaultdict(list);updates={};stack=[];sync=False
         for line in item['lines'][1:-1]:
-            ts=tokens(line);kind=ts[0]
+            ts=self.module.tokenize(line);kind=ts[0]
             if kind=='attribute':continue
             if kind=='switch':
                 stack.append({'signal':self.one(ts[1:]),'cases':[]});continue
@@ -145,9 +148,13 @@ class Graph:
         # Yield dependency frames to an explicit stack. In particular, process
         # temporaries can lead back to graph cells and vice versa; neither path
         # may call the public evaluator recursively.
-        if isinstance(bit,str):return fingerprint(['constant',bit])
+        leaves=self.__dict__.setdefault('_leaves',{})
+        if isinstance(bit,str):
+            if bit not in leaves:leaves[bit]=fingerprint(['constant',bit])
+            return leaves[bit]
         if bit in self.inputs or (local and not root and self.wires[bit[0]]['public']):
-            return fingerprint(['signal',*bit])
+            if bit not in leaves:leaves[bit]=fingerprint(['signal',*bit])
+            return leaves[bit]
         key=(bit,local,root)
         if key in self.memo:return self.memo[key]
         check(key not in self.active,'cyclic/unsupported pre-proc dependency');self.active.add(key)

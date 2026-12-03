@@ -26,6 +26,18 @@ def attach(context, directory=None):
 
 def prove_source(context, document):
     from .source_regions import prove
+    from .partition_store import region_certificate
+    from .conditioned_regions import RULE, certificate
+    partition=region_certificate(context,{r['ref'] for r in document['region']['cells']})
+    if partition and partition['proof']['rule']==RULE:
+        started=time.perf_counter()
+        try:
+            from .online_evidence import scope
+            with scope(context,'original_input_function_certificate',document):
+                return certificate(context,document,partition)
+        finally:
+            name='original_input_certificate_lookup_seconds'
+            context.proof_timings[name]=context.proof_timings.get(name,0.0)+time.perf_counter()-started
     start = time.perf_counter()
     proof = None
     try:
@@ -142,7 +154,16 @@ def derive(context, roots):
         context.notify('compose_stored_region', invocation=inv, seed_nodes=len(seeds))
         from .online_evidence import scope
         with scope(context,'abc_independent_output_boundary'):
-            proof = engine.region(sorted(seeds),limit=getattr(getattr(context,'evidence_budget',None),'node_limit',4096))
+            limit=getattr(getattr(context,'evidence_budget',None),'node_limit',4096)
+            try:proof = engine.region(sorted(seeds),limit=limit)
+            except ProofBudgetExceeded as exc:
+                if store.source_bridge is None:raise
+                from .conditioned_regions import region as conditioned_region
+                context.notify('compose_conditioned_region',invocation=inv,independent_cut_reason=str(exc))
+                proof=conditioned_region(engine,sorted(seeds),limit=limit)
+                store.metrics.setdefault('conditioned_regions',[]).append(dict(invocation=inv,
+                    independent_cut_reason=str(exc),selected_nodes=len(proof['export_nodes']),
+                    edit_input_preservation_pending=True))
         from .partition_archive import bind
         enter('abc_to_final_netlist_binding')
         region = next(r for r in context.trace.regions if r['invocation_id'] == inv)
@@ -182,6 +203,8 @@ def derive(context, roots):
         detail = {'roots': list(key), 'reason': str(exc), 'missing_evidence_stage': phase, 'proven_safe': False}
         if hasattr(exc, 'detail'): detail['window'] = exc.detail
         store.metrics['misses'].append(detail)
+        policy=getattr(context,'evidence_budget',None)
+        if policy is not None:policy.last_missing_relation=detail
         context.notify('stored_region_coverage_miss', **detail)
         attempted[key] = None
         if isinstance(exc,EvidenceBlocked):raise

@@ -121,6 +121,35 @@ class SharedArray(list):
 
 
 class DocumentStore:
+    def project(self, doc, path):
+        """Decode only a requested field, never unrelated shared documents.
+
+        The store is already authenticated. Shared links are followed only
+        when the requested path crosses one, with the same link checks as
+        value(). Works with both normalized backends and old schema-3 data.
+        """
+        from .persistent_index import _decode, _TAG
+        if not path:return self.value(doc)
+        raw = json.loads(self.payload(doc))
+        if isinstance(raw, dict) and _TAG not in raw:
+            first, *rest = path
+            if first not in raw:
+                for field, child in self.links(doc):
+                    if field == first:
+                        require(field in SHARED_FIELDS and type(child) is int and 0 < child < doc,
+                                'invalid index shared field')
+                        return self.project(child, rest)
+                raise KeyError(first)
+            value = raw[first]
+            for field in rest:
+                if isinstance(value, dict) and _TAG in value:
+                    value = _decode(value)
+                value = value[field]
+            return _decode(value)
+        value = _decode(raw)
+        for field in path:value = value[field]
+        return value
+
     def init_cache(self):
         self.cache = OrderedDict()
         self.cache_bytes = 0
@@ -195,6 +224,10 @@ class Objects(Mapping):
         doc = self.store.item_document(self.field,key(k))
         if doc is None:raise KeyError(k)
         return self.store.value(doc)
+    def project(self, k, *path):
+        doc = self.store.item_document(self.field,key(k))
+        if doc is None:raise KeyError(k)
+        return self.store.project(doc, path)
     def __contains__(self,k):return self.store.item_document(self.field,key(k)) is not None
     def items(self):
         from .persistent_index import _decode

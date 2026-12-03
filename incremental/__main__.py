@@ -26,6 +26,9 @@ def positive_count(value):
 def parser(include_experiments=True):
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest='command',required=True)
+    front=commands.add_parser('prepare-frontends',help='仅用旧归档准备公开位依赖和指纹；不接收新版或修改目标')
+    front.add_argument('--base-run',required=True)
+    front.add_argument('--out',required=True,help='已存在且版本匹配的旧函数证据目录；写入 frontend 子目录')
     verify = commands.add_parser('verify-netlists',help='独立验证两份完整组合网表；不重跑综合、不发布增量结果')
     verify.add_argument('--gold',required=True,help='参考 Yosys JSON 网表')
     verify.add_argument('--gate',required=True,help='候选 Yosys JSON 网表')
@@ -106,8 +109,10 @@ def main(argv=None):
     if args.command=='verify-netlists':
         print('开始整网验证；进度与结果：'+str(args.out)+'/report.json',file=sys.stderr,flush=True)
     try:
+        from .graph_cache import run as prepare_frontends
         result={'auto':automatic.run,'run':replace.run,'seq-baseline':sequential.baseline,
-                'seq-reuse':sequential.reuse,'verify-netlists':netlist_equivalence.run}[args.command](args)
+                'seq-reuse':sequential.reuse,'verify-netlists':netlist_equivalence.run,
+                'prepare-frontends':prepare_frontends}[args.command](args)
     except (TraceError,OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as exc:
         print('incremental: '+str(exc),file=sys.stderr)
         return 1
@@ -119,7 +124,8 @@ def main(argv=None):
         result={k:result[k] for k in ('status','selected_scopes','checks','failure') if k in result}
     elif args.command in {'seq-baseline','seq-reuse'}:
         result={k:result[k] for k in ('status','reused','next_action','failure') if k in result}
-    result['report']=str(args.out)+('/baseline.json' if args.command=='seq-baseline' else '/report.json')
+    result['report']=str(args.out)+('/frontend-preparation.json' if args.command=='prepare-frontends' else
+                                   '/baseline.json' if args.command=='seq-baseline' else '/report.json')
     print(json.dumps(result,indent=2,ensure_ascii=False))
     return 1 if result.get('status') in {'failed','blocked','unknown','different','invalid','invalidated'} else 0
 

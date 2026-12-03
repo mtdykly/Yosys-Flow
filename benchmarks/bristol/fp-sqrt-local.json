@@ -1,0 +1,19 @@
+{
+  "case": "bristol_fp_sqrt_local",
+  "upstream_file": "https://nigelsmart.github.io/MPC-Circuits/FP-sqrt.txt",
+  "upstream_sha256": "39759ec23e135acd8f9ed4b5ce347bd7a7dedd0f3203717cb9af1a3afa3487d0",
+  "base_sha256": "ced6e491875d013badc976903de00a79811656b7ea45510e7480fce438763f9c",
+  "new_sha256": "defe5eb09913fdd7af8deeaddbf9b38568918f31b2fb75a3f2d213caf0c31b17",
+  "top": "top",
+  "physical_lines": 211590,
+  "mutation": {
+    "line": 206611,
+    "original": "wire n206673; assign n206673 = n206671 & n206672;",
+    "replacement": "wire n206673; assign n206673 = n206671 | n206672;"
+  },
+  "witness": {
+    "in0_hex": "4000000000000000",
+    "base_result_hex": "3ff6a09e667f3bcd",
+    "new_result_hex": "3ff6a09e667f3bcc"
+  }
+}

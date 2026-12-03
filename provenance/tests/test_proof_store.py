@@ -90,6 +90,23 @@ class ProofStoreTests(unittest.TestCase):
         with self.assertRaises((TraceError, ProofBudgetExceeded)):
             StoredPartitioner(reader, 'abc1').region(['ys__n1'])
 
+    def test_missing_boundary_inventory_is_indexed_diagnostic_not_a_proof(self):
+        h='.model t\n.inputs a b\n.outputs ys__n0\n'
+        a=h+'.names a b ys__n0\n11 1\n.end\n'
+        b=h+'.names a b ys__n0\n1- 1\n-1 1\n.end\n'
+        engine=Partitioner(Graph(a),Graph(b))
+        engine.proofs.append(dict(proof='bounded_checkpoint_function_closure_v1',
+            checkpoint={'after':{'command':'dc2'}},unresolved_boundaries=[
+                dict(node='ys__n0',literal=engine.a['ys__n0'],status='candidate_unproved',
+                     candidate_count=1,reasons={'partition_window_node_limit':1})]))
+        _,_,reader=self.store(a,b,[0],engine)
+        detail=reader.boundary_detail('abc1',1,'ys__n0')
+        self.assertFalse(detail['point_correspondence_verified'])
+        self.assertFalse(detail['region_independence_proven'])
+        self.assertEqual(detail['offline_observations'][0]['checkpoint']['after']['command'],'dc2')
+        with self.assertRaises((TraceError,ProofBudgetExceeded)):
+            StoredPartitioner(reader,'abc1').region(['ys__n0'])
+
     def test_database_tamper_wrong_baseline_and_wrong_implementation_rejected(self):
         text = '.model t\n.inputs a b\n.outputs ys__n0\n.names a b ys__n0\n11 1\n.end\n'
         context, _, reader = self.store(text, text, [0])
@@ -206,7 +223,8 @@ class ProofLibraryIntegrationTests(unittest.TestCase):
         root = next(ref for ref,row in context.trace.objects.items()
                     if row.get('record_type')=='cell_create' and row.get('name','').startswith('$and$'))
         error = WindowLimit('export', ['ys__n1'], 1, [], set(), set(), ['ys__n0'])
-        with patch.object(StoredPartitioner, 'region', side_effect=error):
+        with patch.object(StoredPartitioner, 'region', side_effect=error), \
+             patch.object(context.proof_evidence, 'source_bridge', None):
             self.assertIsNone(derive(context, [root]))
         miss = context.proof_evidence.metrics['misses'][0]
         self.assertEqual(miss['missing_evidence_stage'], 'abc_independent_output_boundary')

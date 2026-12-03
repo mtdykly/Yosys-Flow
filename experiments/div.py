@@ -96,10 +96,10 @@ def prepare(args):
     print(json.dumps({'fixture': str(out), 'qualification': 'passed', 'differences': differences}, indent=2))
 
 
-def validate_fixture(path):
-    case = read(CATALOG)
+def validate_fixture(path, catalog=CATALOG):
+    case = read(catalog)
     fixture = read(path / 'fixture.json')
-    require(fixture.get('catalog_sha256') == digest(CATALOG) and
+    require(fixture.get('catalog_sha256') == digest(catalog) and
             fixture.get('qualification') == 'passed', 'prepare and qualify the pinned fixture first')
     for name, expected in [('base.v', case['base_sha256']), ('new.v', case['new_sha256'])]:
         require(digest(path / name) == expected, 'fixture changed: ' + name)
@@ -148,7 +148,7 @@ def summarize(root):
     failed_stages = {name: row for name, row in stages.items()
                      if row.get('status') in ('failed', 'timeout', 'interrupted')}
     result = {
-        'case': 'epfl_div_local', 'status': 'failed' if failed_stages else
+        'case': read(root / 'experiment.json').get('case', 'epfl_div_local'), 'status': 'failed' if failed_stages else
                 'passed' if passed else auto.get('status', 'incomplete'),
         'true_first_incremental': first if auto else None, 'stages': stages,
         'instrumented_synthesis_reused': reused,
@@ -229,9 +229,13 @@ def execute_stage(root, name, command, cpu, timeout, env):
 
 
 def run(args):
-    root, fixture = Path(args.out).resolve(), Path(args.fixture).resolve()
+    fp_sqrt = args.case == 'fp-sqrt'
+    catalog = ROOT / 'benchmarks/bristol/fp-sqrt-local.json' if fp_sqrt else CATALOG
+    root = Path(args.out).resolve()
+    default_fixture = 'bristol-fp-sqrt' if fp_sqrt else 'epfl-div'
+    fixture = Path(args.fixture or ROOT / 'build' / default_fixture).resolve()
     stock, native = str(Path(args.yosys).resolve()), str(Path(args.native_yosys).resolve())
-    validate_fixture(fixture)
+    validate_fixture(fixture, catalog)
     saved = read(root / 'experiment.json')
     capture_argument = getattr(args, 'resume_capture', None) or saved.get('resume_capture', {}).get('directory')
     capture = Path(capture_argument).resolve() if capture_argument else None
@@ -243,12 +247,13 @@ def run(args):
                 config.get('sources') == [str(fixture / 'base.v')] and
                 config.get('passes') == ['synth -top top'] and not config.get('defines') and
                 not config.get('parameters') and not config.get('include_dirs') and
-                manifest.get('capture'), 'resume capture does not match the fixed div baseline')
+                manifest.get('capture'), 'resume capture does not match the selected baseline')
         require(digest(capture / 'capture.json') == manifest['capture']['sha256'], 'capture descriptor changed')
         capture_binding = {'directory': str(capture), 'manifest_sha256': digest(capture / 'manifest.json'),
                            'capture_sha256': manifest['capture']['sha256']}
     plan = commands(root, fixture, stock, native, capture)
-    selected = STAGES if args.stage == 'all' else (args.stage,)
+    order = ('full', 'archive', 'evidence', 'incremental') if fp_sqrt else STAGES
+    selected = order if args.stage == 'all' else (args.stage,)
     cpu = min(os.sched_getaffinity(0)) if args.cpu is None else args.cpu
     require(cpu in os.sched_getaffinity(0), 'CPU is outside current affinity')
     if args.dry_run:
@@ -256,9 +261,11 @@ def run(args):
             print(f'[{name}] ' + shlex.join(plan[name]))
         print('Preview only: no synthesis, proof preparation or output directory created.')
         return
-    binding = {'fixture': str(fixture), 'catalog_sha256': digest(CATALOG), 'cpu': cpu,
+    binding = {'fixture': str(fixture), 'catalog_sha256': digest(catalog), 'cpu': cpu,
                'stock': stock, 'stock_sha256': digest(stock), 'native': native, 'native_sha256': digest(native),
                'stream_replay': False, 'new_RTL_supplied_to_old_preparation': False}
+    if fp_sqrt:
+        binding['case'] = read(catalog)['case']
     if capture_binding:
         binding['resume_capture'] = capture_binding
     for binary in (stock, native):
@@ -267,10 +274,10 @@ def run(args):
         require(args.stage != 'all', 'use a new output directory for a complete first run')
         require(read(root / 'experiment.json') == binding, 'experiment inputs/tools differ')
     else:
-        require(args.stage in ('all', 'archive'), 'start with archive or all')
+        require(args.stage in ('all', order[0]), 'start with ' + order[0] + ' or all')
         root.mkdir(parents=True)
         write_json(root / 'experiment.json', binding)
-    print('EPFL div full workflow: ' + str(root), flush=True)
+    print(f'{read(catalog)["case"]} workflow: {root}', flush=True)
     env = os.environ.copy()
     for key in list(env):
         if key.startswith('YOSYS_FLOW_'):
@@ -315,7 +322,8 @@ def main():
     prep = sub.add_parser('prepare', help='prepare fixed sources and independently replay a functional-change witness')
     prep.add_argument('--out', default=str(ROOT / 'build/epfl-div'))
     runner = sub.add_parser('run', help='old-only archive/evidence, full new synthesis, then true first incremental')
-    runner.add_argument('--fixture', default=str(ROOT / 'build/epfl-div'))
+    runner.add_argument('--case', choices=('div', 'fp-sqrt'), default='div')
+    runner.add_argument('--fixture', help='directory with qualified base.v and new.v')
     runner.add_argument('--out', required=True)
     runner.add_argument('--stage', choices=('all', *STAGES), default='all')
     runner.add_argument('--dry-run', action='store_true')

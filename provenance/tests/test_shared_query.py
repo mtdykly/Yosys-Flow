@@ -47,6 +47,10 @@ class SharedQueryTests(unittest.TestCase):
                             'kind':backend.KIND,'tables':sink.tables}).encode()))
                     store=backend.Store(path)
                     rows=store.field('objects')
+                    with patch.object(store,'value',side_effect=AssertionError('projection expanded a shared document')):
+                        self.assertEqual(rows.project('0','ref'),'0')
+                        with self.assertRaises(KeyError):rows.project('0','absent')
+                    self.assertEqual(store.decoded_records,0)
                     first=rows['0']['origins']; ref=weakref.ref(first)
                     for i in range(600): self.assertIs(rows[str(i)]['origins'],first)
                     self.assertEqual(store.decoded_records,601)
@@ -124,7 +128,7 @@ class SharedQueryTests(unittest.TestCase):
         self.assertLess(len(json.dumps(doc)),len(original)//10)
         for row in doc['region']['cells']:self.assertEqual(cell_origins(doc,row),sources)
         sealed=seal(doc)
-        doc['source_sets']['0'].pop()
+        doc['source_set_base'].pop()
         self.assertNotEqual(seal(doc)['contract_id'],sealed['contract_id'])
 
     def test_compatibility_is_exact_reviewed_pair_not_schema_bypass(self):
@@ -135,3 +139,16 @@ class SharedQueryTests(unittest.TestCase):
             self.assertTrue(compatible(old,new))
             self.assertFalse(compatible(old,{**new,'reader':'future'}))
             self.assertFalse(compatible({**old,'recorder':'tampered'},new))
+
+    def test_near_equal_source_sets_are_lossless_and_v1_still_readable(self):
+        sources=[list(range(2000))+[3000+i] for i in range(40)]
+        original={'region':{'cells':[{'origin_ids':s} for s in sources]},'outputs':[]}
+        for encoding in ('shared_source_sets_v1','shared_source_sets_v2'):
+            doc=deepcopy(original);pack_plan_sources(doc,encoding=encoding)
+            restored=json.loads(json.dumps(doc))
+            self.assertEqual([cell_origins(restored,c) for c in restored['region']['cells']],sources)
+            if encoding.endswith('v2'):
+                self.assertEqual(restored['source_set_base'],list(range(2000)))
+                self.assertLess(len(json.dumps(restored)),len(json.dumps(original))//10)
+                before=seal(restored)['contract_id'];restored['source_set_base'].pop()
+                self.assertNotEqual(before,seal(restored)['contract_id'])

@@ -1,0 +1,20 @@
+{
+  "name": "ANUBIS OpenRISC 1200 LSU",
+  "top": "or1200_lsu",
+  "root": "../../benchmarks/anubis/upstream/or1200/rtl/verilog",
+  "sources": ["or1200_lsu.v", "or1200_mem2reg.v", "or1200_reg2mem.v"],
+  "support": ["timescale.v", "or1200_defines.v"],
+  "include_dirs": ["."],
+  "revisions": [
+    {"name": "swap low load bytes", "changes": [
+      {"file": "or1200_mem2reg.v",
+       "old": "{regdata_hh, regdata_hl, regdata_lh, regdata_ll}",
+       "new": "{regdata_hh, regdata_hl, regdata_ll, regdata_lh}"}
+    ]},
+    {"name": "swap upper store bytes", "changes": [
+      {"file": "or1200_reg2mem.v",
+       "old": "{memdata_hh, memdata_hl, memdata_lh, memdata_ll}",
+       "new": "{memdata_hl, memdata_hh, memdata_lh, memdata_ll}"}
+    ]}
+  ]
+}

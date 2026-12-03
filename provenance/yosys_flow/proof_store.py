@@ -14,15 +14,16 @@ from pathlib import Path
 import sqlite3
 import time
 
-from .abc_partition import Graph, Partitioner
+from .abc_partition import Graph, Partitioner, WindowLimit
 from .boolean import ProofBudgetExceeded
 from .common import digest, require, write_json
 from .persistent_index import _authentication_key, implementation_fingerprint
 
-SCHEMA = 1
+SCHEMA = 2
 FILES = ('proof_store.py', 'proof_regions.py', 'checkpoint_evidence.py',
+         'witness_reuse.py', 'source_bridge.py', 'conditioned_regions.py',
          'proof_checkpoint.py', 'proof_bridge.py', 'prepare_evidence.py','proof_pipeline.py','source_cache.py','contracts.py','reindex.py',
-         'evidence_relations.py','online_evidence.py','boundary_scan.py','boundary_forms.py','fraig_evidence.py','rewrite_recovery.py',
+         'evidence_relations.py','online_evidence.py','boundary_scan.py','boundary_candidates.py','boundary_forms.py','fraig_evidence.py','rewrite_recovery.py',
          'abc_partition.py', 'abc_checkpoints.py', 'abc_lemmas.py', 'abc_copy.py',
          'abc_mapping.py', 'abc_rewrites.py', 'boolean.py', 'structural.py',
          'partition_archive.py', 'source_regions.py', 'region_functions.py')
@@ -66,6 +67,9 @@ class Writer:
           CREATE TABLE users(inv TEXT, side INTEGER, input TEXT, output TEXT,
                              PRIMARY KEY(inv,side,input,output));
           CREATE TABLE cell_nodes(cell TEXT, inv TEXT, node TEXT, PRIMARY KEY(cell,inv,node));
+          CREATE TABLE coverage_stages(inv TEXT, id INTEGER, payload TEXT, PRIMARY KEY(inv,id));
+          CREATE TABLE coverage(inv TEXT, class INTEGER, stage INTEGER, node TEXT, payload TEXT);
+          CREATE INDEX coverage_by_class ON coverage(inv,class,stage);
         ''')
         self.invocations = []
         self.preparation_scope = []
@@ -79,7 +83,17 @@ class Writer:
         interface = {'entry_inputs': engine.first.pis, 'entry_outputs': engine.first.pos,
                      'export_inputs': engine.final.pis, 'export_outputs': engine.final.pos}
         # Proof dependencies are shared once per invocation, not duplicated per node.
-        evidence = dict(evidence or {}, proofs=engine.proofs,
+        proofs=[]
+        for ordinal, proof in enumerate(engine.proofs):
+            coverage=proof.get('unresolved_boundaries',[])
+            proofs.append({k:v for k,v in proof.items() if k!='unresolved_boundaries'})
+            if not coverage:continue
+            self.db.execute('INSERT INTO coverage_stages VALUES(?,?,?)',
+                (inv,ordinal,json.dumps(proof['checkpoint'])))
+            self.db.executemany('INSERT INTO coverage VALUES(?,?,?,?,?)',
+                ((inv,engine.classes.find(row['literal'])//2,ordinal,row['node'],
+                  json.dumps({k:v for k,v in row.items() if k not in ('node','literal')})) for row in coverage))
+        evidence = dict(evidence or {}, proofs=proofs,
                         endpoints={k: self.context.manifest['artifacts'][region['artifacts'][k]]['sha256']
                                    for k in ('input.blif', 'output.blif')})
         self.db.execute('INSERT INTO invocations VALUES(?,?,?)', (inv, json.dumps(interface), json.dumps(evidence)))
@@ -190,6 +204,42 @@ class StoredPartitioner(Partitioner):
         require(source_nodes is None, 'stored partitions use archived public source anchors')
         return Eligible(self.store, self.inv, 1), Eligible(self.store, self.inv, 2), Rows(self.store, self.inv, 2, 'rank')
 
+    def aligned(self, a, b, excluded, limit, allowed_a=None, allowed_b=None):
+        """Keep the proof rule, but explain which *proved* cuts fail to align.
+
+        A stored equality is not a promise that its endpoints form a common,
+        electrically independent cut. Coverage observations are diagnostics;
+        they never authorize a union, a cut, or a larger online budget.
+        """
+        cls=self.classes
+        pi={cls.find(self.a[n])//2 for n in self.first.pis}
+        previous=None
+        for iteration in range(64):
+            try:
+                ao,ab=self.window('entry',a,excluded,limit,allowed_a)
+                bo,bb=self.window('export',b,excluded,limit,allowed_b)
+            except WindowLimit as exc:
+                if previous:
+                    ab,bb,unmatched,counts=previous
+                    rows=[]
+                    for side,names,values in ((1,ab,self.a),(2,bb,self.b)):
+                        for name in sorted(names):
+                            if cls.find(values[name])//2 not in unmatched:continue
+                            if sum(r['side']==side for r in rows)>=8:break
+                            rows.append(self.store.boundary_detail(self.inv,side,name))
+                    exc.detail.update(alignment_iterations=iteration,
+                        last_bounded_window=counts,unmatched_boundary_examples=rows,
+                        interpretation='verified_point_pairs_do_not_yet_form_an_independent_region')
+                raise
+            ac={cls.find(self.a[n])//2 for n in ab}
+            bc={cls.find(self.b[n])//2 for n in bb}
+            unmatched=(ac^bc)-pi
+            if not unmatched:return ao,ab,bo,bb
+            previous=(ab,bb,unmatched,dict(entry_nodes=len(ao),export_nodes=len(bo),
+                entry_boundary=len(ab),export_boundary=len(bb),unmatched_classes=len(unmatched)))
+            excluded.update(2*i for i in unmatched)
+        raise ProofBudgetExceeded('partition_frontier_alignment_limit')
+
     def region(self, seeds, *, source_nodes=None, limit=4096):
         """Same cut rule as Partitioner.region, using indexed frontier membership.
 
@@ -277,7 +327,7 @@ class StoredPartitioner(Partitioner):
 
 
 class Reader:
-    def __init__(self, context, directory):
+    def __init__(self, context, directory, *, load_source_bridge=True):
         start = time.perf_counter()
         self.directory = Path(directory).resolve()
         document = json.loads((self.directory/'manifest.json').read_text())
@@ -303,6 +353,7 @@ class Reader:
                         'region_preparation_seconds': 0.0, 'cache_hits': 0, 'derived_regions': 0,
                         'misses': [], 'node_rows_read': 0}
         self.source=None
+        self.source_bridge=None
         if (self.directory/'relations/manifest.json').is_file():
             from .evidence_relations import validate
             try:self.metrics['typed_evidence']=validate(context,self.directory/'relations')['counts']
@@ -312,6 +363,11 @@ class Reader:
             try:self.source=StoredSource(context,self.directory/'source')
             except BaseException:self.close();raise
             self.metrics['source_representation']=self.source.metrics
+        if load_source_bridge and (self.directory/'source-functions/manifest.json').is_file():
+            from .source_bridge import SourceBridge
+            try:self.source_bridge=SourceBridge(self)
+            except BaseException:self.close();raise
+            self.metrics['source_function_bridge']=self.source_bridge.document['invocations']
         self.metrics['authentication_seconds']=time.perf_counter()-start
         from .proof_regions import cache_path
         path=cache_path(self)
@@ -340,7 +396,24 @@ class Reader:
     def cell_nodes(self, cell):
         return self.db.execute('SELECT inv,node FROM cell_nodes WHERE cell=?', (cell,)).fetchall()
 
+    def boundary_detail(self, inv, side, name):
+        row=self.node(inv,side,name_key(name))
+        require(row is not None,'missing diagnostic boundary node')
+        matches=self.db.execute('SELECT name,literal,public FROM nodes WHERE inv=? AND side=? AND class=? LIMIT 8',
+                               (inv,3-side,row[3])).fetchall()
+        observations=self.db.execute('SELECT c.node,c.payload,s.payload FROM coverage c '
+            'JOIN coverage_stages s ON s.inv=c.inv AND s.id=c.stage '
+            'WHERE c.inv=? AND c.class=? ORDER BY c.stage DESC LIMIT 4',(inv,row[3])).fetchall()
+        return dict(side=side,node=name,literal=row[0],source_public=bool(row[1]) if side==1 else None,
+            point_correspondence_verified=bool(matches),
+            opposite_nodes=[dict(node=n,inverted=bool((literal^row[0])&1),source_public=bool(public))
+                            for n,literal,public in matches],
+            offline_observations=[dict(node=n,**json.loads(payload),checkpoint=json.loads(stage))
+                                  for n,payload,stage in observations],
+            region_independence_proven=False)
+
     def close(self):
+        if self.source_bridge is not None:self.source_bridge.close();self.source_bridge=None
         if self.source is not None:self.source.close();self.source=None
         for method in ('node', 'users', 'sides', 'public_class'): getattr(self, method).cache_clear()
         self.db.close()

@@ -124,7 +124,7 @@ def validate_bindings(contract, patch, bindings):
     return result
 
 
-def splice(module, contract, patch, bindings):
+def splice(module, contract, patch, bindings, *, conditional_edit=None):
     """Keep every outside gate and pin unchanged; only replace selected drivers.
 
     Buffers bind local outputs to old wires, including constant, passthrough and
@@ -132,6 +132,11 @@ def splice(module, contract, patch, bindings):
     """
     require(contract['verification']['status'] == 'verified_old_region',
             'experiment requires a verified old region; candidate evidence must be resolved first')
+    if contract.get('conditions',{}).get('requires_edit_input_preservation'):
+        require(conditional_edit is not None and conditional_edit.get('contract_id')==contract['contract_id'],
+                'conditional region requires edit-specific preservation evidence')
+        from .conditioned_edit import verify_splice_authorization
+        verify_splice_authorization(conditional_edit,module,contract,patch,bindings)
     selected = {unescape(c['name']) for c in contract['region']['cells']}
     require(selected and selected <= module['cells'].keys(), 'replacement requires selected final gates')
     check_network(module); check_network(patch)
@@ -354,6 +359,8 @@ def _run(args, *, validated_context=None):
     additional_hashes=getattr(args,'additional_input_hashes',{})
     require(all(digest(p)==h for p,h in additional_hashes.items()),'new input changed since frontend elaboration')
     source_hashes.update(additional_hashes)
+    from .conditioned_edit import verify_handoff
+    conditional_edit=verify_handoff(context,contract,patch_source,bindings,new_frontend)
     out.mkdir(parents=True)
     work = out/'work'; work.mkdir()
     report = {'schema_version':1, 'status':'running', 'base_run':str(context.directory),
@@ -367,6 +374,7 @@ def _run(args, *, validated_context=None):
         'base_netlist_view':context.trace.view_rule, 'output_representation':'flat_generic_gate_netlist',
         'complete_causal_history':False, 'safe_for_arbitrary_future_edits':False,
         'new_design_synthesis_used_only_as_validation_oracle':True, 'timings':timings}
+    if conditional_edit:report['conditional_input_verification']=conditional_edit
     if archived:
         report['baseline_input_policy']='archived_hashed_frontend_and_netlist'
         report['changed_or_missing_old_files']=context.input_changes()
@@ -393,8 +401,12 @@ def _run(args, *, validated_context=None):
         patch = deepcopy(patch)
         patch['cells'] = {n:c for n,c in patch['cells'].items() if n not in metadata}
         report['local_non_electrical_scopeinfo'] = sorted(metadata)
+        if conditional_edit:
+            from .conditioned_edit import bind_mapped_patch
+            conditional_edit=bind_mapped_patch(conditional_edit,patch)
+            report['conditional_input_verification']=conditional_edit
         stage = 'binding_and_splice'; step = time.perf_counter()
-        module, stats = splice(base['modules'][top],contract,patch,bindings)
+        module, stats = splice(base['modules'][top],contract,patch,bindings,conditional_edit=conditional_edit)
         timings['binding_validation_and_splice_seconds'] = time.perf_counter()-step
         report['splice'] = stats
         # Measure a complete stitched netlist, before post-generation proofs.

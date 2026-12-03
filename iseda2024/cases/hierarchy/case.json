@@ -1,0 +1,14 @@
+{
+  "name": "hierarchy",
+  "top": "top",
+  "root": "rtl",
+  "sources": ["top.v", "pair.v", "lanes.v"],
+  "revisions": [
+    {"name": "change lane logic", "changes": [
+      {"file": "lanes.v", "old": "(a + b) ^ MASK", "new": "(a - b) ^ MASK"}
+    ]},
+    {"name": "change pair wiring", "changes": [
+      {"file": "pair.v", "old": "assign y[7:4] = hi;", "new": "assign y[7:4] = lo;"}
+    ]}
+  ]
+}

@@ -21,6 +21,7 @@ def parser():
     evidence.add_argument('--structural-only', action='store_true', help='仅持久化结构恒等关系，不运行检查点证明')
     evidence.add_argument('--refine-outputs', action='store_true', help='离线尝试细化所有旧输出的缺失边界，可能耗时较长')
     evidence.add_argument('--resume',action='store_true',help='从同一 --out 的已认证检查点继续；不接受旧版未签名临时材料')
+    evidence.add_argument('--reuse-witnesses',help='新建证据库时复用旧库的已认证捕获见证；不导入函数库或修改区域缓存')
     evidence.add_argument('--enhance-budget',type=float,default=3600,help='本次增强计算墙钟预算；默认 3600 秒，0 不限；基础准备另计')
     evidence.add_argument('--batch-outputs',type=int,default=8,help='每批旧输出数量，完成后提交证据，默认 8')
     evidence.add_argument('--cache-engines',type=int,default=1,help='内存保留的桥接计算状态数量，默认 1，其余使用已认证磁盘状态')

@@ -106,10 +106,20 @@ class AutomaticTests(unittest.TestCase):
             result,out=self.execute('compare_local9','shared-source-plan')
             self.assertEqual(result['status'],'passed',result.get('failure'))
             plan=json.loads((out/'replacement-plan.json').read_text())
-            self.assertEqual(plan['source_set_encoding'],'shared_source_sets_v1')
+            self.assertEqual(plan['source_set_encoding'],'shared_source_sets_v2')
             self.assertTrue(all('origin_set_id' in c and 'origin_ids' not in c for c in plan['region']['cells']))
             context=ContractContext(result['base_run'],compact=True)
             context.validate(plan)
+            legacy_context=ContractContext(result['base_run'],compact=True)
+            legacy_context._source_encoding='shared_source_sets_v1'
+            def legacy_plan(recipe):
+                recipe=deepcopy(recipe)
+                if 'parent' in recipe:recipe['parent']=legacy_plan(recipe['parent']['derivation'])
+                if 'parents' in recipe:recipe['parents']=[legacy_plan(p['derivation']) for p in recipe['parents']]
+                return legacy_context.build(recipe)
+            legacy=legacy_plan(plan['derivation'])
+            self.assertEqual(legacy['source_set_encoding'],'shared_source_sets_v1')
+            ContractContext(result['base_run'],compact=True).validate(legacy)
             from yosys_flow.contracts import export_selection, seal
             self.assertTrue(all('all_origins' in c for c in export_selection(context,plan)['final_cells']))
             altered=deepcopy(plan)

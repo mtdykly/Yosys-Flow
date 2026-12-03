@@ -73,6 +73,12 @@ def _prepare(args,destination,*,context=None,staged=None):
     resume=getattr(args,'resume',False)
     policy={'structural_only':args.structural_only,'cec_timeout':args.cec_timeout}
     store=CheckpointStore(destination/'work',context.baseline['manifest_sha256'],policy,resume=resume)
+    imported=None
+    if getattr(args,'reuse_witnesses',None):
+        require(not resume and not staged and not args.structural_only,
+                'witness reuse requires a fresh full evidence preparation')
+        from .witness_reuse import adopt
+        imported=adopt(context,args.reuse_witnesses,destination,store)
     if staged:
         staged.adopt(context,destination,store)
     timings={'archive_load_seconds':time.perf_counter()-start,'base_evidence_seconds':0.0,
@@ -81,6 +87,7 @@ def _prepare(args,destination,*,context=None,staged=None):
             'resumed':resume,'invocations':[],'complete_causal_history':False,'evidence_directory':str(destination.resolve()),
             'validated_context_reused':reused,'decoded_abc_reused':len(staged.entries) if staged else 0}
     if staged:report['replay_witness_capture_seconds']=staged.seconds
+    if imported:report['witness_reuse']=imported
     session_id=uuid.uuid4().hex
     deadline=None;phase_started=time.perf_counter();active_phase=None;phase_times={}
     active_base_started=None
@@ -129,7 +136,7 @@ def _prepare(args,destination,*,context=None,staged=None):
                         (scan_boundaries and not metadata.get('boundary_scan_complete')))
                     if need_witnesses:
                         witnesses=Checkpoints(context,region,witness_path,progress,cec_timeout=args.cec_timeout,
-                                              resume=resume or bool(staged))
+                                              resume=resume or bool(staged) or bool(imported))
                         store.completed[key+':witnesses']=str(witnesses.directory.relative_to(destination));store.commit()
                         def completed(done):
                             metadata['installed']=done;store.save(key,engine,metadata);publication(engine)
@@ -208,6 +215,17 @@ def _prepare(args,destination,*,context=None,staged=None):
                                               'outputs_attempted':len(metadata['outputs'])})
                 del engine,witnesses
             require(report.get('base_available'),'no captured ABC invocation available')
+            if not args.structural_only:
+                from .source_bridge import prepare as prepare_source_functions
+                progress('prepare_original_input_source_functions')
+                bridge_start=time.perf_counter()
+                report['source_function_bridge']=prepare_source_functions(context,destination)
+                timings['source_function_bridge_seconds']=time.perf_counter()-bridge_start
+                from incremental.graph_cache import prepare as prepare_frontend
+                progress('prepare_old_public_dependencies')
+                frontend_started=time.perf_counter()
+                report['frontend_dependencies']=prepare_frontend(context,destination/'frontend')
+                timings['frontend_dependency_seconds']=time.perf_counter()-frontend_started
             report.update(status='ready',enhancement_complete=bool(args.refine_outputs))
     except (StopPreparation,KeyboardInterrupt) as exc:
         report.update(status='base_ready_partial' if report.get('base_available') else 'interrupted',

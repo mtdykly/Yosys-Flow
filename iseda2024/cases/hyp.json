@@ -1,0 +1,13 @@
+{
+  "name": "EPFL hyp",
+  "top": "top",
+  "root": "../../runs/hyp-incremental-20261109/fixture",
+  "sources": ["base.v"],
+  "partition_blocks": 10,
+  "proof_engine": "cec",
+  "revisions": [
+    {"name": "one AND changed to OR", "changes": [
+      {"file": "base.v", "from": "../../runs/hyp-incremental-20261109/fixture/new.v"}
+    ]}
+  ]
+}

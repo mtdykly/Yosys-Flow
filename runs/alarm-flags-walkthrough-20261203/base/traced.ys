@@ -1,0 +1,11 @@
+flow_start "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/yosys.jsonl" 0e103f22c38a494294a9f1c8492e4b65
+read_verilog -sv -defer "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v"
+hierarchy -check -top top 
+flow_hierarchy
+write_rtlil "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/frontend.il"
+synth -top top
+check -assert
+write_json "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/after.json"
+write_rtlil "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/after.il"
+flow_stop
+write_verilog "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/after.v"

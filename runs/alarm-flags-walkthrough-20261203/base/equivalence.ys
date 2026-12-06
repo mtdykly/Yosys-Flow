@@ -1,0 +1,12 @@
+read_rtlil "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/baseline.il"
+rename top gold
+design -stash gold_design
+read_rtlil "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/after.il"
+rename top gate
+design -stash gate_design
+design -copy-from gold_design -as gold gold
+design -copy-from gate_design -as gate gate
+equiv_make -inames gold gate equiv
+hierarchy -top equiv
+opt_clean
+equiv_status -assert

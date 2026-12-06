@@ -1,0 +1,93 @@
+{
+  "rule": "scoped_dch_copy_independent_cuts_v1",
+  "event": 72,
+  "before": 70,
+  "after": 71,
+  "source_facts": 3,
+  "verified": 18,
+  "total": 18,
+  "explicit_local_proofs": 9,
+  "unknown": [],
+  "complete": true,
+  "links": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      10,
+      18
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      13,
+      22
+    ],
+    [
+      14,
+      24
+    ],
+    [
+      15,
+      26
+    ],
+    [
+      16,
+      28
+    ],
+    [
+      18,
+      28
+    ],
+    [
+      19,
+      30
+    ],
+    [
+      21,
+      30
+    ]
+  ],
+  "outputs": [
+    "copy_output_0",
+    "copy_output_1",
+    "copy_output_2",
+    "copy_output_3"
+  ],
+  "unknown_outputs": []
+}

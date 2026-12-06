@@ -1,0 +1,24 @@
+
+-- Executing script file `candidate-export.ys' --
+
+1. Executing JSON frontend.
+Importing module top from JSON tree.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \top
+
+2.2. Analyzing design hierarchy..
+Top module:  \top
+Removed 0 unused modules.
+
+3. Executing RTLIL backend.
+Output filename: candidate.il
+
+4. Executing Verilog backend.
+
+4.1. Executing BMUXMAP pass.
+
+4.2. Executing DEMUXMAP pass.
+Dumping module `\top'.

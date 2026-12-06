@@ -1,0 +1,50 @@
+{
+  "rule": "changed_pre_proc_assignments_v1",
+  "seeds": [
+    {
+      "wire": "\\alarm",
+      "offset": 0,
+      "old_fingerprint": "5a9b4bfb12c543d137dad4452a8762b71a140a623a0f29425afb3afd004f7d6c",
+      "new_fingerprint": "b9434ff5102e66e245b0ecfafa5fa1fe644559c20fd0ce98170af1dc3ab68d80",
+      "definition_kind": "cell",
+      "instance": "top",
+      "selectors": [
+        {
+          "source": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+          "line": 4,
+          "end_line": 4,
+          "column": 18,
+          "end_column": 34,
+          "object": null,
+          "instance": "top"
+        }
+      ],
+      "impact_selection": [
+        {
+          "rule": "captured_operator_creation",
+          "roots": [
+            "native:cell_3@0"
+          ],
+          "unchanged_operand_sources_removed": false,
+          "operand_binding_must_be_verified": true
+        }
+      ]
+    }
+  ],
+  "expansions": [],
+  "timings_seconds": {
+    "old_graph_load_or_build": 0.0010471129789948463,
+    "new_graph_build": 0.00022857403382658958,
+    "statement_difference": 0.00018200324848294258
+  },
+  "seed_cell_count": 1,
+  "status": "ready",
+  "selected_cell_count": 1,
+  "copied_coarse_cell_count": 1,
+  "anchor_queries": {
+    "on_demand": false,
+    "available_new_bits": 0,
+    "visited_new_bits": 0,
+    "resolved_source_rows": 10
+  }
+}

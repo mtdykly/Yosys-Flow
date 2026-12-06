@@ -1,0 +1,1874 @@
+{
+  "run_id": "0e103f22c38a494294a9f1c8492e4b65",
+  "direction": "forward",
+  "matched": true,
+  "instance": null,
+  "instance_catalog": {
+    "top": {
+      "module": "top",
+      "parts": [
+        "top"
+      ],
+      "parameters": {},
+      "bindings": {},
+      "snapshot_event": 41
+    }
+  },
+  "netlist_view": "recorded_final_module",
+  "recorded_flatten_events": [],
+  "seeds": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "sources": [
+    {
+      "column": 10,
+      "end_column": 34,
+      "end_line": 4,
+      "file": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+      "id": 6,
+      "kind": "AST_ASSIGN",
+      "line": 4,
+      "module": "\\top",
+      "record_type": "source",
+      "seq": 8,
+      "step_id": 1
+    },
+    {
+      "column": 10,
+      "end_column": 15,
+      "end_line": 4,
+      "file": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+      "id": 7,
+      "kind": "AST_IDENTIFIER",
+      "line": 4,
+      "module": "\\top",
+      "record_type": "source",
+      "seq": 9,
+      "step_id": 1
+    },
+    {
+      "column": 18,
+      "end_column": 34,
+      "end_line": 4,
+      "file": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+      "id": 8,
+      "kind": "AST_BIT_AND",
+      "line": 4,
+      "module": "\\top",
+      "record_type": "source",
+      "seq": 10,
+      "step_id": 1
+    },
+    {
+      "column": 18,
+      "end_column": 26,
+      "end_line": 4,
+      "file": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+      "id": 9,
+      "kind": "AST_IDENTIFIER",
+      "line": 4,
+      "module": "\\top",
+      "record_type": "source",
+      "seq": 11,
+      "step_id": 1
+    },
+    {
+      "column": 29,
+      "end_column": 34,
+      "end_line": 4,
+      "file": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+      "id": 10,
+      "kind": "AST_IDENTIFIER",
+      "line": 4,
+      "module": "\\top",
+      "record_type": "source",
+      "seq": 12,
+      "step_id": 1
+    }
+  ],
+  "final_cells": [
+    {
+      "ref": "native:cell_13@2",
+      "module": "\\top",
+      "name": "$abc$80$auto$blifparse.cc:397:parse_blif$84",
+      "type": "$_AND_",
+      "precision": "abc_internal_cut",
+      "origin_ids": [
+        6,
+        8
+      ],
+      "source_path_status": "not_established",
+      "source_gap_ids": [],
+      "all_origins": [
+        {
+          "column": 10,
+          "end_column": 34,
+          "end_line": 4,
+          "file": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+          "id": 6,
+          "kind": "AST_ASSIGN",
+          "line": 4,
+          "module": "\\top",
+          "record_type": "source",
+          "seq": 8,
+          "step_id": 1
+        },
+        {
+          "column": 18,
+          "end_column": 34,
+          "end_line": 4,
+          "file": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+          "id": 8,
+          "kind": "AST_BIT_AND",
+          "line": 4,
+          "module": "\\top",
+          "record_type": "source",
+          "seq": 10,
+          "step_id": 1
+        }
+      ],
+      "consumers": [
+        {
+          "kind": "module_port",
+          "name": "alarm",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "final_connections": [
+    {
+      "abc_boundary": 7,
+      "abc_invocation": "native:abc_1",
+      "abc_node": "",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [
+        "native:cell_12@1",
+        "native:cell_11@1",
+        "native:cell_10@1",
+        "native:cell_9@1"
+      ],
+      "lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "module": "\\top",
+      "operation": "abc_region",
+      "origins": [
+        6,
+        8
+      ],
+      "precision": "abc_internal_cut",
+      "record_type": "connection_state",
+      "ref": "native:connection_20",
+      "rhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "seq": 402,
+      "source_offsets": [],
+      "step_id": 103,
+      "original_lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "offsets": [
+        0
+      ],
+      "revision": 1,
+      "reason": "opt_clean_alias_representative",
+      "recorded_origins": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        13,
+        16,
+        18
+      ],
+      "recorded_precision": "abc_region_candidate",
+      "lhs_bits": [
+        9
+      ],
+      "rhs_bits": [
+        9
+      ],
+      "source_path_status": "not_established",
+      "source_gap_ids": []
+    },
+    {
+      "abc_boundary": -1,
+      "abc_invocation": "",
+      "abc_node": "",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [],
+      "lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "module": "\\top",
+      "operation": "",
+      "origins": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "precision": "bit_range",
+      "record_type": "connection_state",
+      "ref": "native:connection_4",
+      "rhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "seq": 94,
+      "source_offsets": [],
+      "step_id": 21,
+      "original_lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "offsets": [
+        0
+      ],
+      "revision": 1,
+      "reason": "opt_clean_alias_representative",
+      "recorded_origins": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "recorded_precision": "bit_range",
+      "lhs_bits": [
+        9
+      ],
+      "rhs_bits": [
+        9
+      ],
+      "source_path_status": "not_established",
+      "source_gap_ids": []
+    }
+  ],
+  "final_non_cell_objects": [
+    {
+      "abc_boundary": 7,
+      "abc_invocation": "native:abc_1",
+      "abc_node": "",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [
+        "native:cell_12@1",
+        "native:cell_11@1",
+        "native:cell_10@1",
+        "native:cell_9@1"
+      ],
+      "lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "module": "\\top",
+      "operation": "abc_region",
+      "origins": [
+        6,
+        8
+      ],
+      "precision": "abc_internal_cut",
+      "record_type": "connection_state",
+      "ref": "native:connection_20",
+      "rhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "seq": 402,
+      "source_offsets": [],
+      "step_id": 103,
+      "original_lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "offsets": [
+        0
+      ],
+      "revision": 1,
+      "reason": "opt_clean_alias_representative",
+      "recorded_origins": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        13,
+        16,
+        18
+      ],
+      "recorded_precision": "abc_region_candidate",
+      "lhs_bits": [
+        9
+      ],
+      "rhs_bits": [
+        9
+      ],
+      "source_path_status": "not_established",
+      "source_gap_ids": []
+    },
+    {
+      "abc_boundary": -1,
+      "abc_invocation": "",
+      "abc_node": "",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [],
+      "lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "module": "\\top",
+      "operation": "",
+      "origins": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "precision": "bit_range",
+      "record_type": "connection_state",
+      "ref": "native:connection_4",
+      "rhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "seq": 94,
+      "source_offsets": [],
+      "step_id": 21,
+      "original_lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "offsets": [
+        0
+      ],
+      "revision": 1,
+      "reason": "opt_clean_alias_representative",
+      "recorded_origins": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "recorded_precision": "bit_range",
+      "lhs_bits": [
+        9
+      ],
+      "rhs_bits": [
+        9
+      ],
+      "source_path_status": "not_established",
+      "source_gap_ids": []
+    }
+  ],
+  "retired_cells": [
+    {
+      "abc_invocation": "",
+      "abc_outputs": [],
+      "operation": "techmap",
+      "reason": "techmap",
+      "record_type": "cell_remove",
+      "ref": "native:cell_3@2",
+      "seq": 337,
+      "step_id": 92,
+      "origins": [
+        6,
+        8
+      ]
+    },
+    {
+      "abc_invocation": "native:abc_1",
+      "abc_outputs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "operation": "",
+      "reason": "abc",
+      "record_type": "cell_remove",
+      "ref": "native:cell_10@1",
+      "seq": 367,
+      "step_id": 98,
+      "origins": [
+        6,
+        8
+      ]
+    }
+  ],
+  "process_actions": [],
+  "process_proof_nodes": [],
+  "process_discards": [],
+  "action_level_refs": [],
+  "retired_connections": [],
+  "techmap_bit_maps": [
+    {
+      "input": "native:cell_3@2",
+      "links": [
+        {
+          "offset": 0,
+          "port": "\\Y",
+          "signal": [
+            {
+              "offset": 0,
+              "wire": "\\alarm"
+            }
+          ],
+          "source_offset": 0,
+          "source_port": "\\Y",
+          "source_signal": [
+            {
+              "offset": 0,
+              "wire": "\\alarm"
+            }
+          ],
+          "target_signal": [
+            {
+              "offset": 0,
+              "wire": "\\alarm"
+            }
+          ]
+        }
+      ],
+      "meaning": "actual_output_boundary_correspondence",
+      "record_type": "techmap_bit_map",
+      "ref": "native:cell_10@1",
+      "seq": 339,
+      "step_id": 92
+    }
+  ],
+  "abc_refinement_fallbacks": [],
+  "abc_internal": [
+    {
+      "invocation_id": "native:abc_1",
+      "schema": 5,
+      "abc_commit": "e026ed5380f3bdc3beea2ff9ffc23236fc549d5b",
+      "command_count": 15,
+      "network_count": 39,
+      "aig_replacements": 6,
+      "equivalence_events": {
+        "dch_sat_merge": 1,
+        "dch_structural_merge": 2,
+        "dch_representative": 1,
+        "dch_choice_link": 1
+      },
+      "mapped_clones": 0,
+      "entry_copies": 4,
+      "history_copies": 3,
+      "mapped_cuts": 4,
+      "cleanup_copies": 1,
+      "cleanup_deleted_objects": 0,
+      "commands": [
+        "read_blif",
+        "read_library",
+        "strash",
+        "&get",
+        "&fraig",
+        "&put",
+        "scorr",
+        "dc2",
+        "dretime",
+        "strash",
+        "&get",
+        "&dch",
+        "&nf",
+        "&put",
+        "write_blif"
+      ],
+      "internal_hook_coverage": "partial",
+      "complete_rewrite_history": false,
+      "truth_table_input_limit": 10,
+      "function_proof": {
+        "backend": "truth_table",
+        "status": "verified"
+      },
+      "verified_aig_replacements": 6,
+      "verified_equivalences": 5,
+      "verified_history_copies": 3,
+      "verified_entry_copies": 4,
+      "region_input_count": 6,
+      "entry_lineage": {
+        "available": true,
+        "scope": "entry_to_fraig_cleanup",
+        "copy_events": [
+          9,
+          14,
+          16,
+          18
+        ],
+        "merged_root_pairs": 0,
+        "mapped_entry_objects": 10,
+        "cleanup_copy_event": 26,
+        "cleanup_deleted_objects": 0
+      },
+      "local_function_resources": [],
+      "local_proof_failures": [],
+      "local_match_rejections": [],
+      "stage_witness_failures": [],
+      "proved_import_nodes": 4,
+      "joint_proved_import_nodes": 0,
+      "joint_groups": 0,
+      "equivalence_groups": 0,
+      "unproved_import_nodes": [],
+      "unproved_import_reasons": {},
+      "fallback_reason": null,
+      "failure_category": null,
+      "failure_phase": null
+    }
+  ],
+  "joint_cut_proven_refs": [],
+  "cut_proven_refs": [
+    "native:cell_13@2"
+  ],
+  "abc_associations": [
+    {
+      "ref": "native:cell_13@0",
+      "invocation_id": "native:abc_1",
+      "mapped_node": "$auto$blifparse.cc:397:parse_blif$84",
+      "output_boundaries": [
+        7
+      ],
+      "inputs": [
+        "native:cell_10@1"
+      ],
+      "precision": "abc_internal_cut",
+      "method": "internal_stage_witnesses_and_verified_local_cut",
+      "internal_rewrite_provenance": false,
+      "matches": [
+        {
+          "entry_root": 14,
+          "input_cells": [
+            "native:cell_10@1"
+          ],
+          "output_inverted": false,
+          "boundary_matches": [
+            {
+              "entry_node": 12,
+              "mapped_input": 1,
+              "inverted": false
+            },
+            {
+              "entry_node": 4,
+              "mapped_input": 0,
+              "inverted": false
+            }
+          ],
+          "stage_witnesses": [
+            {
+              "snapshot": 3,
+              "nodes": [
+                14,
+                10
+              ]
+            },
+            {
+              "snapshot": 10,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 19,
+              "nodes": [
+                12,
+                16
+              ]
+            },
+            {
+              "snapshot": 27,
+              "nodes": [
+                12,
+                16
+              ]
+            },
+            {
+              "snapshot": 30,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 33,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 42,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 45,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 48,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 51,
+              "nodes": [
+                12,
+                16
+              ]
+            },
+            {
+              "snapshot": 73,
+              "nodes": [
+                15,
+                19
+              ]
+            },
+            {
+              "snapshot": 81,
+              "nodes": [
+                15,
+                19
+              ]
+            },
+            {
+              "snapshot": 87,
+              "nodes": [
+                14,
+                10
+              ]
+            }
+          ],
+          "mapping_events": [
+            80
+          ]
+        }
+      ],
+      "export_snapshot": 93,
+      "export_node": 20,
+      "conversion_events": [
+        86,
+        92
+      ],
+      "complete_rewrite_history": false
+    },
+    {
+      "ref": "native:connection_20",
+      "invocation_id": "native:abc_1",
+      "mapped_node": "$auto$blifparse.cc:397:parse_blif$84",
+      "output_boundaries": [
+        7
+      ],
+      "inputs": [
+        "native:cell_10@1"
+      ],
+      "precision": "abc_internal_cut",
+      "method": "internal_stage_witnesses_and_verified_local_cut",
+      "internal_rewrite_provenance": false,
+      "matches": [
+        {
+          "entry_root": 14,
+          "input_cells": [
+            "native:cell_10@1"
+          ],
+          "output_inverted": false,
+          "boundary_matches": [
+            {
+              "entry_node": 12,
+              "mapped_input": 1,
+              "inverted": false
+            },
+            {
+              "entry_node": 4,
+              "mapped_input": 0,
+              "inverted": false
+            }
+          ],
+          "stage_witnesses": [
+            {
+              "snapshot": 3,
+              "nodes": [
+                14,
+                10
+              ]
+            },
+            {
+              "snapshot": 10,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 19,
+              "nodes": [
+                12,
+                16
+              ]
+            },
+            {
+              "snapshot": 27,
+              "nodes": [
+                12,
+                16
+              ]
+            },
+            {
+              "snapshot": 30,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 33,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 42,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 45,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 48,
+              "nodes": [
+                16,
+                10
+              ]
+            },
+            {
+              "snapshot": 51,
+              "nodes": [
+                12,
+                16
+              ]
+            },
+            {
+              "snapshot": 73,
+              "nodes": [
+                15,
+                19
+              ]
+            },
+            {
+              "snapshot": 81,
+              "nodes": [
+                15,
+                19
+              ]
+            },
+            {
+              "snapshot": 87,
+              "nodes": [
+                14,
+                10
+              ]
+            }
+          ],
+          "mapping_events": [
+            80
+          ]
+        }
+      ],
+      "export_snapshot": 93,
+      "export_node": 20,
+      "conversion_events": [
+        86,
+        92
+      ],
+      "complete_rewrite_history": false
+    }
+  ],
+  "abc_regions": [
+    {
+      "artifacts": {
+        "input.blif": "yosys.jsonl.abc_1.input.blif",
+        "input.blif.flow.jsonl": "yosys.jsonl.abc_1.input.blif.flow.jsonl",
+        "output.blif": "yosys.jsonl.abc_1.output.blif",
+        "script": "yosys.jsonl.abc_1.script"
+      },
+      "executable": "/workspace/Yosys-Flow/build/abc/install/bin/yosys-abc",
+      "input_nodes": [
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 0
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 1
+        },
+        {
+          "cell": "native:cell_12@1",
+          "fanins": [
+            0,
+            1
+          ],
+          "id": 2
+        },
+        {
+          "cell": "native:cell_9@1",
+          "fanins": [
+            8,
+            9
+          ],
+          "id": 3
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 4
+        },
+        {
+          "cell": "native:cell_11@1",
+          "fanins": [
+            3,
+            4
+          ],
+          "id": 5
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 6
+        },
+        {
+          "cell": "native:cell_10@1",
+          "fanins": [
+            3,
+            6
+          ],
+          "id": 7
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 8
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 9
+        }
+      ],
+      "input_ports": [
+        0,
+        1,
+        4,
+        6,
+        8,
+        9
+      ],
+      "inputs": [
+        "native:cell_12@1",
+        "native:cell_11@1",
+        "native:cell_10@1",
+        "native:cell_9@1"
+      ],
+      "internal_trace_schema": 5,
+      "invocation_id": "native:abc_1",
+      "module": "\\top",
+      "origins": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        13,
+        16,
+        18
+      ],
+      "output_ports": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "precision": "abc_region_candidate",
+      "record_type": "abc_region",
+      "seq": 369,
+      "signals": [
+        {
+          "offset": 0,
+          "wire": "\\alive_a"
+        },
+        {
+          "offset": 0,
+          "wire": "\\alive_b"
+        },
+        {
+          "offset": 0,
+          "wire": "\\healthy"
+        },
+        {
+          "offset": 0,
+          "wire": "\\mismatch"
+        },
+        {
+          "offset": 0,
+          "wire": "\\log_enable"
+        },
+        {
+          "offset": 0,
+          "wire": "\\log_event"
+        },
+        {
+          "offset": 0,
+          "wire": "\\armed"
+        },
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        },
+        {
+          "offset": 0,
+          "wire": "\\a"
+        },
+        {
+          "offset": 0,
+          "wire": "\\b"
+        }
+      ],
+      "step_id": 98
+    }
+  ],
+  "resolution": "cells_found",
+  "empty_result_means_no_effect": false,
+  "association_precision": [
+    "abc_internal_cut",
+    "bit_range"
+  ],
+  "cell_level_refs": [],
+  "candidate_cell_refs": [],
+  "end_to_end_exact": false,
+  "object_coverage_gaps": [],
+  "edges": [
+    {
+      "from": 6,
+      "to": "native:cell_3@0",
+      "event_id": 28,
+      "capture": "ast_generation_scope",
+      "precision": "cell"
+    },
+    {
+      "from": 8,
+      "to": "native:cell_3@0",
+      "event_id": 28,
+      "capture": "ast_generation_scope",
+      "precision": "cell"
+    },
+    {
+      "from": 6,
+      "to": "native:connection_4",
+      "event_id": 29,
+      "capture": "assignment_generation",
+      "precision": "bit_range"
+    },
+    {
+      "from": 7,
+      "to": "native:connection_4",
+      "event_id": 29,
+      "capture": "assignment_generation",
+      "precision": "bit_range"
+    },
+    {
+      "from": 8,
+      "to": "native:connection_4",
+      "event_id": 29,
+      "capture": "assignment_generation",
+      "precision": "bit_range"
+    },
+    {
+      "from": 9,
+      "to": "native:connection_4",
+      "event_id": 29,
+      "capture": "assignment_generation",
+      "precision": "bit_range"
+    },
+    {
+      "from": 10,
+      "to": "native:connection_4",
+      "event_id": 29,
+      "capture": "assignment_generation",
+      "precision": "bit_range"
+    },
+    {
+      "from": "native:cell_3@0",
+      "to": "native:cell_3@1",
+      "event_id": 36,
+      "capture": "structural_observation",
+      "precision": "cell"
+    },
+    {
+      "from": "native:cell_3@1",
+      "to": "native:cell_3@2",
+      "event_id": 99,
+      "capture": "structural_observation",
+      "precision": "cell"
+    },
+    {
+      "from": "native:cell_3@2",
+      "to": "native:cell_10@0",
+      "event_id": 336,
+      "capture": "techmap",
+      "precision": "cell"
+    },
+    {
+      "from": "native:cell_10@0",
+      "to": "native:cell_10@1",
+      "event_id": 338,
+      "capture": "techmap_output",
+      "precision": "cell"
+    },
+    {
+      "from": "native:cell_10@1",
+      "to": "native:abc_1",
+      "event_id": 369,
+      "capture": "abc_region_inputs",
+      "precision": "cell"
+    },
+    {
+      "from": "native:cell_10@1",
+      "to": "native:cell_13@0",
+      "event_id": 371,
+      "capture": "abc_internal_cut",
+      "precision": "abc_internal_cut"
+    },
+    {
+      "from": "native:cell_10@1",
+      "to": "native:connection_20",
+      "event_id": 381,
+      "capture": "abc_internal_cut",
+      "precision": "abc_internal_cut"
+    },
+    {
+      "from": "native:cell_13@0",
+      "to": "native:cell_13@1",
+      "event_id": 385,
+      "capture": "structural_observation",
+      "precision": "abc_internal_cut"
+    },
+    {
+      "from": "native:cell_13@1",
+      "to": "native:cell_13@2",
+      "event_id": 406,
+      "capture": "structural_observation",
+      "precision": "abc_internal_cut"
+    }
+  ],
+  "events": [
+    {
+      "abc_boundary": -1,
+      "abc_invocation": "",
+      "abc_node": "",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [],
+      "module": "\\top",
+      "name": "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v:4$2",
+      "operation": "",
+      "origins": [
+        6,
+        8
+      ],
+      "precision": "cell",
+      "record_type": "cell_create",
+      "ref": "native:cell_3@0",
+      "seq": 28,
+      "step_id": 2
+    },
+    {
+      "abc_boundary": -1,
+      "abc_invocation": "",
+      "abc_node": "",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [],
+      "lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "module": "\\top",
+      "operation": "",
+      "origins": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "precision": "bit_range",
+      "record_type": "assignment",
+      "ref": "native:connection_4",
+      "rhs": [
+        {
+          "offset": 0,
+          "wire": "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v:4$2_Y"
+        }
+      ],
+      "seq": 29,
+      "source_offsets": [],
+      "step_id": 2
+    },
+    {
+      "capture": "structural_observation",
+      "input": "native:cell_3@0",
+      "operation": "",
+      "origins": [
+        6,
+        8
+      ],
+      "precision": "cell",
+      "record_type": "cell_state",
+      "ref": "native:cell_3@1",
+      "seq": 36,
+      "state": {
+        "connections": {
+          "\\A": [
+            {
+              "offset": 0,
+              "wire": "\\mismatch"
+            }
+          ],
+          "\\B": [
+            {
+              "offset": 0,
+              "wire": "\\armed"
+            }
+          ],
+          "\\Y": [
+            {
+              "offset": 0,
+              "wire": "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v:4$2_Y"
+            }
+          ]
+        },
+        "module": "\\top",
+        "name": "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v:4$2",
+        "parameters": {
+          "\\A_SIGNED": "00000000000000000000000000000000",
+          "\\A_WIDTH": "00000000000000000000000000000001",
+          "\\B_SIGNED": "00000000000000000000000000000000",
+          "\\B_WIDTH": "00000000000000000000000000000001",
+          "\\Y_WIDTH": "00000000000000000000000000000001"
+        },
+        "port_directions": {
+          "\\A": "input",
+          "\\B": "input",
+          "\\Y": "output"
+        },
+        "type": "$and"
+      },
+      "step_id": 2
+    },
+    {
+      "lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "module": "\\top",
+      "offsets": [
+        0
+      ],
+      "reason": "opt_clean_alias_representative",
+      "record_type": "connection_state",
+      "ref": "native:connection_4",
+      "revision": 1,
+      "rhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "seq": 94,
+      "step_id": 21
+    },
+    {
+      "capture": "structural_observation",
+      "input": "native:cell_3@1",
+      "operation": "",
+      "origins": [
+        6,
+        8
+      ],
+      "precision": "cell",
+      "record_type": "cell_state",
+      "ref": "native:cell_3@2",
+      "seq": 99,
+      "state": {
+        "connections": {
+          "\\A": [
+            {
+              "offset": 0,
+              "wire": "\\mismatch"
+            }
+          ],
+          "\\B": [
+            {
+              "offset": 0,
+              "wire": "\\armed"
+            }
+          ],
+          "\\Y": [
+            {
+              "offset": 0,
+              "wire": "\\alarm"
+            }
+          ]
+        },
+        "module": "\\top",
+        "name": "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v:4$2",
+        "parameters": {
+          "\\A_SIGNED": "00000000000000000000000000000000",
+          "\\A_WIDTH": "00000000000000000000000000000001",
+          "\\B_SIGNED": "00000000000000000000000000000000",
+          "\\B_WIDTH": "00000000000000000000000000000001",
+          "\\Y_WIDTH": "00000000000000000000000000000001"
+        },
+        "port_directions": {
+          "\\A": "input",
+          "\\B": "input",
+          "\\Y": "output"
+        },
+        "type": "$and"
+      },
+      "step_id": 21
+    },
+    {
+      "abc_boundary": -1,
+      "abc_invocation": "",
+      "abc_node": "",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [
+        "native:cell_3@2"
+      ],
+      "module": "\\top",
+      "name": "$auto$simplemap.cc:106:simplemap_bitop$77",
+      "operation": "techmap",
+      "origins": [
+        6,
+        8
+      ],
+      "precision": "cell",
+      "record_type": "cell_create",
+      "ref": "native:cell_10@0",
+      "seq": 336,
+      "step_id": 92
+    },
+    {
+      "capture": "techmap_output",
+      "input": "native:cell_10@0",
+      "operation": "techmap",
+      "origins": [
+        6,
+        8
+      ],
+      "precision": "cell",
+      "record_type": "cell_state",
+      "ref": "native:cell_10@1",
+      "seq": 338,
+      "state": {
+        "connections": {
+          "\\A": [
+            {
+              "offset": 0,
+              "wire": "\\mismatch"
+            }
+          ],
+          "\\B": [
+            {
+              "offset": 0,
+              "wire": "\\armed"
+            }
+          ],
+          "\\Y": [
+            {
+              "offset": 0,
+              "wire": "\\alarm"
+            }
+          ]
+        },
+        "module": "\\top",
+        "name": "$auto$simplemap.cc:106:simplemap_bitop$77",
+        "parameters": {},
+        "port_directions": {
+          "\\A": "input",
+          "\\B": "input",
+          "\\Y": "output"
+        },
+        "type": "$_AND_"
+      },
+      "step_id": 92
+    },
+    {
+      "artifacts": {
+        "input.blif": "yosys.jsonl.abc_1.input.blif",
+        "input.blif.flow.jsonl": "yosys.jsonl.abc_1.input.blif.flow.jsonl",
+        "output.blif": "yosys.jsonl.abc_1.output.blif",
+        "script": "yosys.jsonl.abc_1.script"
+      },
+      "executable": "/workspace/Yosys-Flow/build/abc/install/bin/yosys-abc",
+      "input_nodes": [
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 0
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 1
+        },
+        {
+          "cell": "native:cell_12@1",
+          "fanins": [
+            0,
+            1
+          ],
+          "id": 2
+        },
+        {
+          "cell": "native:cell_9@1",
+          "fanins": [
+            8,
+            9
+          ],
+          "id": 3
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 4
+        },
+        {
+          "cell": "native:cell_11@1",
+          "fanins": [
+            3,
+            4
+          ],
+          "id": 5
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 6
+        },
+        {
+          "cell": "native:cell_10@1",
+          "fanins": [
+            3,
+            6
+          ],
+          "id": 7
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 8
+        },
+        {
+          "cell": "",
+          "fanins": [],
+          "id": 9
+        }
+      ],
+      "input_ports": [
+        0,
+        1,
+        4,
+        6,
+        8,
+        9
+      ],
+      "inputs": [
+        "native:cell_12@1",
+        "native:cell_11@1",
+        "native:cell_10@1",
+        "native:cell_9@1"
+      ],
+      "internal_trace_schema": 5,
+      "invocation_id": "native:abc_1",
+      "module": "\\top",
+      "origins": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        13,
+        16,
+        18
+      ],
+      "output_ports": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "precision": "abc_region_candidate",
+      "record_type": "abc_region",
+      "seq": 369,
+      "signals": [
+        {
+          "offset": 0,
+          "wire": "\\alive_a"
+        },
+        {
+          "offset": 0,
+          "wire": "\\alive_b"
+        },
+        {
+          "offset": 0,
+          "wire": "\\healthy"
+        },
+        {
+          "offset": 0,
+          "wire": "\\mismatch"
+        },
+        {
+          "offset": 0,
+          "wire": "\\log_enable"
+        },
+        {
+          "offset": 0,
+          "wire": "\\log_event"
+        },
+        {
+          "offset": 0,
+          "wire": "\\armed"
+        },
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        },
+        {
+          "offset": 0,
+          "wire": "\\a"
+        },
+        {
+          "offset": 0,
+          "wire": "\\b"
+        }
+      ],
+      "step_id": 98
+    },
+    {
+      "abc_boundary": -1,
+      "abc_invocation": "native:abc_1",
+      "abc_node": "$auto$blifparse.cc:397:parse_blif$84",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [
+        "native:cell_12@1",
+        "native:cell_11@1",
+        "native:cell_10@1",
+        "native:cell_9@1"
+      ],
+      "module": "\\top",
+      "name": "$abc$80$auto$blifparse.cc:397:parse_blif$84",
+      "operation": "abc_region",
+      "origins": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        13,
+        16,
+        18
+      ],
+      "precision": "abc_region_candidate",
+      "record_type": "cell_create",
+      "ref": "native:cell_13@0",
+      "seq": 371,
+      "step_id": 98
+    },
+    {
+      "abc_boundary": 7,
+      "abc_invocation": "native:abc_1",
+      "abc_node": "",
+      "cloned_from": "",
+      "flatten_event": "",
+      "inputs": [
+        "native:cell_12@1",
+        "native:cell_11@1",
+        "native:cell_10@1",
+        "native:cell_9@1"
+      ],
+      "lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "module": "\\top",
+      "operation": "abc_region",
+      "origins": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        13,
+        16,
+        18
+      ],
+      "precision": "abc_region_candidate",
+      "record_type": "assignment",
+      "ref": "native:connection_20",
+      "rhs": [
+        {
+          "offset": 0,
+          "wire": "$abc$80$alarm"
+        }
+      ],
+      "seq": 381,
+      "source_offsets": [],
+      "step_id": 98
+    },
+    {
+      "capture": "structural_observation",
+      "input": "native:cell_13@0",
+      "operation": "",
+      "origins": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        13,
+        16,
+        18
+      ],
+      "precision": "abc_region_candidate",
+      "record_type": "cell_state",
+      "ref": "native:cell_13@1",
+      "seq": 385,
+      "state": {
+        "connections": {
+          "\\A": [
+            {
+              "offset": 0,
+              "wire": "$abc$80$armed"
+            }
+          ],
+          "\\B": [
+            {
+              "offset": 0,
+              "wire": "$abc$80$mismatch"
+            }
+          ],
+          "\\Y": [
+            {
+              "offset": 0,
+              "wire": "$abc$80$alarm"
+            }
+          ]
+        },
+        "module": "\\top",
+        "name": "$abc$80$auto$blifparse.cc:397:parse_blif$84",
+        "parameters": {},
+        "port_directions": {
+          "\\A": "input",
+          "\\B": "input",
+          "\\Y": "output"
+        },
+        "type": "$_AND_"
+      },
+      "step_id": 98
+    },
+    {
+      "lhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "module": "\\top",
+      "offsets": [
+        0
+      ],
+      "reason": "opt_clean_alias_representative",
+      "record_type": "connection_state",
+      "ref": "native:connection_20",
+      "revision": 1,
+      "rhs": [
+        {
+          "offset": 0,
+          "wire": "\\alarm"
+        }
+      ],
+      "seq": 402,
+      "step_id": 103
+    },
+    {
+      "capture": "structural_observation",
+      "input": "native:cell_13@1",
+      "operation": "",
+      "origins": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        13,
+        16,
+        18
+      ],
+      "precision": "abc_region_candidate",
+      "record_type": "cell_state",
+      "ref": "native:cell_13@2",
+      "seq": 406,
+      "state": {
+        "connections": {
+          "\\A": [
+            {
+              "offset": 0,
+              "wire": "\\armed"
+            }
+          ],
+          "\\B": [
+            {
+              "offset": 0,
+              "wire": "\\mismatch"
+            }
+          ],
+          "\\Y": [
+            {
+              "offset": 0,
+              "wire": "\\alarm"
+            }
+          ]
+        },
+        "module": "\\top",
+        "name": "$abc$80$auto$blifparse.cc:397:parse_blif$84",
+        "parameters": {},
+        "port_directions": {
+          "\\A": "input",
+          "\\B": "input",
+          "\\Y": "output"
+        },
+        "type": "$_AND_"
+      },
+      "step_id": 103
+    }
+  ],
+  "coverage": "partial",
+  "coverage_gaps": [
+    {
+      "stage": "frontend",
+      "coverage": "partial",
+      "reason": "语句/表达式 ID 在 AST 简化前分配；已接入 clone 和生成位置，尚未完整记录 AST 简化、宏及参数依赖。"
+    },
+    {
+      "stage": "proc",
+      "coverage": "partial",
+      "reason": "组合 mux 和连接使用动作/分支证据；完整前端简化与组合过程变换尚未覆盖。"
+    },
+    {
+      "stage": "optimizations",
+      "coverage": "partial",
+      "reason": "已接入 opt_expr 替代、opt_reduce 子归约合并和 opt_muxtree 裁剪；跨对象常量、控制依赖与复杂组合优化仍有缺口。"
+    },
+    {
+      "stage": "ABC",
+      "coverage": "internal_partial",
+      "reason": "固定 ABC 已记录内部网络、实际 AIG 替换、Nf 选中切点及导出对象转换；大区域及宽独立边界使用有资源预算的符号功能验证。未覆盖全部内部重写，未证明对象继续返回输出锥或区域候选。"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:opt_expr"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:opt_muxtree"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:opt_reduce"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_detect"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_extract"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_opt"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_recode"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_info"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_map"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:wreduce"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:peepopt"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:alumacc"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:share"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:opt_mem"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:opt_mem_priority"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:opt_mem_feedback"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_bmux2rom"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_dff"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_share"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:opt_mem_widen"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_collect"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_map"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:opt_share"
+    }
+  ],
+  "endpoint": "synth -top top",
+  "safe_for_incremental_reuse": false,
+  "changed_or_missing_base_inputs": [],
+  "note": "按转换记录及已验证的局部功能切点关联来源；abc_internal_cut 为单门切点证明；abc_internal_joint_cut 为多门整体对应，组内保留共享来源，不能逐门独占归属；二者不等于完整内部重写历史。process_signal_candidate、abc_output_cone_candidate 和 abc_region_candidate 均为候选，覆盖仍不完整。"
+}

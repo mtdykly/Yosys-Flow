@@ -1,0 +1,6 @@
+flow_start new-frontend.jsonl e0fe2dfa4e8f44d886d738265d6f5f53
+read_verilog -sv -defer "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v"
+hierarchy -check -top top 
+flow_hierarchy
+write_rtlil new.frontend.il
+flow_stop

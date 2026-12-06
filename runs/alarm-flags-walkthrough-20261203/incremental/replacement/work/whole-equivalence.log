@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "method": "proved_residual_cec_sat_v2",
+  "status": "equivalent",
+  "stage": "finished",
+  "top": "top",
+  "semantic_domain": "fully_defined_two_state_combinational",
+  "options": {
+    "timeout": 1200.0,
+    "partition_timeout": 5.0,
+    "partition_budget": 30.0,
+    "matching_budget": 360.0,
+    "max_partition_nodes": 20000,
+    "abc": null,
+    "functional_matching": true,
+    "fast_sat": true
+  },
+  "inputs": {
+    "gold": {
+      "path": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/replacement/work/new-reference.json",
+      "sha256": "b62883b16ee13635ca0a73fa8ea78ef409d0a504792a3b03ec6a0457c874f17d"
+    },
+    "candidate": {
+      "path": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/replacement/work/candidate.json",
+      "sha256": "2efe8c2b1ed5d8d92f2ca37ab3bc786334b82a717cd31caeb2c10fbd199d2e33"
+    }
+  },
+  "outputs": [
+    {
+      "port": "alarm",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "healthy",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "log_event",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "mismatch",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    }
+  ],
+  "partitions": [],
+  "jobs": [],
+  "structural": {
+    "aig_nodes": 12,
+    "gold_cells": 4,
+    "candidate_cells": 5,
+    "matched_outputs": 4
+  },
+  "internal_names_assumed_equal": false,
+  "all_top_outputs_verified": true,
+  "yosys": {
+    "path": "/opt/oss-cad-suite/bin/yosys",
+    "sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6"
+  },
+  "encoding_seconds": 0.0008062859997153282,
+  "preparation_seconds": 0.0008268761448562145,
+  "partition_stage_finished_seconds": 0.0010712100192904472,
+  "total_seconds": 0.001371233258396387
+}

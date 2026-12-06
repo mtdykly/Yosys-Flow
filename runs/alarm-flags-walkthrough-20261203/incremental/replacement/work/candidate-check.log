@@ -1,0 +1,22 @@
+
+-- Executing script file `candidate-check.ys' --
+
+1. Executing JSON frontend.
+Importing module top from JSON tree.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \top
+
+2.2. Analyzing design hierarchy..
+Top module:  \top
+Removed 0 unused modules.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module top...
+Found and reported 0 problems.
+
+4. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module top.
+Found and expected 0 SCCs.

@@ -1,0 +1,202 @@
+{
+  "case": "alarm_flags",
+  "status": "passed",
+  "true_first_incremental": true,
+  "stages": {
+    "archive": {
+      "status": "passed",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "-m",
+        "yosys_flow",
+        "run",
+        "--flow",
+        "synth",
+        "--source",
+        "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+        "--top",
+        "top",
+        "--yosys",
+        "/opt/oss-cad-suite/bin/yosys",
+        "--native-yosys",
+        "/workspace/Yosys-Flow/build/native/install/bin/yosys",
+        "--index-backend",
+        "sqlite",
+        "--prepare-evidence",
+        "--evidence-out",
+        "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/proofs",
+        "--source-timeout",
+        "600",
+        "--out",
+        "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base"
+      ],
+      "timeout_seconds": 600,
+      "cpu": 0,
+      "returncode": 0,
+      "seconds": 1.5698697799816728
+    },
+    "evidence": {},
+    "full": {
+      "status": "passed",
+      "command": [
+        "/opt/oss-cad-suite/bin/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/full.ys"
+      ],
+      "timeout_seconds": 600,
+      "cpu": 0,
+      "returncode": 0,
+      "seconds": 0.11540375975891948
+    },
+    "incremental": {
+      "status": "passed",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "-m",
+        "incremental",
+        "auto",
+        "--base-run",
+        "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base",
+        "--proof-evidence",
+        "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/proofs",
+        "--new-source",
+        "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v",
+        "--yosys",
+        "/opt/oss-cad-suite/bin/yosys",
+        "--native-yosys",
+        "/workspace/Yosys-Flow/build/native/install/bin/yosys",
+        "--selection-mode",
+        "fine",
+        "--no-equivalence-precheck",
+        "--yosys-timeout",
+        "3600",
+        "--whole-equivalence-timeout",
+        "1200",
+        "--region-proof-budget",
+        "60",
+        "--region-node-limit",
+        "4096",
+        "--out",
+        "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental"
+      ],
+      "timeout_seconds": 600,
+      "cpu": 0,
+      "returncode": 0,
+      "seconds": 0.41672084014862776
+    }
+  },
+  "instrumented_synthesis_reused": false,
+  "seconds": {
+    "instrumented_synthesis_and_writes": 0.05690546706318855,
+    "instrumented_synthesis_in_this_run": 0.05690546706318855,
+    "archive_including_capture_and_base_evidence": 1.5698697799816728,
+    "archive_after_reused_capture": null,
+    "record_validation_including_witness_capture": 0.04230557521805167,
+    "index_build": 0.06061785202473402,
+    "old_stock_reference": 0.05207355972379446,
+    "old_structural_equivalence": 0.008976913057267666,
+    "additional_old_only_evidence": null,
+    "F_complete_new_RTL_to_netlist": 0.11540375975891948,
+    "P_complete_new_RTL_to_candidate": 0.19466973561793566,
+    "necessary_online_old_region_proof_included_in_P": 0.029084408655762672,
+    "post_generation_validation": 0.1142854718491435,
+    "whole_equivalence_subset_of_validation": 0.001371233258396387,
+    "new_reference_subset_of_validation": 0.05299430387094617,
+    "incremental_total_checked": 0.31435283832252026
+  },
+  "online_breakdown": {
+    "baseline_replay_seconds": 0.023366859182715416,
+    "new_frontend_and_scope_check_seconds": 0.03051266400143504,
+    "IR_difference_seconds": 0.0009710411541163921,
+    "equivalence_precheck_seconds": 1.0591931641101837e-05,
+    "selection_contract_binding_seconds": 0.05409861169755459,
+    "patch_export_seconds": 0.010500452015548944,
+    "region_contract_patch_binding_seconds": 0.06476027378812432,
+    "automatic_preparation_seconds": 0.11999276792630553,
+    "replacement": {
+      "baseline_load_and_evidence_replay_seconds": 0.0,
+      "baseline_artifact_recheck_seconds": 0.002000264823436737,
+      "contract_validation_seconds": 0.0005072480998933315,
+      "local_synth_seconds": 0.05189186194911599,
+      "binding_validation_and_splice_seconds": 0.0005307197570800781,
+      "candidate_export_seconds": 0.009874673560261726,
+      "netlist_generation_seconds": 0.07467696769163013,
+      "local_output_proof_seconds": 0.00018198974430561066,
+      "candidate_check_seconds": 0.009877650067210197,
+      "replacement_ready_seconds": 0.08501190273091197,
+      "new_full_synth_seconds": 0.05299430387094617,
+      "whole_equivalence_seconds": 0.001371233258396387,
+      "verilog_roundtrip_seconds": 0.02289240714162588,
+      "final_baseline_revalidation_seconds": 0.025552619714289904,
+      "post_generation_validation_seconds": 0.1142854718491435,
+      "total_checked_experiment_seconds": 0.19078356586396694
+    },
+    "netlist_generation_seconds": 0.19466973561793566,
+    "post_generation_validation_seconds": 0.1142854718491435,
+    "incremental_candidate_ready_seconds": 0.2050046706572175,
+    "required_old_region_proof_seconds": 0.029084408655762672,
+    "total_seconds": 0.31435283832252026
+  },
+  "archive_breakdown": {
+    "traced": 0.05690546706318855,
+    "record_validation": 0.04230557521805167,
+    "proof_witness_capture": 0.019455676898360252,
+    "record_validation_excluding_proof_witnesses": 0.02284989831969142,
+    "baseline": 0.05207355972379446,
+    "equivalence": 0.008976913057267666,
+    "verified_index_build": 0.06061785202473402
+  },
+  "evidence_status": "ready",
+  "proof_metrics": {
+    "authentication_seconds": 0.015825986862182617,
+    "boundary_function_proof_seconds": 0.00012002838775515556,
+    "region_preparation_seconds": 0.035189005080610514,
+    "cache_hits": 0,
+    "derived_regions": 1,
+    "misses": [],
+    "node_rows_read": 11,
+    "typed_evidence": {
+      "source_association": 40,
+      "function_equivalence": 8
+    },
+    "source_representation": {
+      "authentication_seconds": 0.0038574733771383762,
+      "cells_read": 1,
+      "driver_rows_read": 2,
+      "alias_rows_read": 3,
+      "boundary_lookup_seconds": 0.00018279999494552612,
+      "lowering_reused": 1
+    },
+    "source_function_bridge": [
+      {
+        "invocation": "native:abc_1",
+        "status": "ready",
+        "source_functions": 10,
+        "entry_functions": 10,
+        "final_bindings": 10,
+        "unmatched_source_functions": 0
+      }
+    ],
+    "initial_region_cache_entries": 0,
+    "phase_seconds": {
+      "authenticated_region_cache": 2.8569716960191727e-05,
+      "frontend_operation_to_abc": 0.00044249510392546654,
+      "abc_independent_output_boundary": 0.0013071699067950249,
+      "abc_to_final_netlist_binding": 0.0016658990643918514,
+      "old_rtl_to_independent_region": 0.029212825931608677,
+      "publish_region_certificate": 0.0025277109816670418
+    }
+  },
+  "failure": null,
+  "failed_stages": {},
+  "speedup_F_over_P": 0.5928181871342044,
+  "timing_note": "Nested subitems overlap. F is command wall; P is core application timer. Required online proofs stay in P; old preparation and post-validation are separate.",
+  "outputs": {
+    "full": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/full/netlist.v",
+    "incremental": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/incremental.v"
+  }
+}

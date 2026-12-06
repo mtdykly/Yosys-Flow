@@ -1,0 +1,4 @@
+read_rtlil "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/work/new.frontend.il"
+synth -top top
+check -assert
+write_json new-reference.json

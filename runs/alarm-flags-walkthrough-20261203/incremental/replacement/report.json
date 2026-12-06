@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "base_run": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base",
+  "baseline_context_source": "same_automatic_call",
+  "baseline_load": {
+    "artifact_hash_check": 0.001780209131538868,
+    "verified_index_load": 0.003660158719867468,
+    "verified_index_status": "hit",
+    "record_replay_and_netlist_check": 0.0,
+    "abc_artifact_check_and_proof": 0.0,
+    "instance_view_reconstruction": 0.0,
+    "saved_reference_check": 0.0004648282192647457
+  },
+  "contract_id": "sha256:06ec4826ccd084c20f92c8dfcda6006be1540646fd49d89e4c30efcb6c02df21",
+  "baseline": {
+    "run_id": "0e103f22c38a494294a9f1c8492e4b65",
+    "endpoint": "synth -top top",
+    "module": "top",
+    "manifest_sha256": "c76c758289511b4a9300e000f63f80a9a1ac533a53d7ba4bd69473ffabc99077",
+    "artifacts": {
+      "after.il": {
+        "sha256": "56cd844d23bf8b13cb183e74cf71169c06e5d1d5f92d40ac1309c4cbe25fb2bf",
+        "size_bytes": 1935
+      },
+      "after.json": {
+        "sha256": "9985af0867a2c9ddfbc0211ddead6c709101127d3a6de7f87b77a989a8c55a16",
+        "size_bytes": 5151
+      },
+      "after.v": {
+        "sha256": "46d7d0a6d9829c71a571b5ee9ca71a83e6e59696da13fefe268a79b5368a255f",
+        "size_bytes": 1665
+      },
+      "baseline.il": {
+        "sha256": "3bd8b3b21babec9ef82dd9c61a960d091ec1cc1f6a454210594fa56adc59357f",
+        "size_bytes": 1928
+      },
+      "baseline.json": {
+        "sha256": "1e122720906104b53a3a8858068e981afa07cdfb47b4d928999809e0a70f347a",
+        "size_bytes": 5144
+      },
+      "baseline.log": {
+        "sha256": "3bc697477e615ea8be696b8c6bfa32c6147ab35b1e2ac50331b360861140b07d",
+        "size_bytes": 15594
+      },
+      "baseline.ys": {
+        "sha256": "80f6f23de9de032f7d7faff0a73ed5cad40716f038cb818356b1a08037c2ed5e",
+        "size_bytes": 327
+      },
+      "capture.json": {
+        "sha256": "1c33affc56c6d9ffa9f5daf202c7ef6885f213e13a0e73bd180030bf2de43fd5",
+        "size_bytes": 3265
+      },
+      "equivalence.log": {
+        "sha256": "3db1689c50e42c37ffb2dcf1aa4029a22093b585216efdf62851ccaac14e76cf",
+        "size_bytes": 3118
+      },
+      "equivalence.ys": {
+        "sha256": "8924c5aa466ce0c853ff063ef76eb9496b0303a28e2e09a9090b2267fd57d28e",
+        "size_bytes": 436
+      },
+      "frontend.d": {
+        "sha256": "de5f22a5b18711547a07f215325b9220a63b6c2bee5d8dec8e362893b6a43d18",
+        "size_bytes": 510
+      },
+      "frontend.il": {
+        "sha256": "d876f2dd1f6da4fc19b93346a42cbd7e7ac6a2a083b57705316894df493acd96",
+        "size_bytes": 4214
+      },
+      "traced.log": {
+        "sha256": "d94fcdd3249fa0e64267cf991ff6f2944afc7220203469b8077d43b141b6ee8a",
+        "size_bytes": 15790
+      },
+      "traced.ys": {
+        "sha256": "276a099630914e85c2c4705c99fb7b7d7e514e2250925551057267092c580f78",
+        "size_bytes": 649
+      },
+      "validation.json": {
+        "sha256": "a5eb7a99d7ddcab9bedb5879f71ebfdfadb7c12434c55c87beffdc60e69c7d90",
+        "size_bytes": 810
+      },
+      "verified-index.sqlite3": {
+        "sha256": "fb7b5980828610485264a817a14ef4ff01dc828ec66be81c8f4741a74eab2e04",
+        "size_bytes": 245760
+      },
+      "yosys.jsonl": {
+        "sha256": "4ffa7fc024e5680f2f8741ca4d2f0dd0a4d5b3a45bf68ea5d552dce8ce641018",
+        "size_bytes": 92510
+      },
+      "yosys.jsonl.abc_1.input.blif": {
+        "sha256": "ebe6263bc38b9d8d33d098e5e47b869d64b0841eb1adf8a39a3b7f407937beb1",
+        "size_bytes": 454
+      },
+      "yosys.jsonl.abc_1.input.blif.flow.jsonl": {
+        "sha256": "6d552d2c2cb82eb9dd485d35f36eebd33430e9780874cf80241d26dd71e8800e",
+        "size_bytes": 38990
+      },
+      "yosys.jsonl.abc_1.output.blif": {
+        "sha256": "7da07ed7deb0e26c1c23989210c1b2fd57afb31ef735839a883e1cab74bd33a1",
+        "size_bytes": 332
+      },
+      "yosys.jsonl.abc_1.script": {
+        "sha256": "1c165caf9d9d3ff8b45b74aad9d7ad9a66e1fd0d671de25f89dddbb44cf8107c",
+        "size_bytes": 577
+      }
+    },
+    "inputs": [
+      {
+        "path": "/workspace/Yosys-Flow/build/native/install/share/yosys/techmap.v",
+        "sha256": "9cae09999a99182452bd7a2b384bdf7508e0e8a745df7044a95dd0174665d847",
+        "size_bytes": 16627
+      },
+      {
+        "path": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+        "sha256": "f73b8ed4a9c962a5e2b14edfee3a58d422e55d0acfe9a0e87ae59040e93c09f4",
+        "size_bytes": 270
+      }
+    ]
+  },
+  "input_sha256": {
+    "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/patch.il": "22048be72dd1886baf5a5a6fa99d11d9a5a37a3b40e7d0c48016f4fb51c7256d",
+    "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v": "76f7882a9254a6f6d64ebd337701dd4bc7218aa2313fbc894b2757374ee480f4",
+    "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/work/new.frontend.il": "6b67611d9de764f51aeeaed2841ed573f68199abecbd47a8b9b0b20b5208c45f",
+    "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/work/new.coarse.json": "23afef992568ad21c3b395d4cf50216e037d4da32f0b3d516d76933aeae8f965"
+  },
+  "bindings": {
+    "schema_version": 1,
+    "contract_id": "sha256:06ec4826ccd084c20f92c8dfcda6006be1540646fd49d89e4c30efcb6c02df21",
+    "inputs": {
+      "in_4": [
+        "in_4"
+      ],
+      "in_8": [
+        "in_8"
+      ]
+    },
+    "outputs": {
+      "out_9": [
+        "out_9"
+      ]
+    }
+  },
+  "yosys": "Yosys 0.67+24 (git sha1 0e82bbefe, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "yosys_sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+  "semantic_domain": "two_state_combinational",
+  "source_selection": "old_recorded_replacement_plan",
+  "automatic_RTL_diff": false,
+  "base_netlist_view": "recorded_final_module",
+  "output_representation": "flat_generic_gate_netlist",
+  "complete_causal_history": false,
+  "safe_for_arbitrary_future_edits": false,
+  "new_design_synthesis_used_only_as_validation_oracle": true,
+  "timings": {
+    "baseline_load_and_evidence_replay_seconds": 0.0,
+    "baseline_artifact_recheck_seconds": 0.002000264823436737,
+    "contract_validation_seconds": 0.0005072480998933315,
+    "local_synth_seconds": 0.05189186194911599,
+    "binding_validation_and_splice_seconds": 0.0005307197570800781,
+    "candidate_export_seconds": 0.009874673560261726,
+    "netlist_generation_seconds": 0.07467696769163013,
+    "local_output_proof_seconds": 0.00018198974430561066,
+    "candidate_check_seconds": 0.009877650067210197,
+    "replacement_ready_seconds": 0.08501190273091197,
+    "new_full_synth_seconds": 0.05299430387094617,
+    "whole_equivalence_seconds": 0.001371233258396387,
+    "verilog_roundtrip_seconds": 0.02289240714162588,
+    "final_baseline_revalidation_seconds": 0.025552619714289904,
+    "post_generation_validation_seconds": 0.1142854718491435,
+    "total_checked_experiment_seconds": 0.19078356586396694
+  },
+  "baseline_input_policy": "archived_hashed_frontend_and_netlist",
+  "changed_or_missing_old_files": [],
+  "selection_document": {
+    "path": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/replacement-plan.json",
+    "sha256": "17a6f7dc5f63a0fbedb7acfb60078f66f2d59a319edbb7a2c74b8f07d5dd9b02",
+    "schema_version": 2
+  },
+  "local_non_electrical_scopeinfo": [],
+  "splice": {
+    "base_cells": 4,
+    "removed_cells": 1,
+    "reused_cells": 3,
+    "local_synthesized_cells": 1,
+    "output_binding_buffers": 1,
+    "input_polarity_inverters": 0,
+    "result_cells": 5,
+    "removed_names": [
+      "$abc$80$auto$blifparse.cc:397:parse_blif$84"
+    ],
+    "reused_names": [
+      "$abc$80$auto$blifparse.cc:397:parse_blif$81",
+      "$abc$80$auto$blifparse.cc:397:parse_blif$82",
+      "$abc$80$auto$blifparse.cc:397:parse_blif$83"
+    ],
+    "added_names": [
+      "$incremental$0",
+      "$incremental$output$out_9$0"
+    ],
+    "local_cell_map": {
+      "$abc$73$auto$blifparse.cc:397:parse_blif$74": "$incremental$0"
+    },
+    "removed_internal_aliases": [],
+    "preserved_observer_outputs": [],
+    "outside_cells_identical": true,
+    "all_external_consumers_preserved": true,
+    "shared_consumer_policy": "all_consumers_follow_the_bound_output; consumer splitting is unsupported"
+  },
+  "local_output_proof": {
+    "all_outputs_verified": true,
+    "ports": [
+      "out_9"
+    ],
+    "domain": "two_state_independent_boundary",
+    "reference": "synthesized_explicit_new_local_RTL",
+    "resources": {
+      "backend": "structural_boolean_dag",
+      "nodes": 3
+    }
+  },
+  "whole_equivalence": {
+    "schema_version": 1,
+    "method": "proved_residual_cec_sat_v2",
+    "status": "equivalent",
+    "stage": "finished",
+    "top": "top",
+    "semantic_domain": "fully_defined_two_state_combinational",
+    "options": {
+      "timeout": 1200.0,
+      "partition_timeout": 5.0,
+      "partition_budget": 30.0,
+      "matching_budget": 360.0,
+      "max_partition_nodes": 20000,
+      "abc": null,
+      "functional_matching": true,
+      "fast_sat": true
+    },
+    "inputs": {
+      "gold": {
+        "path": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/replacement/work/new-reference.json",
+        "sha256": "b62883b16ee13635ca0a73fa8ea78ef409d0a504792a3b03ec6a0457c874f17d"
+      },
+      "candidate": {
+        "path": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/replacement/work/candidate.json",
+        "sha256": "2efe8c2b1ed5d8d92f2ca37ab3bc786334b82a717cd31caeb2c10fbd199d2e33"
+      }
+    },
+    "outputs": [
+      {
+        "port": "alarm",
+        "bit": 0,
+        "status": "equivalent",
+        "method": "structural_boolean_identity"
+      },
+      {
+        "port": "healthy",
+        "bit": 0,
+        "status": "equivalent",
+        "method": "structural_boolean_identity"
+      },
+      {
+        "port": "log_event",
+        "bit": 0,
+        "status": "equivalent",
+        "method": "structural_boolean_identity"
+      },
+      {
+        "port": "mismatch",
+        "bit": 0,
+        "status": "equivalent",
+        "method": "structural_boolean_identity"
+      }
+    ],
+    "partitions": [],
+    "jobs": [],
+    "structural": {
+      "aig_nodes": 12,
+      "gold_cells": 4,
+      "candidate_cells": 5,
+      "matched_outputs": 4
+    },
+    "internal_names_assumed_equal": false,
+    "all_top_outputs_verified": true,
+    "yosys": {
+      "path": "/opt/oss-cad-suite/bin/yosys",
+      "sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6"
+    },
+    "encoding_seconds": 0.0008062859997153282,
+    "preparation_seconds": 0.0008268761448562145,
+    "partition_stage_finished_seconds": 0.0010712100192904472,
+    "total_seconds": 0.001371233258396387
+  },
+  "verilog_equivalence": {
+    "schema_version": 1,
+    "method": "proved_residual_cec_sat_v2",
+    "status": "equivalent",
+    "stage": "finished",
+    "top": "top",
+    "semantic_domain": "fully_defined_two_state_combinational",
+    "options": {
+      "timeout": 1200.0,
+      "partition_timeout": 5.0,
+      "partition_budget": 30.0,
+      "matching_budget": 360.0,
+      "max_partition_nodes": 20000,
+      "abc": null,
+      "functional_matching": true,
+      "fast_sat": true
+    },
+    "inputs": {
+      "gold": {
+        "path": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/replacement/work/candidate.json",
+        "sha256": "2efe8c2b1ed5d8d92f2ca37ab3bc786334b82a717cd31caeb2c10fbd199d2e33"
+      },
+      "candidate": {
+        "path": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/replacement/work/readback.json",
+        "sha256": "72b9aa31e7290b684cc61b2bf3815570ab44ad6cb0de704f44953bf38e2d522c"
+      }
+    },
+    "outputs": [
+      {
+        "port": "alarm",
+        "bit": 0,
+        "status": "equivalent",
+        "method": "structural_boolean_identity"
+      },
+      {
+        "port": "healthy",
+        "bit": 0,
+        "status": "equivalent",
+        "method": "structural_boolean_identity"
+      },
+      {
+        "port": "log_event",
+        "bit": 0,
+        "status": "equivalent",
+        "method": "structural_boolean_identity"
+      },
+      {
+        "port": "mismatch",
+        "bit": 0,
+        "status": "equivalent",
+        "method": "structural_boolean_identity"
+      }
+    ],
+    "partitions": [],
+    "jobs": [],
+    "structural": {
+      "aig_nodes": 12,
+      "gold_cells": 5,
+      "candidate_cells": 4,
+      "matched_outputs": 4
+    },
+    "internal_names_assumed_equal": false,
+    "all_top_outputs_verified": true,
+    "yosys": {
+      "path": "/opt/oss-cad-suite/bin/yosys",
+      "sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6"
+    },
+    "encoding_seconds": 0.0015037287957966328,
+    "preparation_seconds": 0.0015241117216646671,
+    "partition_stage_finished_seconds": 0.0017622406594455242,
+    "total_seconds": 0.0020631179213523865
+  },
+  "checks": {
+    "contract_replayed": true,
+    "outside_cells_identical": true,
+    "all_boundary_outputs_implement_local_RTL": true,
+    "all_external_consumers_preserved": true,
+    "single_drivers_and_no_cycles": true,
+    "all_top_outputs_match_new_full_synthesis": true,
+    "emitted_Verilog_equivalent": true,
+    "baseline_unchanged": true
+  },
+  "artifacts": {
+    "bindings.json": "5fbcc3e07c59fde4efd984927ee994b71c402ad9be7a70df74e4f59007a3056c",
+    "generation.json": "c1dfab97d8e93dd44e32336a749bbd15bb5d5ca365eee82abb2d25364c627caa",
+    "incremental.il": "ce93a4a3e1b5b3f4df6efb991099051bb38efa89a0b69d6d969fee607a7a3ee2",
+    "incremental.json": "2efe8c2b1ed5d8d92f2ca37ab3bc786334b82a717cd31caeb2c10fbd199d2e33",
+    "incremental.v": "2c6a6d6c0c7a6fc7ac74ec08f5f627e2c2da85b54b4fe407e5dcaeb6ef16a868",
+    "work/base-view.json": "0d71af5dd77280fa8275c2633d27bb19a8d4fc359faab3e4124d3d839c07bc8d",
+    "work/candidate-check.log": "ac89c5589bd804d5decee51b30c4419a881d01032b895073c3e276e3227542cd",
+    "work/candidate-check.ys": "63cf2bc95b5211aabe7e3f19ca1f1dd3b5439ca1654f7d971c737c4e64fe3bfb",
+    "work/candidate-export.log": "c600c695f9de8ca268eac5318afd612ba42e85211a214af95d6c9e40f59fc1c9",
+    "work/candidate-export.ys": "ba15172fbdf2a138ab1619ac3bba4ca7628c03a85a60e25ba3bc0d09000caf7b",
+    "work/candidate.il": "ce93a4a3e1b5b3f4df6efb991099051bb38efa89a0b69d6d969fee607a7a3ee2",
+    "work/candidate.json": "2efe8c2b1ed5d8d92f2ca37ab3bc786334b82a717cd31caeb2c10fbd199d2e33",
+    "work/candidate.v": "2c6a6d6c0c7a6fc7ac74ec08f5f627e2c2da85b54b4fe407e5dcaeb6ef16a868",
+    "work/local-synth.log": "cd5057e0c0b0498f0d02946e5f7a6c57e0b0b9c5a561391943b4c0a14c337bd6",
+    "work/local-synth.ys": "ce5170b1456578f3f05e6356a4011ae68f19136b07fd947285291d7425ad82cc",
+    "work/local.json": "8ae8d98c400b63d711616826a8c63b54330f5b03f465b1afc19c9a83d81eb7a6",
+    "work/local.v": "d064ff6552dc2d3d4bcb02387e08a618c635031ea75857f0d121d29e4c4110d0",
+    "work/new-reference.json": "b62883b16ee13635ca0a73fa8ea78ef409d0a504792a3b03ec6a0457c874f17d",
+    "work/new-reference.log": "1724986b65f28144b0036a4300428d215f1336e43b527d8993c0f3e7bc0120a9",
+    "work/new-reference.ys": "922c355ddf21fa7bd11834ec71d376533b8c45db25956b5e7577e47067989543",
+    "work/readback.json": "72b9aa31e7290b684cc61b2bf3815570ab44ad6cb0de704f44953bf38e2d522c",
+    "work/verilog-equivalence/report.json": "7a56dc7b7253e2ad18d2515d9490e233ebda3c33b79158da4ff84ccc08e68e6a",
+    "work/verilog-equivalence.log": "7a56dc7b7253e2ad18d2515d9490e233ebda3c33b79158da4ff84ccc08e68e6a",
+    "work/verilog-readback.log": "7b2e92557ea234080a2a72963094640cab936538cecb1bf958a185222c0642fa",
+    "work/verilog-readback.ys": "61b13e134ec35724d83def63a7d077a20f1f1ec461ce4770a0130c13d4666c59",
+    "work/whole-equivalence/report.json": "0ddc68e6fe88d20d8f8b552d553217acbd209aa5f101d18ec81b6bee5f3927cb",
+    "work/whole-equivalence.log": "0ddc68e6fe88d20d8f8b552d553217acbd209aa5f101d18ec81b6bee5f3927cb"
+  },
+  "timing_scope": {
+    "baseline_load_and_evidence_replay_seconds": "legacy field name: fresh archive load via verified index or raw replay; zero for a context passed by this automatic call",
+    "netlist_generation_seconds": "archive load, region/plan decisions, local synthesis, binding, splice and complete JSON/IL/Verilog export; excludes caller preparation and all subsequent validation",
+    "post_generation_validation_seconds": "local output proof, candidate checks, independent full reference, whole equivalence, roundtrip and final archive audit; excluded from generation time",
+    "replacement_ready_seconds": "generation plus local output proof and candidate checks; excludes caller query/contract generation",
+    "total_checked_experiment_seconds": "includes independent new full synthesis and all validation; not an incremental speedup claim"
+  }
+}

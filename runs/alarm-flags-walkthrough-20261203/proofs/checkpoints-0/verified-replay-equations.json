@@ -1,0 +1,38 @@
+[
+  {
+    "category": "function_equivalence",
+    "entry": "ys__n7",
+    "export": "ys__n7",
+    "inverted": false,
+    "method": "internal_stage_witnesses_and_verified_local_cut",
+    "scope": "captured_input_functions",
+    "independent_cut_verified": true
+  },
+  {
+    "category": "function_equivalence",
+    "entry": "ys__n5",
+    "export": "ys__n5",
+    "inverted": false,
+    "method": "internal_stage_witnesses_and_verified_local_cut",
+    "scope": "captured_input_functions",
+    "independent_cut_verified": true
+  },
+  {
+    "category": "function_equivalence",
+    "entry": "ys__n3",
+    "export": "ys__n3",
+    "inverted": false,
+    "method": "internal_stage_witnesses_and_verified_local_cut",
+    "scope": "captured_input_functions",
+    "independent_cut_verified": true
+  },
+  {
+    "category": "function_equivalence",
+    "entry": "ys__n2",
+    "export": "ys__n2",
+    "inverted": false,
+    "method": "internal_stage_witnesses_and_verified_local_cut",
+    "scope": "captured_input_functions",
+    "independent_cut_verified": true
+  }
+]

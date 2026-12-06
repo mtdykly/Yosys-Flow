@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "automatic_RTL_diff": true,
+  "automatic_patch_and_bindings": true,
+  "granularity": "changed_assignments_with_boundary_closure_and_module_fallback",
+  "selection_mode": "fine",
+  "minimal_region_claimed": false,
+  "resource_policy": {
+    "yosys_call_timeout_seconds": 3600.0,
+    "whole_equivalence_timeout_seconds": 1200.0,
+    "old_region_proof_budget_seconds": 60.0,
+    "old_region_node_limit": 4096
+  },
+  "new_full_synthesis_used_only_as_validation_oracle": true,
+  "timings": {
+    "baseline_replay_seconds": 0.023366859182715416,
+    "new_frontend_and_scope_check_seconds": 0.03051266400143504,
+    "IR_difference_seconds": 0.0009710411541163921,
+    "equivalence_precheck_seconds": 1.0591931641101837e-05,
+    "selection_contract_binding_seconds": 0.05409861169755459,
+    "patch_export_seconds": 0.010500452015548944,
+    "region_contract_patch_binding_seconds": 0.06476027378812432,
+    "automatic_preparation_seconds": 0.11999276792630553,
+    "replacement": {
+      "baseline_load_and_evidence_replay_seconds": 0.0,
+      "baseline_artifact_recheck_seconds": 0.002000264823436737,
+      "contract_validation_seconds": 0.0005072480998933315,
+      "local_synth_seconds": 0.05189186194911599,
+      "binding_validation_and_splice_seconds": 0.0005307197570800781,
+      "candidate_export_seconds": 0.009874673560261726,
+      "netlist_generation_seconds": 0.07467696769163013,
+      "local_output_proof_seconds": 0.00018198974430561066,
+      "candidate_check_seconds": 0.009877650067210197,
+      "replacement_ready_seconds": 0.08501190273091197,
+      "new_full_synth_seconds": 0.05299430387094617,
+      "whole_equivalence_seconds": 0.001371233258396387,
+      "verilog_roundtrip_seconds": 0.02289240714162588,
+      "final_baseline_revalidation_seconds": 0.025552619714289904,
+      "post_generation_validation_seconds": 0.1142854718491435,
+      "total_checked_experiment_seconds": 0.19078356586396694
+    },
+    "netlist_generation_seconds": 0.19466973561793566,
+    "post_generation_validation_seconds": 0.1142854718491435,
+    "incremental_candidate_ready_seconds": 0.2050046706572175,
+    "required_old_region_proof_seconds": 0.029084408655762672,
+    "total_seconds": 0.31435283832252026
+  },
+  "attempts": [],
+  "timing_scope": {
+    "baseline_replay_seconds": "legacy field name: archive hash checks, verified-index restore or raw replay, and archived frontend parsing; see baseline_load for the actual path",
+    "selection_contract_binding_seconds": "source selection, replacement-plan verification and patch/binding construction",
+    "patch_export_seconds": "write patch/plan/bindings and export reviewable Verilog",
+    "region_contract_patch_binding_seconds": "sum of selection and patch export; do not add these twice",
+    "netlist_generation_seconds": "all automatic preparation plus local synthesis, binding, splice and complete JSON/IL/Verilog export; includes selection evidence, excludes post-generation validation",
+    "post_generation_validation_seconds": "post-export correctness validation only; excluded from generation time",
+    "incremental_candidate_ready_seconds": "online preparation and checked candidate construction; excludes new full synthesis and its validation oracle",
+    "required_old_region_proof_seconds": "subset of online selection/generation, not an additional stage; includes old source cut preparation and solving; includes edit-specific conditional input preservation; never subtract it from reported online time",
+    "proof_timings": "old source certificate lookup is authenticated reuse; boundary/source proofs are required region evidence; old_source_representation_seconds, old_source_cut_assembly_seconds and old_source_miter_and_sat_seconds are contained in old_source_cut_proof_seconds, not additional costs; post_generation_validation_seconds remains the separate correctness audit; equivalence precheck is separately reported"
+  },
+  "baseline_load": {
+    "artifact_hash_check": 0.001780209131538868,
+    "verified_index_load": 0.003660158719867468,
+    "verified_index_status": "hit",
+    "record_replay_and_netlist_check": 0.0,
+    "abc_artifact_check_and_proof": 0.0,
+    "instance_view_reconstruction": 0.0,
+    "saved_reference_check": 0.0004648282192647457
+  },
+  "base_run": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base",
+  "old_frontend_sha256": "d876f2dd1f6da4fc19b93346a42cbd7e7ac6a2a083b57705316894df493acd96",
+  "changed_or_missing_old_files": [],
+  "new_inputs_sha256": {
+    "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v": "76f7882a9254a6f6d64ebd337701dd4bc7218aa2313fbc894b2757374ee480f4"
+  },
+  "new_frontend_sha256": "6b67611d9de764f51aeeaed2841ed573f68199abecbd47a8b9b0b20b5208c45f",
+  "new_coarse_sha256": "23afef992568ad21c3b395d4cf50216e037d4da32f0b3d516d76933aeae8f965",
+  "changes": [
+    {
+      "instance": "top",
+      "old_module": "top",
+      "new_module": "top",
+      "old_src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v:1.1-7.10",
+      "new_src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.1-7.10",
+      "old_fingerprint": "f170ad159cae5a1061b964301d58f746716d8b59714fec16c158681387497783",
+      "new_fingerprint": "420e54daf70e893cb1b7c5899aeda695e8e365d29214d5ab62cb273333ccba00",
+      "ir_changes": [
+        {
+          "operation": "replace",
+          "old": [
+            [
+              "cell",
+              "$and",
+              "@generated_5"
+            ]
+          ],
+          "new": [
+            [
+              "cell",
+              "$or",
+              "@generated_5"
+            ]
+          ]
+        }
+      ],
+      "diff_statistics": {
+        "method": "structured_bounded_rtlil_v2",
+        "old_rows": 60,
+        "new_rows": 60,
+        "old_objects": 24,
+        "new_objects": 24,
+        "positional_edit_limit": 256,
+        "timings_seconds": {
+          "positional_scan_seconds": 1.3765878975391388e-05
+        },
+        "functional_equivalence_claimed": false,
+        "matching_path": "exact_identity",
+        "aligned_generated_identifiers": 0,
+        "alignment_conflicts": 0,
+        "alignment_passes": 0,
+        "exact_gap_work_cells": 0,
+        "exact_gap_work_limit": 262144,
+        "conservative_gap_fallbacks": 0,
+        "name_alignment_scope": "module_wide_identity"
+      }
+    }
+  ],
+  "equivalence_precheck": {
+    "enabled": false,
+    "solver": "yosys_miter_sat",
+    "per_proof_wall_seconds": 5.0,
+    "total_wall_budget_seconds": 15.0,
+    "checks": [
+      {
+        "instance": "top",
+        "old_module": "top",
+        "new_module": "top",
+        "status": "unknown",
+        "reason": "disabled"
+      }
+    ],
+    "skipped_equivalent_scopes": [],
+    "remaining_scopes": [
+      "top"
+    ],
+    "proof_scope": "unchanged-interface leaves in structurally unchanged instance contexts",
+    "PPA_improvement_preserved": false,
+    "unique_proof_count": 0,
+    "elapsed_seconds": 1.0591931641101837e-05,
+    "counts": {
+      "equivalent": 0,
+      "different": 0,
+      "unknown": 1
+    }
+  },
+  "remaining_changes": [
+    {
+      "instance": "top",
+      "old_module": "top",
+      "new_module": "top",
+      "old_src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v:1.1-7.10",
+      "new_src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.1-7.10",
+      "old_fingerprint": "f170ad159cae5a1061b964301d58f746716d8b59714fec16c158681387497783",
+      "new_fingerprint": "420e54daf70e893cb1b7c5899aeda695e8e365d29214d5ab62cb273333ccba00",
+      "ir_changes": [
+        {
+          "operation": "replace",
+          "old": [
+            [
+              "cell",
+              "$and",
+              "@generated_5"
+            ]
+          ],
+          "new": [
+            [
+              "cell",
+              "$or",
+              "@generated_5"
+            ]
+          ]
+        }
+      ],
+      "diff_statistics": {
+        "method": "structured_bounded_rtlil_v2",
+        "old_rows": 60,
+        "new_rows": 60,
+        "old_objects": 24,
+        "new_objects": 24,
+        "positional_edit_limit": 256,
+        "timings_seconds": {
+          "positional_scan_seconds": 1.3765878975391388e-05
+        },
+        "functional_equivalence_claimed": false,
+        "matching_path": "exact_identity",
+        "aligned_generated_identifiers": 0,
+        "alignment_conflicts": 0,
+        "alignment_passes": 0,
+        "exact_gap_work_cells": 0,
+        "exact_gap_work_limit": 262144,
+        "conservative_gap_fallbacks": 0,
+        "name_alignment_scope": "module_wide_identity"
+      }
+    }
+  ],
+  "statement_plan": {
+    "rule": "changed_pre_proc_assignments_v1",
+    "seeds": [
+      {
+        "wire": "\\alarm",
+        "offset": 0,
+        "old_fingerprint": "5a9b4bfb12c543d137dad4452a8762b71a140a623a0f29425afb3afd004f7d6c",
+        "new_fingerprint": "b9434ff5102e66e245b0ecfafa5fa1fe644559c20fd0ce98170af1dc3ab68d80",
+        "definition_kind": "cell",
+        "instance": "top",
+        "selectors": [
+          {
+            "source": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+            "line": 4,
+            "end_line": 4,
+            "column": 18,
+            "end_column": 34,
+            "object": null,
+            "instance": "top"
+          }
+        ],
+        "impact_selection": [
+          {
+            "rule": "captured_operator_creation",
+            "roots": [
+              "native:cell_3@0"
+            ],
+            "unchanged_operand_sources_removed": false,
+            "operand_binding_must_be_verified": true
+          }
+        ]
+      }
+    ],
+    "expansions": [],
+    "timings_seconds": {
+      "old_graph_load_or_build": 0.0010471129789948463,
+      "new_graph_build": 0.00022857403382658958,
+      "statement_difference": 0.00018200324848294258
+    },
+    "seed_cell_count": 1,
+    "status": "ready",
+    "selected_cell_count": 1,
+    "copied_coarse_cell_count": 1,
+    "anchor_queries": {
+      "on_demand": false,
+      "available_new_bits": 0,
+      "visited_new_bits": 0,
+      "resolved_source_rows": 10
+    }
+  },
+  "selection_strategy": "statement_dependency_slice",
+  "replacement_plan": {
+    "path": "replacement-plan.json",
+    "sha256": "17a6f7dc5f63a0fbedb7acfb60078f66f2d59a319edbb7a2c74b8f07d5dd9b02",
+    "contract_id": "sha256:06ec4826ccd084c20f92c8dfcda6006be1540646fd49d89e4c30efcb6c02df21",
+    "schema_version": 2,
+    "bytes": 17790
+  },
+  "selected_scopes": [
+    "top"
+  ],
+  "checks": {
+    "contract_replayed": true,
+    "outside_cells_identical": true,
+    "all_boundary_outputs_implement_local_RTL": true,
+    "all_external_consumers_preserved": true,
+    "single_drivers_and_no_cycles": true,
+    "all_top_outputs_match_new_full_synthesis": true,
+    "emitted_Verilog_equivalent": true,
+    "baseline_unchanged": true
+  },
+  "splice": {
+    "base_cells": 4,
+    "removed_cells": 1,
+    "reused_cells": 3,
+    "local_synthesized_cells": 1,
+    "output_binding_buffers": 1,
+    "input_polarity_inverters": 0,
+    "result_cells": 5,
+    "removed_names": [
+      "$abc$80$auto$blifparse.cc:397:parse_blif$84"
+    ],
+    "reused_names": [
+      "$abc$80$auto$blifparse.cc:397:parse_blif$81",
+      "$abc$80$auto$blifparse.cc:397:parse_blif$82",
+      "$abc$80$auto$blifparse.cc:397:parse_blif$83"
+    ],
+    "added_names": [
+      "$incremental$0",
+      "$incremental$output$out_9$0"
+    ],
+    "local_cell_map": {
+      "$abc$73$auto$blifparse.cc:397:parse_blif$74": "$incremental$0"
+    },
+    "removed_internal_aliases": [],
+    "preserved_observer_outputs": [],
+    "outside_cells_identical": true,
+    "all_external_consumers_preserved": true,
+    "shared_consumer_policy": "all_consumers_follow_the_bound_output; consumer splitting is unsupported"
+  },
+  "new_full_synthesis_executed": true,
+  "local_synthesis_executed": true,
+  "artifacts": {
+    "bindings.json": "5fbcc3e07c59fde4efd984927ee994b71c402ad9be7a70df74e4f59007a3056c",
+    "difference.json": "eb18d68b03da585a97ce29dd3fb26deeffabe7c3f678e0e4e34dc1b1531215f0",
+    "equivalence-precheck.json": "60810f08c5f51437b02ed05cabd9bf914d860000d9449ed0ca83e7084280072e",
+    "incremental.il": "ce93a4a3e1b5b3f4df6efb991099051bb38efa89a0b69d6d969fee607a7a3ee2",
+    "incremental.json": "2efe8c2b1ed5d8d92f2ca37ab3bc786334b82a717cd31caeb2c10fbd199d2e33",
+    "incremental.v": "2c6a6d6c0c7a6fc7ac74ec08f5f627e2c2da85b54b4fe407e5dcaeb6ef16a868",
+    "patch-specification.json": "2784601bd2a8802abe87fd4c925f2f646e6e1511f3351b8538469a339cf2650d",
+    "patch.il": "22048be72dd1886baf5a5a6fa99d11d9a5a37a3b40e7d0c48016f4fb51c7256d",
+    "patch.v": "d064ff6552dc2d3d4bcb02387e08a618c635031ea75857f0d121d29e4c4110d0",
+    "progress.json": "f80c245758896b177ef37f48f5bb3cf7d000eff2d56debf63b3b9ebc546ba4be",
+    "replacement/bindings.json": "5fbcc3e07c59fde4efd984927ee994b71c402ad9be7a70df74e4f59007a3056c",
+    "replacement/generation.json": "c1dfab97d8e93dd44e32336a749bbd15bb5d5ca365eee82abb2d25364c627caa",
+    "replacement/incremental.il": "ce93a4a3e1b5b3f4df6efb991099051bb38efa89a0b69d6d969fee607a7a3ee2",
+    "replacement/incremental.json": "2efe8c2b1ed5d8d92f2ca37ab3bc786334b82a717cd31caeb2c10fbd199d2e33",
+    "replacement/incremental.v": "2c6a6d6c0c7a6fc7ac74ec08f5f627e2c2da85b54b4fe407e5dcaeb6ef16a868",
+    "replacement/work/base-view.json": "0d71af5dd77280fa8275c2633d27bb19a8d4fc359faab3e4124d3d839c07bc8d",
+    "replacement/work/candidate-check.log": "ac89c5589bd804d5decee51b30c4419a881d01032b895073c3e276e3227542cd",
+    "replacement/work/candidate-check.ys": "63cf2bc95b5211aabe7e3f19ca1f1dd3b5439ca1654f7d971c737c4e64fe3bfb",
+    "replacement/work/candidate-export.log": "c600c695f9de8ca268eac5318afd612ba42e85211a214af95d6c9e40f59fc1c9",
+    "replacement/work/candidate-export.ys": "ba15172fbdf2a138ab1619ac3bba4ca7628c03a85a60e25ba3bc0d09000caf7b",
+    "replacement/work/candidate.il": "ce93a4a3e1b5b3f4df6efb991099051bb38efa89a0b69d6d969fee607a7a3ee2",
+    "replacement/work/candidate.json": "2efe8c2b1ed5d8d92f2ca37ab3bc786334b82a717cd31caeb2c10fbd199d2e33",
+    "replacement/work/candidate.v": "2c6a6d6c0c7a6fc7ac74ec08f5f627e2c2da85b54b4fe407e5dcaeb6ef16a868",
+    "replacement/work/local-synth.log": "cd5057e0c0b0498f0d02946e5f7a6c57e0b0b9c5a561391943b4c0a14c337bd6",
+    "replacement/work/local-synth.ys": "ce5170b1456578f3f05e6356a4011ae68f19136b07fd947285291d7425ad82cc",
+    "replacement/work/local.json": "8ae8d98c400b63d711616826a8c63b54330f5b03f465b1afc19c9a83d81eb7a6",
+    "replacement/work/local.v": "d064ff6552dc2d3d4bcb02387e08a618c635031ea75857f0d121d29e4c4110d0",
+    "replacement/work/new-reference.json": "b62883b16ee13635ca0a73fa8ea78ef409d0a504792a3b03ec6a0457c874f17d",
+    "replacement/work/new-reference.log": "1724986b65f28144b0036a4300428d215f1336e43b527d8993c0f3e7bc0120a9",
+    "replacement/work/new-reference.ys": "922c355ddf21fa7bd11834ec71d376533b8c45db25956b5e7577e47067989543",
+    "replacement/work/readback.json": "72b9aa31e7290b684cc61b2bf3815570ab44ad6cb0de704f44953bf38e2d522c",
+    "replacement/work/verilog-equivalence.log": "7a56dc7b7253e2ad18d2515d9490e233ebda3c33b79158da4ff84ccc08e68e6a",
+    "replacement/work/verilog-readback.log": "7b2e92557ea234080a2a72963094640cab936538cecb1bf958a185222c0642fa",
+    "replacement/work/verilog-readback.ys": "61b13e134ec35724d83def63a7d077a20f1f1ec461ce4770a0130c13d4666c59",
+    "replacement/work/whole-equivalence.log": "0ddc68e6fe88d20d8f8b552d553217acbd209aa5f101d18ec81b6bee5f3927cb",
+    "replacement-plan.json": "17a6f7dc5f63a0fbedb7acfb60078f66f2d59a319edbb7a2c74b8f07d5dd9b02",
+    "statement-plan.json": "48873ade44a9eaba4a121881cd84b6f1925d175252797f0dd93dbc7a96bdd9aa",
+    "work/new-combinational-check.log": "089fab8c4cd7df4d468b4a0791ceb23a7204131fb200b41a2d4334a2f24ce949",
+    "work/new-combinational-check.ys": "77316f009a1ce435984a1aa470c304f1595a4a948722941d5a6384aa74411e88",
+    "work/new-frontend.jsonl": "49adcf7e6037db3392320def2aa76dcde4cb5b6bc98de8e6f0c753cae66f0b5d",
+    "work/new-frontend.log": "6c70ef561c91d7a4da2795ec2208859d2e3be294a1d6bdaa0598eec3f1ec38e9",
+    "work/new-frontend.ys": "fc5eaa1ecdce93862889b53aa2491c7c82500827256ae8831a5b8307ccc2da81",
+    "work/new.coarse.json": "23afef992568ad21c3b395d4cf50216e037d4da32f0b3d516d76933aeae8f965",
+    "work/new.frontend.il": "6b67611d9de764f51aeeaed2841ed573f68199abecbd47a8b9b0b20b5208c45f",
+    "work/patch-export.log": "f0479f06ab5410829ea4753b78f2b0ae85d65802f01d843859d9c51b8ade14cb",
+    "work/patch-export.ys": "032c991a6bbe4c8365f77e8dcdceb0508e96ec35a54cc6df31f2ff6e4a4f25fd",
+    "work/statement-slice.il": "22048be72dd1886baf5a5a6fa99d11d9a5a37a3b40e7d0c48016f4fb51c7256d",
+    "work/statement-slice.json": "3e137f8f5e86b0b58e518a38f7620d1d03754a1c0910f477c6f7c75502ecb6fd",
+    "work/statement-slice.log": "b8dfe6dbb30ef3ad5077ce4f203d27fab98865480f2b3fcfc59106c4c5a983d4",
+    "work/statement-slice.ys": "e508222a3d5e8e50733efc482453296721cf4597fea77de301f74b75e5c4018d"
+  },
+  "dependency_preparation": {
+    "old_index_hits": 1,
+    "old_graph_builds": 0,
+    "new_graph_builds": 1
+  },
+  "old_region_budget": {
+    "used_seconds": 0.02979100961238146,
+    "stages": [
+      {
+        "phase": "abc_independent_output_boundary",
+        "seconds": 0.0008479938842356205
+      },
+      {
+        "phase": "old_rtl_to_independent_region",
+        "seconds": 0.028943015728145838
+      }
+    ],
+    "limit_seconds": 60.0,
+    "node_limit": 4096
+  },
+  "proof_evidence": {
+    "directory": "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/proofs",
+    "metrics": {
+      "authentication_seconds": 0.015825986862182617,
+      "boundary_function_proof_seconds": 0.00012002838775515556,
+      "region_preparation_seconds": 0.035189005080610514,
+      "cache_hits": 0,
+      "derived_regions": 1,
+      "misses": [],
+      "node_rows_read": 11,
+      "typed_evidence": {
+        "source_association": 40,
+        "function_equivalence": 8
+      },
+      "source_representation": {
+        "authentication_seconds": 0.0038574733771383762,
+        "cells_read": 1,
+        "driver_rows_read": 2,
+        "alias_rows_read": 3,
+        "boundary_lookup_seconds": 0.00018279999494552612,
+        "lowering_reused": 1
+      },
+      "source_function_bridge": [
+        {
+          "invocation": "native:abc_1",
+          "status": "ready",
+          "source_functions": 10,
+          "entry_functions": 10,
+          "final_bindings": 10,
+          "unmatched_source_functions": 0
+        }
+      ],
+      "initial_region_cache_entries": 0,
+      "phase_seconds": {
+        "authenticated_region_cache": 2.8569716960191727e-05,
+        "frontend_operation_to_abc": 0.00044249510392546654,
+        "abc_independent_output_boundary": 0.0013071699067950249,
+        "abc_to_final_netlist_binding": 0.0016658990643918514,
+        "old_rtl_to_independent_region": 0.029212825931608677,
+        "publish_region_certificate": 0.0025277109816670418
+      }
+    },
+    "preparation_scope": [
+      {
+        "invocation": "native:abc_1",
+        "target_independent": true
+      }
+    ],
+    "library_sha256": "b7b8efc72f40a9df9ecf04c9b6618ba9de6902bd13f28d54105b931699bf2acf",
+    "complete_causal_history": false,
+    "timing_scope": {
+      "phase_seconds": "disjoint phases inside region_preparation_seconds; includes required proof and certificate publication",
+      "source_representation": "authenticated offline lowering; cells/drivers/aliases read on demand, not a proof verdict"
+    }
+  },
+  "proof_timings": {
+    "old_source_representation_seconds": 5.599111318588257e-06,
+    "old_source_cut_assembly_seconds": 0.0004377770237624645,
+    "old_source_miter_and_sat_seconds": 0.019386684987694025,
+    "old_source_cut_proof_seconds": 0.028964380268007517,
+    "boundary_function_proof_seconds": 0.00012002838775515556
+  }
+}

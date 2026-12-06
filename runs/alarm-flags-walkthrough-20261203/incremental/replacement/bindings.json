@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "contract_id": "sha256:06ec4826ccd084c20f92c8dfcda6006be1540646fd49d89e4c30efcb6c02df21",
+  "inputs": {
+    "in_4": [
+      "in_4"
+    ],
+    "in_8": [
+      "in_8"
+    ]
+  },
+  "outputs": {
+    "out_9": [
+      "out_9"
+    ]
+  }
+}

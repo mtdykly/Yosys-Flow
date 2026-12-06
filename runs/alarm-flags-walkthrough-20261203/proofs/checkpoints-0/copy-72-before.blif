@@ -1,0 +1,44 @@
+.model checkpoint
+.inputs ys__n0 ys__n1 ys__n4 ys__n6 ys__n8 ys__n9
+.outputs copy_output_0 copy_output_1 copy_output_2 copy_output_3
+.names __checkpoint_0
+1
+.names ys__n0 ys__n1 __checkpoint_7
+11 1
+.names __checkpoint_7 __checkpoint_8
+1 1
+.names ys__n8 ys__n9 __checkpoint_9
+10 1
+.names ys__n8 ys__n9 __checkpoint_10
+01 1
+.names __checkpoint_9 __checkpoint_10 __checkpoint_11
+00 1
+.names __checkpoint_11 __checkpoint_12
+0 1
+.names ys__n8 ys__n9 __checkpoint_13
+00 1
+.names ys__n8 ys__n9 __checkpoint_14
+11 1
+.names __checkpoint_13 __checkpoint_14 __checkpoint_15
+00 1
+.names ys__n4 __checkpoint_11 __checkpoint_16
+10 1
+.names __checkpoint_16 __checkpoint_17
+1 1
+.names ys__n4 __checkpoint_15 __checkpoint_18
+11 1
+.names ys__n6 __checkpoint_11 __checkpoint_19
+10 1
+.names __checkpoint_19 __checkpoint_20
+1 1
+.names ys__n6 __checkpoint_15 __checkpoint_21
+11 1
+.names __checkpoint_8 copy_output_0
+1 1
+.names __checkpoint_12 copy_output_1
+1 1
+.names __checkpoint_17 copy_output_2
+1 1
+.names __checkpoint_20 copy_output_3
+1 1
+.end

@@ -1,0 +1,136 @@
+{
+  "selection_strategy": "statement_dependency_slice",
+  "scopes": [
+    "top"
+  ],
+  "additional_input_bits": [],
+  "endpoint_evidence": [
+    {
+      "instance": "top",
+      "wire": "alarm",
+      "offset": 0,
+      "final_bit": 9,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a",
+      "offset": 0,
+      "final_bit": 2,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b",
+      "offset": 0,
+      "final_bit": 3,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "armed",
+      "offset": 0,
+      "final_bit": 4,
+      "inverted": false,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "log_enable",
+      "offset": 0,
+      "final_bit": 5,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "alive_a",
+      "offset": 0,
+      "final_bit": 6,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "alive_b",
+      "offset": 0,
+      "final_bit": 7,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "mismatch",
+      "offset": 0,
+      "final_bit": 8,
+      "inverted": false,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "alarm",
+      "offset": 0,
+      "final_bit": 9,
+      "inverted": false,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "log_event",
+      "offset": 0,
+      "final_bit": 10,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "healthy",
+      "offset": 0,
+      "final_bit": 11,
+      "rule": "recorded_top_wire"
+    }
+  ],
+  "semantic_anchor_bindings": [
+    {
+      "instance": "top",
+      "wire": "\\alarm",
+      "offset": 0,
+      "old_bit": 9,
+      "new_bit": 9,
+      "old_inverted": false,
+      "old_function_fingerprint": "ea54295eb13b3d57d0f3abf1d25e1c8f30cac871768058b62d5fcadae5b0c2dd",
+      "new_function_fingerprint": "c5888ccf5c3c47f2dd2b54ffc4b21018e90cca247e261f1d949a2dbde5df771d",
+      "unchanged_full_definition": false
+    },
+    {
+      "instance": "top",
+      "wire": "\\mismatch",
+      "offset": 0,
+      "old_bit": 8,
+      "new_bit": 8,
+      "old_inverted": false,
+      "old_function_fingerprint": "24e6c1ab60b3ee992564dfb849cc51f999b17fe1b9cf80e2bad25741bc4e6687",
+      "new_function_fingerprint": "24e6c1ab60b3ee992564dfb849cc51f999b17fe1b9cf80e2bad25741bc4e6687",
+      "unchanged_full_definition": true
+    },
+    {
+      "instance": "top",
+      "wire": "\\armed",
+      "offset": 0,
+      "old_bit": 4,
+      "new_bit": 4,
+      "old_inverted": false,
+      "old_function_fingerprint": "7cdcb8b167a880c76722875bcdcb603094620dcca889224a3d0b074848b93616",
+      "new_function_fingerprint": "7cdcb8b167a880c76722875bcdcb603094620dcca889224a3d0b074848b93616",
+      "unchanged_full_definition": true
+    }
+  ],
+  "reused_input_cut_count": 2,
+  "recorded_constant_inputs": [],
+  "local_coarse_cells": [
+    {
+      "instance": "top",
+      "name": "$or$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:4$2"
+    }
+  ],
+  "local_coarse_cell_count": 1,
+  "whole_changed_modules_coarse_cell_count": 4,
+  "process_semantics": "Yosys proc output cone; conditions, priority and data dependencies retained",
+  "minimal_region_claimed": false
+}

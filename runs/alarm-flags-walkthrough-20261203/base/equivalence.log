@@ -1,0 +1,49 @@
+
+-- Executing script file `/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/equivalence.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: /workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/baseline.il
+Renaming module \top to \gold.
+
+2. Executing RTLIL frontend.
+Input filename: /workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/after.il
+Renaming module \top to \gate.
+
+3. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: a_gold (\a_gold), a_gate (\a_gate) -> a
+Presumably equivalent wires: alarm_gold (\alarm_gold), alarm_gate (\alarm_gate) -> alarm
+Presumably equivalent wires: alive_a_gold (\alive_a_gold), alive_a_gate (\alive_a_gate) -> alive_a
+Presumably equivalent wires: alive_b_gold (\alive_b_gold), alive_b_gate (\alive_b_gate) -> alive_b
+Presumably equivalent wires: armed_gold (\armed_gold), armed_gate (\armed_gate) -> armed
+Presumably equivalent wires: b_gold (\b_gold), b_gate (\b_gate) -> b
+Presumably equivalent wires: healthy_gold (\healthy_gold), healthy_gate (\healthy_gate) -> healthy
+Presumably equivalent wires: log_enable_gold (\log_enable_gold), log_enable_gate (\log_enable_gate) -> log_enable
+Presumably equivalent wires: log_event_gold (\log_event_gold), log_event_gate (\log_event_gate) -> log_event
+Presumably equivalent wires: mismatch_gold (\mismatch_gold), mismatch_gate (\mismatch_gate) -> mismatch
+Changing input B of cell $abc$80$auto$blifparse.cc:397:parse_blif$83_gate ($_AND_): \mismatch_gate -> \mismatch
+Changing input B of cell $abc$80$auto$blifparse.cc:397:parse_blif$84_gate ($_AND_): \mismatch_gate -> \mismatch
+Changing input B of cell $abc$80$auto$blifparse.cc:397:parse_blif$83_gold ($_AND_): \mismatch_gold -> \mismatch
+Changing input B of cell $abc$80$auto$blifparse.cc:397:parse_blif$84_gold ($_AND_): \mismatch_gold -> \mismatch
+Presumably equivalent cells: $abc$80$auto$blifparse.cc:397:parse_blif$81_gold $abc$80$auto$blifparse.cc:397:parse_blif$81_gate ($_AND_) -> $abc$80$auto$blifparse.cc:397:parse_blif$81
+Presumably equivalent cells: $abc$80$auto$blifparse.cc:397:parse_blif$82_gold $abc$80$auto$blifparse.cc:397:parse_blif$82_gate ($_XOR_) -> $abc$80$auto$blifparse.cc:397:parse_blif$82
+Presumably equivalent cells: $abc$80$auto$blifparse.cc:397:parse_blif$83_gold $abc$80$auto$blifparse.cc:397:parse_blif$83_gate ($_AND_) -> $abc$80$auto$blifparse.cc:397:parse_blif$83
+Presumably equivalent cells: $abc$80$auto$blifparse.cc:397:parse_blif$84_gold $abc$80$auto$blifparse.cc:397:parse_blif$84_gate ($_AND_) -> $abc$80$auto$blifparse.cc:397:parse_blif$84
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+4.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+6. Executing EQUIV_STATUS pass.
+Found 4 $equiv cells in equiv:
+  Of those cells 4 are proven and 0 are unproven.
+  Equivalence successfully proven!

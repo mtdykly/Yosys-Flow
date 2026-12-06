@@ -1,0 +1,29 @@
+[
+  {
+    "seq": 61,
+    "command_id": 12,
+    "kind": "proved_equivalence",
+    "snapshot": 60,
+    "old": 15,
+    "new_literal": 23,
+    "reason": "dch_sat_merge"
+  },
+  {
+    "seq": 63,
+    "command_id": 12,
+    "kind": "proved_equivalence",
+    "snapshot": 62,
+    "old": 18,
+    "new_literal": 32,
+    "reason": "dch_structural_merge"
+  },
+  {
+    "seq": 65,
+    "command_id": 12,
+    "kind": "proved_equivalence",
+    "snapshot": 64,
+    "old": 21,
+    "new_literal": 38,
+    "reason": "dch_structural_merge"
+  }
+]

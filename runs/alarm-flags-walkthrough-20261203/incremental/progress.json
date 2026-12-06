@@ -1,0 +1,24 @@
+{
+  "stage": "replacement",
+  "elapsed_seconds": 0.11999720009043813,
+  "completed_timings": {
+    "baseline_replay_seconds": 0.023366859182715416,
+    "new_frontend_and_scope_check_seconds": 0.03051266400143504,
+    "IR_difference_seconds": 0.0009710411541163921,
+    "equivalence_precheck_seconds": 1.0591931641101837e-05,
+    "selection_contract_binding_seconds": 0.05409861169755459,
+    "patch_export_seconds": 0.010500452015548944,
+    "region_contract_patch_binding_seconds": 0.06476027378812432,
+    "automatic_preparation_seconds": 0.11999276792630553
+  },
+  "baseline_load": {
+    "artifact_hash_check": 0.001780209131538868,
+    "verified_index_load": 0.003660158719867468,
+    "verified_index_status": "hit",
+    "record_replay_and_netlist_check": 0.0,
+    "abc_artifact_check_and_proof": 0.0,
+    "instance_view_reconstruction": 0.0,
+    "saved_reference_check": 0.0004648282192647457
+  },
+  "selection_strategy": "statement_dependency_slice"
+}

@@ -1,0 +1,653 @@
+{
+  "schema_version": 2,
+  "run_id": "0e103f22c38a494294a9f1c8492e4b65",
+  "status": "complete",
+  "flow": "synth",
+  "input_scope": "combinational",
+  "endpoint": "synth -top top",
+  "coverage": "partial",
+  "coverage_gaps": [
+    {
+      "stage": "frontend",
+      "coverage": "partial",
+      "reason": "语句/表达式 ID 在 AST 简化前分配；已接入 clone 和生成位置，尚未完整记录 AST 简化、宏及参数依赖。"
+    },
+    {
+      "stage": "proc",
+      "coverage": "partial",
+      "reason": "组合 mux 和连接使用动作/分支证据；完整前端简化与组合过程变换尚未覆盖。"
+    },
+    {
+      "stage": "optimizations",
+      "coverage": "partial",
+      "reason": "已接入 opt_expr 替代、opt_reduce 子归约合并和 opt_muxtree 裁剪；跨对象常量、控制依赖与复杂组合优化仍有缺口。"
+    },
+    {
+      "stage": "ABC",
+      "coverage": "internal_partial",
+      "reason": "固定 ABC 已记录内部网络、实际 AIG 替换、Nf 选中切点及导出对象转换；大区域及宽独立边界使用有资源预算的符号功能验证。未覆盖全部内部重写，未证明对象继续返回输出锥或区域候选。"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:opt_expr"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:opt_muxtree"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:opt_reduce"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_detect"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_extract"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_opt"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_recode"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_info"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:fsm_map"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:wreduce"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:peepopt"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:alumacc"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:share"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:opt_mem"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:opt_mem_priority"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:opt_mem_feedback"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_bmux2rom"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_dff"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_share"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:opt_mem_widen"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_collect"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "uncovered_pass:memory_map"
+    },
+    {
+      "stage": "native hooks",
+      "coverage": "gap",
+      "reason": "partial_pass:opt_share"
+    }
+  ],
+  "safe_for_incremental_reuse": false,
+  "inputs": [
+    {
+      "path": "/workspace/Yosys-Flow/build/native/install/share/yosys/techmap.v",
+      "sha256": "9cae09999a99182452bd7a2b384bdf7508e0e8a745df7044a95dd0174665d847",
+      "size_bytes": 16627
+    },
+    {
+      "path": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+      "sha256": "f73b8ed4a9c962a5e2b14edfee3a58d422e55d0acfe9a0e87ae59040e93c09f4",
+      "size_bytes": 270
+    }
+  ],
+  "artifacts": {
+    "after.il": {
+      "sha256": "56cd844d23bf8b13cb183e74cf71169c06e5d1d5f92d40ac1309c4cbe25fb2bf",
+      "size_bytes": 1935
+    },
+    "after.json": {
+      "sha256": "9985af0867a2c9ddfbc0211ddead6c709101127d3a6de7f87b77a989a8c55a16",
+      "size_bytes": 5151
+    },
+    "after.v": {
+      "sha256": "46d7d0a6d9829c71a571b5ee9ca71a83e6e59696da13fefe268a79b5368a255f",
+      "size_bytes": 1665
+    },
+    "baseline.il": {
+      "sha256": "3bd8b3b21babec9ef82dd9c61a960d091ec1cc1f6a454210594fa56adc59357f",
+      "size_bytes": 1928
+    },
+    "baseline.json": {
+      "sha256": "1e122720906104b53a3a8858068e981afa07cdfb47b4d928999809e0a70f347a",
+      "size_bytes": 5144
+    },
+    "baseline.log": {
+      "sha256": "3bc697477e615ea8be696b8c6bfa32c6147ab35b1e2ac50331b360861140b07d",
+      "size_bytes": 15594
+    },
+    "baseline.ys": {
+      "sha256": "80f6f23de9de032f7d7faff0a73ed5cad40716f038cb818356b1a08037c2ed5e",
+      "size_bytes": 327
+    },
+    "capture.json": {
+      "sha256": "1c33affc56c6d9ffa9f5daf202c7ef6885f213e13a0e73bd180030bf2de43fd5",
+      "size_bytes": 3265
+    },
+    "equivalence.log": {
+      "sha256": "3db1689c50e42c37ffb2dcf1aa4029a22093b585216efdf62851ccaac14e76cf",
+      "size_bytes": 3118
+    },
+    "equivalence.ys": {
+      "sha256": "8924c5aa466ce0c853ff063ef76eb9496b0303a28e2e09a9090b2267fd57d28e",
+      "size_bytes": 436
+    },
+    "frontend.d": {
+      "sha256": "de5f22a5b18711547a07f215325b9220a63b6c2bee5d8dec8e362893b6a43d18",
+      "size_bytes": 510
+    },
+    "frontend.il": {
+      "sha256": "d876f2dd1f6da4fc19b93346a42cbd7e7ac6a2a083b57705316894df493acd96",
+      "size_bytes": 4214
+    },
+    "traced.log": {
+      "sha256": "d94fcdd3249fa0e64267cf991ff6f2944afc7220203469b8077d43b141b6ee8a",
+      "size_bytes": 15790
+    },
+    "traced.ys": {
+      "sha256": "276a099630914e85c2c4705c99fb7b7d7e514e2250925551057267092c580f78",
+      "size_bytes": 649
+    },
+    "validation.json": {
+      "sha256": "a5eb7a99d7ddcab9bedb5879f71ebfdfadb7c12434c55c87beffdc60e69c7d90",
+      "size_bytes": 810
+    },
+    "verified-index.sqlite3": {
+      "sha256": "fb7b5980828610485264a817a14ef4ff01dc828ec66be81c8f4741a74eab2e04",
+      "size_bytes": 245760
+    },
+    "yosys.jsonl": {
+      "sha256": "4ffa7fc024e5680f2f8741ca4d2f0dd0a4d5b3a45bf68ea5d552dce8ce641018",
+      "size_bytes": 92510
+    },
+    "yosys.jsonl.abc_1.input.blif": {
+      "sha256": "ebe6263bc38b9d8d33d098e5e47b869d64b0841eb1adf8a39a3b7f407937beb1",
+      "size_bytes": 454
+    },
+    "yosys.jsonl.abc_1.input.blif.flow.jsonl": {
+      "sha256": "6d552d2c2cb82eb9dd485d35f36eebd33430e9780874cf80241d26dd71e8800e",
+      "size_bytes": 38990
+    },
+    "yosys.jsonl.abc_1.output.blif": {
+      "sha256": "7da07ed7deb0e26c1c23989210c1b2fd57afb31ef735839a883e1cab74bd33a1",
+      "size_bytes": 332
+    },
+    "yosys.jsonl.abc_1.script": {
+      "sha256": "1c165caf9d9d3ff8b45b74aad9d7ad9a66e1fd0d671de25f89dddbb44cf8107c",
+      "size_bytes": 577
+    }
+  },
+  "timings_seconds": {
+    "traced": 0.05690546706318855,
+    "record_validation": 0.04230557521805167,
+    "proof_witness_capture": 0.019455676898360252,
+    "record_validation_excluding_proof_witnesses": 0.02284989831969142,
+    "baseline": 0.05207355972379446,
+    "equivalence": 0.008976913057267666,
+    "verified_index_build": 0.06061785202473402
+  },
+  "configuration": {
+    "top": "top",
+    "sources": [
+      "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v"
+    ],
+    "include_dirs": [],
+    "defines": [],
+    "parameters": [],
+    "passes": [
+      "synth -top top"
+    ],
+    "flatten": false,
+    "index_backend": "sqlite"
+  },
+  "tool": {
+    "versions": {
+      "native": "Yosys 0.67+post (git sha1 0e82bbefe-provenance, Release, GNU /usr/bin/c++ 11.4.0)",
+      "stock": "Yosys 0.67+24 (git sha1 0e82bbefe, Release, Clang /usr/bin/clang++ 18.1.8)"
+    },
+    "native_executable": "/workspace/Yosys-Flow/build/native/install/bin/yosys",
+    "native_sha256": "b96bcc0f5e21c3b939f44dd10383ea474f44f224bc6a9edbf16427ccd1c22146",
+    "stock_executable": "/opt/oss-cad-suite/bin/yosys",
+    "stock_sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+    "abc": [
+      {
+        "executable": "/workspace/Yosys-Flow/build/abc/install/bin/yosys-abc",
+        "recorded_executable": "/workspace/Yosys-Flow/build/abc/install/bin/yosys-abc",
+        "sha256": "c11bdd0f382bdfac0b224e1569d22f0eff9e04e23a618c04f9205633cdd1d932",
+        "size_bytes": 166522848,
+        "version_output": "======== ABC command line \"version\"\nYosys-Flow ABC internal trace v5 (e026ed5380f3bdc3beea2ff9ffc23236fc549d5b)\nUC Berkeley, ABC 1.01 (compiled Nov  9 2026 09:36:51)"
+      }
+    ]
+  },
+  "capture_started_ns": 1796303596634702994,
+  "source_inputs_before_capture": [
+    {
+      "path": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+      "sha256": "f73b8ed4a9c962a5e2b14edfee3a58d422e55d0acfe9a0e87ae59040e93c09f4",
+      "size_bytes": 270
+    }
+  ],
+  "capture": {
+    "artifact": "capture.json",
+    "sha256": "1c33affc56c6d9ffa9f5daf202c7ef6885f213e13a0e73bd180030bf2de43fd5"
+  },
+  "verified_index": {
+    "artifact": "verified-index.sqlite3",
+    "schema_version": 3,
+    "implementation": {
+      "native.py": "82d3a7335f56deb835946681ba7d4580de6f6f333773f5a6b96bd6d9bf66f20f",
+      "capture.py": "52cc747630055e6955543ac968494e03412bfe234e533f3e08398aca240a30bb",
+      "native_storage.py": "6c8fe610259eb2a0728a6c84b7069664f2a17b07b63ac8ee92be96d1bd405a47",
+      "jsonl_records.py": "8c83c824ddfa86d3f8d98ebd524deae64820f6cff5953cb0707c4238bd9b1e17",
+      "streaming.py": "68839e4a31948f133fabc66a114c36adfcba64aba03bd8f6b5699cd1ed0c039d",
+      "common.py": "6fa753634bce4242e463d05f402ed3cbe44c4d1d75336312a31b680017688f66",
+      "hierarchy.py": "2b324ed82116b98a4c7820037f6421be6d6ab9e16807f7225af6bf6d8affa965",
+      "persistent_index.py": "4d036c877d49ab21ed2ed3bfd50bea1fda66ce9ffe2dbf17cc8b342a25573698",
+      "abc_provenance.py": "acb7245ea830d3c713ef79b7178e385b805210f5aaa279d7c193bc0959a9e6b5",
+      "abc_internal.py": "a67df98b87c6e243bb197d7d93bf0a74df4994cc61f6b13831f373fb10076a76",
+      "abc_snapshots.py": "b4418a092475a37d4f9624178a37514e5b620b5c3a1b218f1d4c955a6230aa6b",
+      "abc_joint.py": "de85e3cdf39363d082eb2e884e37daff4d62d3472797d11f78e8cbbffcd4eba2",
+      "abc_local.py": "475e101b52d28deb24e0c20cee26c00c4a804cd1b1494956ab9a241667606139",
+      "structural.py": "1e5427d084243baf1635cf2e076a10d67000ea69ea77ca02c801303f4667f564",
+      "traversal.py": "5b04cda20b59c008246e65c964d6b6d7c9663645d4315da89f5dfec865b558d7",
+      "abc_partition.py": "6d2ead5ffd6326fff9db097a0023f47ccad4a58394cdeab972009f016a8739f3",
+      "abc_checkpoints.py": "0627ab5115ed89af208b7f12f6da90ba42e0b0b9f964ee10ea76a7ce8bb36d7a",
+      "abc_lemmas.py": "2f8228ff3118c00e183bf2fe4de7b560c9962bb643cacdf8f3b6962f129cb06e",
+      "abc_rewrites.py": "9c142f182d23c5e922f166bc5a3b3603dd00096fb430b64fc6f9ce2dfae382c8",
+      "abc_copy.py": "ded73f72fe0b9c991e191c9173a6bb8b1c4178d87103def5485188ead787ab45",
+      "abc_mapping.py": "c6d528ef175746146f3dbd6bf202099811e8bfde3a69347f0d09e5d5368dd2ee",
+      "partition_archive.py": "033232c252288c8231b10d2b38e60f8f8c620790cd14916e443c440a2bd0b32a",
+      "partition_store.py": "fc79e9e409a6e7b836a41b2806e9953f6679e1757a9535fe4691eacd06f800c2",
+      "source_endpoints.py": "ee6935683def7a2e34028a740f34c242baa5b490743b19cc9f387c26a3965d92",
+      "source_regions.py": "43c6a51aed42142e2fb1276eabf90bcd4a229dbf34ba97cd4bde00c40e07f8cf",
+      "abc_lineage.py": "d46b71dadf5bcf02dfbb08ebbfe8c9ec095dab6d3d378905563bbdcf0b053167",
+      "boolean.py": "d11a98c91ba2269a4e5203d5a651d90678af681eebf7b0026d136bbd32519ab8",
+      "index_store.py": "5063f6516378375be29e909cf41d0045dffa0d13fdfc73ec78b9380792e2e817",
+      "sqlite_index.py": "68d1556e6d65ffd5aee9a047e02561f765fdf34839390ff34dae60331a0e33c3",
+      "gzip_index.py": "ade974fb00ddb8ef977f76452deb4bf441505b1db945d751f991809be08501cf",
+      "graph_index.py": "b20b86996585ed6833c18c039cd49655c2242546e2bb51d573eeccc9023e143f",
+      "source_index.py": "4e3f103a68300c11805aa6c3ab4f4845d7485c8ea6a3e27d25837030298c1351",
+      "origin_sets.py": "490b2fc9d3973d1e32450299700343c2c7a663ae64c576c5c1bb83d5a52fb77c",
+      "diagnostics.py": "7f1d2f2ee8e9f579fac2c3690b78f4f78775e7a4e03444f6eb0d814c3f4f3ae5",
+      "optimization.py": "77a781b1fc707d66072ca0c6c7932f76c8cd4596927cb443b3b15b05939c171d"
+    },
+    "binding": {
+      "manifest": {
+        "schema_version": 2,
+        "run_id": "0e103f22c38a494294a9f1c8492e4b65",
+        "flow": "synth",
+        "input_scope": "combinational",
+        "endpoint": "synth -top top",
+        "coverage": "partial",
+        "coverage_gaps": [
+          {
+            "stage": "frontend",
+            "coverage": "partial",
+            "reason": "语句/表达式 ID 在 AST 简化前分配；已接入 clone 和生成位置，尚未完整记录 AST 简化、宏及参数依赖。"
+          },
+          {
+            "stage": "proc",
+            "coverage": "partial",
+            "reason": "组合 mux 和连接使用动作/分支证据；完整前端简化与组合过程变换尚未覆盖。"
+          },
+          {
+            "stage": "optimizations",
+            "coverage": "partial",
+            "reason": "已接入 opt_expr 替代、opt_reduce 子归约合并和 opt_muxtree 裁剪；跨对象常量、控制依赖与复杂组合优化仍有缺口。"
+          },
+          {
+            "stage": "ABC",
+            "coverage": "internal_partial",
+            "reason": "固定 ABC 已记录内部网络、实际 AIG 替换、Nf 选中切点及导出对象转换；大区域及宽独立边界使用有资源预算的符号功能验证。未覆盖全部内部重写，未证明对象继续返回输出锥或区域候选。"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "partial_pass:opt_expr"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "partial_pass:opt_muxtree"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "partial_pass:opt_reduce"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:fsm"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:fsm_detect"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:fsm_extract"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:fsm_opt"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:fsm_recode"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:fsm_info"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:fsm_map"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "partial_pass:wreduce"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:peepopt"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "partial_pass:alumacc"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:share"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:memory"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:opt_mem"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:opt_mem_priority"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:opt_mem_feedback"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:memory_bmux2rom"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:memory_dff"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:memory_share"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:opt_mem_widen"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:memory_collect"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "uncovered_pass:memory_map"
+          },
+          {
+            "stage": "native hooks",
+            "coverage": "gap",
+            "reason": "partial_pass:opt_share"
+          }
+        ],
+        "safe_for_incremental_reuse": false,
+        "inputs": [
+          {
+            "path": "/workspace/Yosys-Flow/build/native/install/share/yosys/techmap.v",
+            "sha256": "9cae09999a99182452bd7a2b384bdf7508e0e8a745df7044a95dd0174665d847",
+            "size_bytes": 16627
+          },
+          {
+            "path": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+            "sha256": "f73b8ed4a9c962a5e2b14edfee3a58d422e55d0acfe9a0e87ae59040e93c09f4",
+            "size_bytes": 270
+          }
+        ],
+        "configuration": {
+          "top": "top",
+          "sources": [
+            "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v"
+          ],
+          "include_dirs": [],
+          "defines": [],
+          "parameters": [],
+          "passes": [
+            "synth -top top"
+          ],
+          "flatten": false,
+          "index_backend": "sqlite"
+        },
+        "tool": {
+          "versions": {
+            "native": "Yosys 0.67+post (git sha1 0e82bbefe-provenance, Release, GNU /usr/bin/c++ 11.4.0)",
+            "stock": "Yosys 0.67+24 (git sha1 0e82bbefe, Release, Clang /usr/bin/clang++ 18.1.8)"
+          },
+          "native_executable": "/workspace/Yosys-Flow/build/native/install/bin/yosys",
+          "native_sha256": "b96bcc0f5e21c3b939f44dd10383ea474f44f224bc6a9edbf16427ccd1c22146",
+          "stock_executable": "/opt/oss-cad-suite/bin/yosys",
+          "stock_sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+          "abc": [
+            {
+              "executable": "/workspace/Yosys-Flow/build/abc/install/bin/yosys-abc",
+              "recorded_executable": "/workspace/Yosys-Flow/build/abc/install/bin/yosys-abc",
+              "sha256": "c11bdd0f382bdfac0b224e1569d22f0eff9e04e23a618c04f9205633cdd1d932",
+              "size_bytes": 166522848,
+              "version_output": "======== ABC command line \"version\"\nYosys-Flow ABC internal trace v5 (e026ed5380f3bdc3beea2ff9ffc23236fc549d5b)\nUC Berkeley, ABC 1.01 (compiled Nov  9 2026 09:36:51)"
+            }
+          ]
+        },
+        "capture_started_ns": 1796303596634702994,
+        "source_inputs_before_capture": [
+          {
+            "path": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+            "sha256": "f73b8ed4a9c962a5e2b14edfee3a58d422e55d0acfe9a0e87ae59040e93c09f4",
+            "size_bytes": 270
+          }
+        ],
+        "capture": {
+          "artifact": "capture.json",
+          "sha256": "1c33affc56c6d9ffa9f5daf202c7ef6885f213e13a0e73bd180030bf2de43fd5"
+        }
+      },
+      "artifacts": {
+        "after.il": {
+          "sha256": "56cd844d23bf8b13cb183e74cf71169c06e5d1d5f92d40ac1309c4cbe25fb2bf",
+          "size_bytes": 1935
+        },
+        "after.json": {
+          "sha256": "9985af0867a2c9ddfbc0211ddead6c709101127d3a6de7f87b77a989a8c55a16",
+          "size_bytes": 5151
+        },
+        "after.v": {
+          "sha256": "46d7d0a6d9829c71a571b5ee9ca71a83e6e59696da13fefe268a79b5368a255f",
+          "size_bytes": 1665
+        },
+        "baseline.il": {
+          "sha256": "3bd8b3b21babec9ef82dd9c61a960d091ec1cc1f6a454210594fa56adc59357f",
+          "size_bytes": 1928
+        },
+        "baseline.json": {
+          "sha256": "1e122720906104b53a3a8858068e981afa07cdfb47b4d928999809e0a70f347a",
+          "size_bytes": 5144
+        },
+        "baseline.log": {
+          "sha256": "3bc697477e615ea8be696b8c6bfa32c6147ab35b1e2ac50331b360861140b07d",
+          "size_bytes": 15594
+        },
+        "baseline.ys": {
+          "sha256": "80f6f23de9de032f7d7faff0a73ed5cad40716f038cb818356b1a08037c2ed5e",
+          "size_bytes": 327
+        },
+        "capture.json": {
+          "sha256": "1c33affc56c6d9ffa9f5daf202c7ef6885f213e13a0e73bd180030bf2de43fd5",
+          "size_bytes": 3265
+        },
+        "equivalence.log": {
+          "sha256": "3db1689c50e42c37ffb2dcf1aa4029a22093b585216efdf62851ccaac14e76cf",
+          "size_bytes": 3118
+        },
+        "equivalence.ys": {
+          "sha256": "8924c5aa466ce0c853ff063ef76eb9496b0303a28e2e09a9090b2267fd57d28e",
+          "size_bytes": 436
+        },
+        "frontend.d": {
+          "sha256": "de5f22a5b18711547a07f215325b9220a63b6c2bee5d8dec8e362893b6a43d18",
+          "size_bytes": 510
+        },
+        "frontend.il": {
+          "sha256": "d876f2dd1f6da4fc19b93346a42cbd7e7ac6a2a083b57705316894df493acd96",
+          "size_bytes": 4214
+        },
+        "traced.log": {
+          "sha256": "d94fcdd3249fa0e64267cf991ff6f2944afc7220203469b8077d43b141b6ee8a",
+          "size_bytes": 15790
+        },
+        "traced.ys": {
+          "sha256": "276a099630914e85c2c4705c99fb7b7d7e514e2250925551057267092c580f78",
+          "size_bytes": 649
+        },
+        "validation.json": {
+          "sha256": "a5eb7a99d7ddcab9bedb5879f71ebfdfadb7c12434c55c87beffdc60e69c7d90",
+          "size_bytes": 810
+        },
+        "yosys.jsonl": {
+          "sha256": "4ffa7fc024e5680f2f8741ca4d2f0dd0a4d5b3a45bf68ea5d552dce8ce641018",
+          "size_bytes": 92510
+        },
+        "yosys.jsonl.abc_1.input.blif": {
+          "sha256": "ebe6263bc38b9d8d33d098e5e47b869d64b0841eb1adf8a39a3b7f407937beb1",
+          "size_bytes": 454
+        },
+        "yosys.jsonl.abc_1.input.blif.flow.jsonl": {
+          "sha256": "6d552d2c2cb82eb9dd485d35f36eebd33430e9780874cf80241d26dd71e8800e",
+          "size_bytes": 38990
+        },
+        "yosys.jsonl.abc_1.output.blif": {
+          "sha256": "7da07ed7deb0e26c1c23989210c1b2fd57afb31ef735839a883e1cab74bd33a1",
+          "size_bytes": 332
+        },
+        "yosys.jsonl.abc_1.script": {
+          "sha256": "1c165caf9d9d3ff8b45b74aad9d7ad9a66e1fd0d671de25f89dddbb44cf8107c",
+          "size_bytes": 577
+        }
+      }
+    },
+    "database_sha256": "fb7b5980828610485264a817a14ef4ff01dc828ec66be81c8f4741a74eab2e04",
+    "authentication": {
+      "algorithm": "hmac-sha256",
+      "key_id": "b47ddc6e9d9e759dd5cf08dd6f2f688b35114f2d4f483f4f70d46e1b91b61e58",
+      "signature": "9d95233295d677f65cc0a61840a83feb00ce1b83456395e8f01eda75d4e56138"
+    }
+  }
+}

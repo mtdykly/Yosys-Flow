@@ -1,0 +1,6 @@
+read_verilog -sv -defer "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v"
+hierarchy -check -top top
+synth -top top
+write_json "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/full/netlist.json"
+write_rtlil "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/full/netlist.il"
+write_verilog -noattr "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/full/netlist.v"

@@ -1,0 +1,6 @@
+read_verilog -sv -defer "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v"
+hierarchy -check -top top 
+synth -top top
+check -assert
+write_json "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/baseline.json"
+write_rtlil "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/base/baseline.il"

@@ -1,0 +1,23 @@
+.model netlist
+.inputs ys__n0 ys__n1 ys__n4 ys__n6 ys__n8 ys__n9
+.outputs ys__n2 ys__n3 ys__n5 ys__n7
+# ys__n0     \alive_a
+# ys__n1     \alive_b
+# ys__n2     \healthy
+# ys__n3     \mismatch
+# ys__n4     \log_enable
+# ys__n5     \log_event
+# ys__n6     \armed
+# ys__n7     \alarm
+# ys__n8     \a
+# ys__n9     \b
+.names ys__n0 ys__n1 ys__n2
+11 1
+.names ys__n8 ys__n9 ys__n3
+01 1
+10 1
+.names ys__n3 ys__n4 ys__n5
+11 1
+.names ys__n3 ys__n 6 ys__n7
+11 1
+.end

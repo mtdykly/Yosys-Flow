@@ -1,0 +1,252 @@
+{
+  "creator": "Yosys 0.67+24 (git sha1 0e82bbefe, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "top": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "candidate.v:3.1-34.10"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "b": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "armed": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "log_enable": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "alive_a": {
+          "direction": "input",
+          "bits": [ 6 ]
+        },
+        "alive_b": {
+          "direction": "input",
+          "bits": [ 7 ]
+        },
+        "mismatch": {
+          "direction": "output",
+          "bits": [ 8 ]
+        },
+        "alarm": {
+          "direction": "output",
+          "bits": [ 9 ]
+        },
+        "log_event": {
+          "direction": "output",
+          "bits": [ 10 ]
+        },
+        "healthy": {
+          "direction": "output",
+          "bits": [ 11 ]
+        }
+      },
+      "cells": {
+        "$auto$simplemap.cc:106:simplemap_bitop$76": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "candidate.v:27.20-27.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "B": [ 7 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$77": {
+          "hide_name": 1,
+          "type": "$_XOR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "candidate.v:28.21-28.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 3 ],
+            "Y": [ 8 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$78": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "candidate.v:29.22-29.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 8 ],
+            "Y": [ 10 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$79": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "candidate.v:30.16-30.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 4 ],
+            "Y": [ 9 ]
+          }
+        }
+      },
+      "netnames": {
+        "$and$candidate.v:27$1_Y": {
+          "hide_name": 1,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "candidate.v:27.20-27.37"
+          }
+        },
+        "$and$candidate.v:29$3_Y": {
+          "hide_name": 1,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "candidate.v:29.22-29.43"
+          }
+        },
+        "$or$candidate.v:30$4_Y": {
+          "hide_name": 1,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "candidate.v:30.16-30.32"
+          }
+        },
+        "$xor$candidate.v:28$2_Y": {
+          "hide_name": 1,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "candidate.v:28.21-28.26"
+          }
+        },
+        "_0_": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "candidate.v:24.8-24.11"
+          }
+        },
+        "_1_": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "candidate.v:25.8-25.11"
+          }
+        },
+        "_2_": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "candidate.v:26.8-26.11"
+          }
+        },
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "candidate.v:4.9-4.10"
+          }
+        },
+        "alarm": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "candidate.v:18.10-18.15"
+          }
+        },
+        "alive_a": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "candidate.v:12.9-12.16"
+          }
+        },
+        "alive_b": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "candidate.v:14.9-14.16"
+          }
+        },
+        "armed": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "candidate.v:8.9-8.14"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "candidate.v:6.9-6.10"
+          }
+        },
+        "healthy": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "candidate.v:22.10-22.17"
+          }
+        },
+        "log_enable": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "candidate.v:10.9-10.19"
+          }
+        },
+        "log_event": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "candidate.v:20.10-20.19"
+          }
+        },
+        "mismatch": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "candidate.v:16.10-16.18"
+          }
+        }
+      }
+    }
+  }
+}

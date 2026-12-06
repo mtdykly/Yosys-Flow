@@ -1,0 +1,252 @@
+{
+  "creator": "Yosys 0.67+24 (git sha1 0e82bbefe, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "top": {
+      "attributes": {
+        "hdlname": "top",
+        "top": "00000000000000000000000000000001",
+        "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.1-7.10"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "b": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "armed": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "log_enable": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "alive_a": {
+          "direction": "input",
+          "bits": [ 6 ]
+        },
+        "alive_b": {
+          "direction": "input",
+          "bits": [ 7 ]
+        },
+        "mismatch": {
+          "direction": "output",
+          "bits": [ 8 ]
+        },
+        "alarm": {
+          "direction": "output",
+          "bits": [ 9 ]
+        },
+        "log_event": {
+          "direction": "output",
+          "bits": [ 10 ]
+        },
+        "healthy": {
+          "direction": "output",
+          "bits": [ 11 ]
+        }
+      },
+      "cells": {
+        "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:5$3": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:5.22-5.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 5 ],
+            "Y": [ 10 ]
+          }
+        },
+        "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:6$4": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:6.20-6.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "B": [ 7 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$or$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:4$2": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:4.18-4.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 4 ],
+            "Y": [ 9 ]
+          }
+        },
+        "$xor$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:3$1": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:3.21-3.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 3 ],
+            "Y": [ 8 ]
+          }
+        }
+      },
+      "netnames": {
+        "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:5$3_Y": {
+          "hide_name": 1,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:5.22-5.43"
+          }
+        },
+        "$and$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:6$4_Y": {
+          "hide_name": 1,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:6.20-6.37"
+          }
+        },
+        "$or$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:4$2_Y": {
+          "hide_name": 1,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:4.18-4.34"
+          }
+        },
+        "$xor$/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:3$1_Y": {
+          "hide_name": 1,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:3.21-3.26"
+          }
+        },
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.18-1.19"
+          }
+        },
+        "alarm": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:2.29-2.34"
+          }
+        },
+        "alive_a": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.43-1.50"
+          }
+        },
+        "alive_b": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.52-1.59"
+          }
+        },
+        "armed": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.24-1.29"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.21-1.22"
+          }
+        },
+        "healthy": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:2.47-2.54"
+          }
+        },
+        "log_enable": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:1.31-1.41"
+          }
+        },
+        "log_event": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:2.36-2.45"
+          }
+        },
+        "mismatch": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v:2.19-2.27"
+          }
+        }
+      }
+    }
+  }
+}

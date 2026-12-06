@@ -1,0 +1,184 @@
+{
+  "status": "complete",
+  "pid": 2192336,
+  "stage": "final_artifact_hashes",
+  "updated_utc": "2026-12-03T13:13:17.698872+00:00",
+  "elapsed_seconds": 1.0637236116454005,
+  "stage_elapsed_seconds": 0.0030291909351944923,
+  "completed_stages": [
+    {
+      "stage": "traced",
+      "seconds": 0.0573924477212131
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 0.000978891272097826
+    },
+    {
+      "stage": "capture_inventory",
+      "seconds": 0.000876912847161293
+    },
+    {
+      "stage": "capture_binding",
+      "seconds": 0.39388278778642416
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 0.0010664290748536587
+    },
+    {
+      "stage": "final_netlist_load",
+      "seconds": 0.0003229980356991291
+    },
+    {
+      "stage": "native_record_scan",
+      "seconds": 0.0008223149925470352
+    },
+    {
+      "stage": "native_replay",
+      "seconds": 0.005843712016940117
+    },
+    {
+      "stage": "final_netlist_check",
+      "seconds": 0.00046767108142375946
+    },
+    {
+      "stage": "abc_artifact_validation",
+      "seconds": 0.00037935515865683556
+    },
+    {
+      "stage": "abc_internal_evidence",
+      "seconds": 0.006897378712892532
+    },
+    {
+      "stage": "abc_input_binding",
+      "seconds": 0.000276362057775259
+    },
+    {
+      "stage": "abc_region_functions",
+      "seconds": 0.001354411244392395
+    },
+    {
+      "stage": "abc_recorded_relation_functions",
+      "seconds": 0.0013994257897138596
+    },
+    {
+      "stage": "abc_source_copy_lineage",
+      "seconds": 0.000748559832572937
+    },
+    {
+      "stage": "abc_local_correspondence",
+      "seconds": 0.0014007720164954662
+    },
+    {
+      "stage": "read_captured_checkpoints",
+      "seconds": 0.0005139000713825226
+    },
+    {
+      "stage": "checkpoint_exported",
+      "seconds": 0.0032255342230200768
+    },
+    {
+      "stage": "recorded_solver_lemmas_exported",
+      "seconds": 0.0015499778091907501
+    },
+    {
+      "stage": "verify_actual_dch_copy",
+      "seconds": 0.003954735118895769
+    },
+    {
+      "stage": "selected_mapping_lemmas_exported",
+      "seconds": 0.00029121479019522667
+    },
+    {
+      "stage": "replay_local_rewrite_functions",
+      "seconds": 0.005821099039167166
+    },
+    {
+      "stage": "fraig_evidence_load",
+      "seconds": 0.0005008801817893982
+    },
+    {
+      "stage": "fraig_evidence_index",
+      "seconds": 0.00028824713081121445
+    },
+    {
+      "stage": "fraig_evidence_validate",
+      "seconds": 0.00026964861899614334
+    },
+    {
+      "stage": "fraig_evidence_write",
+      "seconds": 0.000244947150349617
+    },
+    {
+      "stage": "fraig_evidence_complete",
+      "seconds": 0.002741870004683733
+    },
+    {
+      "stage": "abc_input_cones",
+      "seconds": 0.00029537081718444824
+    },
+    {
+      "stage": "abc_output_cones",
+      "seconds": 0.0003020963631570339
+    },
+    {
+      "stage": "abc_candidates",
+      "seconds": 0.0003338959068059921
+    },
+    {
+      "stage": "abc_source_propagation",
+      "seconds": 0.0006920318119227886
+    },
+    {
+      "stage": "instance_view",
+      "seconds": 0.0005360343493521214
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 0.0013763196766376495
+    },
+    {
+      "stage": "input_and_tool_binding",
+      "seconds": 0.00038694124668836594
+    },
+    {
+      "stage": "baseline",
+      "seconds": 0.05269113788381219
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 0.0015650498680770397
+    },
+    {
+      "stage": "equivalence",
+      "seconds": 0.009586798027157784
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 0.43826773297041655
+    },
+    {
+      "stage": "verified_index_build",
+      "seconds": 0.00959660392254591
+    },
+    {
+      "stage": "index_source_groups",
+      "seconds": 0.00043618306517601013
+    },
+    {
+      "stage": "index_electrical_lookup",
+      "seconds": 0.0004086713306605816
+    },
+    {
+      "stage": "index_write_rows",
+      "seconds": 0.050586506724357605
+    },
+    {
+      "stage": "final_artifact_hashes",
+      "seconds": 0.0030291909351944923,
+      "finished": true
+    }
+  ],
+  "details": {}
+}

@@ -1,0 +1,4 @@
+read_rtlil "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/patch.il"
+hierarchy -check -top __auto_patch
+proc
+write_verilog -noattr "/workspace/Yosys-Flow/runs/alarm-flags-walkthrough-20261203/incremental/patch.v"

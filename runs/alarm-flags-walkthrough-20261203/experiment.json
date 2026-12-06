@@ -1,0 +1,8 @@
+{
+  "case": "alarm_flags",
+  "cpu": 0,
+  "sources": [
+    "/workspace/Yosys-Flow/incremental/examples/alarm_flags/base.v",
+    "/workspace/Yosys-Flow/incremental/examples/alarm_flags/new.v"
+  ]
+}

@@ -1,0 +1,9 @@
+# Benchmark "netlist" written by ABC on Thu Dec  3 13:13:16 2026
+.model netlist
+.inputs ys__n0 ys__n1 ys__n4 ys__n6 ys__n8 ys__n9
+.outputs ys__n2 ys__n3 ys__n5 ys__n7
+.gate AND    A=ys__n0 B=ys__n1 Y=ys__n2
+.gate XOR    A=ys__n8 B=ys__n9 Y=ys__n3
+.gate AND    A=ys__n4 B=ys__n3 Y=ys__n5
+.gate AND    A=ys__n6 B=ys__n3 Y=ys__n7
+.end

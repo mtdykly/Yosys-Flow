@@ -1,0 +1,4 @@
+read_rtlil new.frontend.il
+proc
+check -assert
+write_json new.coarse.json

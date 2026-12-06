@@ -1,0 +1,86 @@
+{
+  "rule": "selected_mapping_same_snapshot_independent_cuts_v1",
+  "conversion": 86,
+  "snapshot": 84,
+  "pairs": [
+    {
+      "source_literal": 14,
+      "gate": 20,
+      "mapped_node": 11,
+      "event": 77,
+      "proof": {
+        "rule": "same_snapshot_independent_cut",
+        "leaves": [
+          1,
+          2
+        ],
+        "nodes": 2,
+        "depth": 2,
+        "expansion": 0,
+        "backend": "truth_table"
+      }
+    },
+    {
+      "source_literal": 27,
+      "gate": 21,
+      "mapped_node": 12,
+      "event": 78,
+      "proof": {
+        "rule": "same_snapshot_independent_cut",
+        "leaves": [
+          5,
+          6
+        ],
+        "nodes": 4,
+        "depth": 2,
+        "expansion": 0,
+        "backend": "truth_table"
+      }
+    },
+    {
+      "source_literal": 28,
+      "gate": 22,
+      "mapped_node": 13,
+      "event": 79,
+      "proof": {
+        "rule": "same_snapshot_independent_cut",
+        "leaves": [
+          3,
+          13
+        ],
+        "nodes": 2,
+        "depth": 2,
+        "expansion": 0,
+        "backend": "truth_table"
+      }
+    },
+    {
+      "source_literal": 30,
+      "gate": 23,
+      "mapped_node": 14,
+      "event": 80,
+      "proof": {
+        "rule": "same_snapshot_independent_cut",
+        "leaves": [
+          4,
+          13
+        ],
+        "nodes": 2,
+        "depth": 2,
+        "expansion": 0,
+        "backend": "truth_table"
+      }
+    }
+  ],
+  "verified": 4,
+  "total": 4,
+  "unknown": [],
+  "pi_substitution": {
+    "1": "ys__n0",
+    "2": "ys__n1",
+    "3": "ys__n4",
+    "4": "ys__n6",
+    "5": "ys__n8",
+    "6": "ys__n9"
+  }
+}

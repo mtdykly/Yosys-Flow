@@ -1,0 +1,34 @@
+.model checkpoint
+.inputs ys__n0 ys__n1 ys__n4 ys__n6 ys__n8 ys__n9
+.outputs ys__n2 ys__n3 ys__n5 ys__n7
+.names __checkpoint_0
+1
+.names __checkpoint_11 __checkpoint_7
+1 1
+.names __checkpoint_14 __checkpoint_8
+1 1
+.names __checkpoint_15 __checkpoint_9
+1 1
+.names __checkpoint_16 __checkpoint_10
+1 1
+.names ys__n0 ys__n1 __checkpoint_11
+11 1
+.names ys__n8 ys__n9 __checkpoint_12
+00 1
+.names ys__n8 ys__n9 __checkpoint_13
+11 1
+.names __checkpoint_12 __checkpoint_13 __checkpoint_14
+00 1
+.names ys__n4 __checkpoint_14 __checkpoint_15
+11 1
+.names ys__n6 __checkpoint_14 __checkpoint_16
+11 1
+.names __checkpoint_7 ys__n2
+1 1
+.names __checkpoint_8 ys__n3
+1 1
+.names __checkpoint_9 ys__n5
+1 1
+.names __checkpoint_10 ys__n7
+1 1
+.end

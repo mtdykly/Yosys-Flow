@@ -1,0 +1,21 @@
+
+-- Executing script file `statement-slice.ys' --
+
+1. Executing JSON frontend.
+Importing module __auto_patch from JSON tree.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \__auto_patch
+
+2.2. Analyzing design hierarchy..
+Top module:  \__auto_patch
+Removed 0 unused modules.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module __auto_patch...
+Found and reported 0 problems.
+
+4. Executing RTLIL backend.
+Output filename: statement-slice.il

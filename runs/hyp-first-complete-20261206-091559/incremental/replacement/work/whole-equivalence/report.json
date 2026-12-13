@@ -1,0 +1,2675 @@
+{
+  "schema_version": 1,
+  "method": "proved_residual_cec_sat_v2",
+  "status": "equivalent",
+  "stage": "finished",
+  "top": "top",
+  "semantic_domain": "fully_defined_two_state_combinational",
+  "options": {
+    "timeout": 1200.0,
+    "partition_timeout": 5.0,
+    "partition_budget": 30.0,
+    "matching_budget": 360.0,
+    "max_partition_nodes": 20000,
+    "abc": null,
+    "functional_matching": true,
+    "fast_sat": true
+  },
+  "inputs": {
+    "gold": {
+      "path": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/replacement/work/new-reference.json",
+      "sha256": "8d94fff19428f85a1bf921054264062b5db748a2edd2212f3f5ab5559c4b0a98"
+    },
+    "candidate": {
+      "path": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/replacement/work/candidate.json",
+      "sha256": "524587cb5a5e7818f6b0c73b632888edbbc6b76273a1982e5cd9b1e3c113a87c"
+    }
+  },
+  "outputs": [
+    {
+      "port": "hypotenuse[0]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[100]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[101]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[102]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[103]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[104]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[105]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[106]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[107]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[108]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[109]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[10]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[110]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[111]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[112]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[113]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[114]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[115]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[116]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[117]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[118]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[119]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[11]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[120]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[121]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[122]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[123]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[124]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[125]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[126]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[127]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[12]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[13]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[14]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[15]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[16]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[17]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[18]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[19]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[1]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[20]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[21]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[22]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[23]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[24]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[25]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[26]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[27]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[28]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[29]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[2]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[30]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[31]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[32]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[33]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[34]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[35]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[36]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[37]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[38]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[39]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[3]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[40]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[41]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[42]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[43]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[44]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[45]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[46]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[47]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[48]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[49]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[4]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[50]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[51]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[52]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[53]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[54]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[55]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[56]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[57]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[58]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[59]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[5]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[60]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[61]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[62]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[63]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[64]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[65]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[66]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[67]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[68]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[69]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[6]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[70]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[71]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[72]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[73]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[74]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[75]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[76]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[77]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[78]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[79]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[7]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[80]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[81]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[82]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[83]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[84]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[85]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[86]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[87]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[88]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[89]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[8]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[90]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[91]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[92]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[93]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[94]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[95]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[96]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[97]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[98]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[99]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    },
+    {
+      "port": "hypotenuse[9]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "abc_cec_proved_residual",
+      "reason": "partition_size_limit"
+    }
+  ],
+  "partitions": [],
+  "jobs": [],
+  "structural": {
+    "aig_nodes": 556898,
+    "gold_cells": 163756,
+    "candidate_cells": 163799,
+    "matched_outputs": 0,
+    "shared_aig_functions": 142450
+  },
+  "internal_names_assumed_equal": false,
+  "all_top_outputs_verified": true,
+  "yosys": {
+    "path": "/opt/oss-cad-suite/bin/yosys",
+    "sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6"
+  },
+  "encoding_seconds": 9.354014642070979,
+  "functional_matching": {
+    "proposed_classes": 119501,
+    "structural_classes": 103073,
+    "proved_classes": 35963,
+    "proved_components": 35963,
+    "cyclic_components": 42,
+    "unproved_components": 83488,
+    "simulation_is_proof": false,
+    "blocked_dependencies": 93749,
+    "local_proof_failures": 7610,
+    "oversized_components": 0,
+    "method": "dependency_ordered_independent_cut_identity",
+    "deferred_components": 93749,
+    "retried_components": 17871,
+    "seconds": 225.4018078763038,
+    "budget_exhausted": false,
+    "pending_components": 75878,
+    "queue_exhausted": false,
+    "stalled_retry": true,
+    "seconds_since_last_proof": 5.737189420033246,
+    "evidence": "functional-matches.jsonl",
+    "sha256": "40e2b997477b6235641e6521cdbdbab7953cd3d0480837001857867f13684f34"
+  },
+  "preparation_seconds": 234.9491557800211,
+  "partition_stage_finished_seconds": 237.8786431713961,
+  "residual_output_map": [
+    {
+      "literals": [
+        944813,
+        1113797
+      ],
+      "outputs": [
+        [
+          "hypotenuse[0]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        805137,
+        974099
+      ],
+      "outputs": [
+        [
+          "hypotenuse[100]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        804645,
+        973603
+      ],
+      "outputs": [
+        [
+          "hypotenuse[101]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        804171,
+        973129
+      ],
+      "outputs": [
+        [
+          "hypotenuse[102]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        803717,
+        972677
+      ],
+      "outputs": [
+        [
+          "hypotenuse[103]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        803275,
+        972235
+      ],
+      "outputs": [
+        [
+          "hypotenuse[104]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        802856,
+        971819
+      ],
+      "outputs": [
+        [
+          "hypotenuse[105]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        802455,
+        971413
+      ],
+      "outputs": [
+        [
+          "hypotenuse[106]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        802069,
+        971029
+      ],
+      "outputs": [
+        [
+          "hypotenuse[107]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        801705,
+        970667
+      ],
+      "outputs": [
+        [
+          "hypotenuse[108]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        801359,
+        970317
+      ],
+      "outputs": [
+        [
+          "hypotenuse[109]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        923011,
+        1091997
+      ],
+      "outputs": [
+        [
+          "hypotenuse[10]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        801023,
+        969983
+      ],
+      "outputs": [
+        [
+          "hypotenuse[110]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        800711,
+        969679
+      ],
+      "outputs": [
+        [
+          "hypotenuse[111]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        800419,
+        969381
+      ],
+      "outputs": [
+        [
+          "hypotenuse[112]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        800141,
+        969103
+      ],
+      "outputs": [
+        [
+          "hypotenuse[113]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        799881,
+        968847
+      ],
+      "outputs": [
+        [
+          "hypotenuse[114]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        799643,
+        968607
+      ],
+      "outputs": [
+        [
+          "hypotenuse[115]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        799423,
+        968391
+      ],
+      "outputs": [
+        [
+          "hypotenuse[116]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        799221,
+        968187
+      ],
+      "outputs": [
+        [
+          "hypotenuse[117]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        799035,
+        968003
+      ],
+      "outputs": [
+        [
+          "hypotenuse[118]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798869,
+        967839
+      ],
+      "outputs": [
+        [
+          "hypotenuse[119]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        920901,
+        1089887
+      ],
+      "outputs": [
+        [
+          "hypotenuse[11]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798713,
+        967685
+      ],
+      "outputs": [
+        [
+          "hypotenuse[120]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798587,
+        967555
+      ],
+      "outputs": [
+        [
+          "hypotenuse[121]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798473,
+        967443
+      ],
+      "outputs": [
+        [
+          "hypotenuse[122]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798383,
+        967351
+      ],
+      "outputs": [
+        [
+          "hypotenuse[123]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798307,
+        967277
+      ],
+      "outputs": [
+        [
+          "hypotenuse[124]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798257,
+        967227
+      ],
+      "outputs": [
+        [
+          "hypotenuse[125]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798222,
+        967192
+      ],
+      "outputs": [
+        [
+          "hypotenuse[126]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        798217,
+        967187
+      ],
+      "outputs": [
+        [
+          "hypotenuse[127]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        918807,
+        1087793
+      ],
+      "outputs": [
+        [
+          "hypotenuse[12]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        916737,
+        1085723
+      ],
+      "outputs": [
+        [
+          "hypotenuse[13]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        914685,
+        1083665
+      ],
+      "outputs": [
+        [
+          "hypotenuse[14]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        912643,
+        1081629
+      ],
+      "outputs": [
+        [
+          "hypotenuse[15]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        910627,
+        1079613
+      ],
+      "outputs": [
+        [
+          "hypotenuse[16]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        908625,
+        1077609
+      ],
+      "outputs": [
+        [
+          "hypotenuse[17]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        906639,
+        1075627
+      ],
+      "outputs": [
+        [
+          "hypotenuse[18]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        904677,
+        1073661
+      ],
+      "outputs": [
+        [
+          "hypotenuse[19]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        942793,
+        1111769
+      ],
+      "outputs": [
+        [
+          "hypotenuse[1]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        902725,
+        1071709
+      ],
+      "outputs": [
+        [
+          "hypotenuse[20]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        900801,
+        1069783
+      ],
+      "outputs": [
+        [
+          "hypotenuse[21]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        898885,
+        1067867
+      ],
+      "outputs": [
+        [
+          "hypotenuse[22]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        896991,
+        1065975
+      ],
+      "outputs": [
+        [
+          "hypotenuse[23]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        895115,
+        1064099
+      ],
+      "outputs": [
+        [
+          "hypotenuse[24]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        893263,
+        1062247
+      ],
+      "outputs": [
+        [
+          "hypotenuse[25]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        891423,
+        1060405
+      ],
+      "outputs": [
+        [
+          "hypotenuse[26]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        889597,
+        1058579
+      ],
+      "outputs": [
+        [
+          "hypotenuse[27]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        887797,
+        1056775
+      ],
+      "outputs": [
+        [
+          "hypotenuse[28]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        886017,
+        1054986
+      ],
+      "outputs": [
+        [
+          "hypotenuse[29]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        940531,
+        1109503
+      ],
+      "outputs": [
+        [
+          "hypotenuse[2]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        884247,
+        1053219
+      ],
+      "outputs": [
+        [
+          "hypotenuse[30]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        882493,
+        1051465
+      ],
+      "outputs": [
+        [
+          "hypotenuse[31]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        880763,
+        1049731
+      ],
+      "outputs": [
+        [
+          "hypotenuse[32]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        879043,
+        1048015
+      ],
+      "outputs": [
+        [
+          "hypotenuse[33]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        877345,
+        1046317
+      ],
+      "outputs": [
+        [
+          "hypotenuse[34]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        875667,
+        1044639
+      ],
+      "outputs": [
+        [
+          "hypotenuse[35]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        874007,
+        1042979
+      ],
+      "outputs": [
+        [
+          "hypotenuse[36]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        872363,
+        1041337
+      ],
+      "outputs": [
+        [
+          "hypotenuse[37]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        870739,
+        1039709
+      ],
+      "outputs": [
+        [
+          "hypotenuse[38]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        869134,
+        1038105
+      ],
+      "outputs": [
+        [
+          "hypotenuse[39]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        938279,
+        1107247
+      ],
+      "outputs": [
+        [
+          "hypotenuse[3]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        867547,
+        1036517
+      ],
+      "outputs": [
+        [
+          "hypotenuse[40]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        865979,
+        1034949
+      ],
+      "outputs": [
+        [
+          "hypotenuse[41]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        864423,
+        1033389
+      ],
+      "outputs": [
+        [
+          "hypotenuse[42]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        862895,
+        1031855
+      ],
+      "outputs": [
+        [
+          "hypotenuse[43]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        861375,
+        1030333
+      ],
+      "outputs": [
+        [
+          "hypotenuse[44]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        859879,
+        1028837
+      ],
+      "outputs": [
+        [
+          "hypotenuse[45]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        858397,
+        1027349
+      ],
+      "outputs": [
+        [
+          "hypotenuse[46]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        856931,
+        1025889
+      ],
+      "outputs": [
+        [
+          "hypotenuse[47]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        855485,
+        1024439
+      ],
+      "outputs": [
+        [
+          "hypotenuse[48]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        854061,
+        1023011
+      ],
+      "outputs": [
+        [
+          "hypotenuse[49]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        936041,
+        1105019
+      ],
+      "outputs": [
+        [
+          "hypotenuse[4]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        852649,
+        1021603
+      ],
+      "outputs": [
+        [
+          "hypotenuse[50]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        851263,
+        1020217
+      ],
+      "outputs": [
+        [
+          "hypotenuse[51]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        849887,
+        1018841
+      ],
+      "outputs": [
+        [
+          "hypotenuse[52]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        848531,
+        1017489
+      ],
+      "outputs": [
+        [
+          "hypotenuse[53]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        847191,
+        1016149
+      ],
+      "outputs": [
+        [
+          "hypotenuse[54]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        845877,
+        1014833
+      ],
+      "outputs": [
+        [
+          "hypotenuse[55]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        844571,
+        1013527
+      ],
+      "outputs": [
+        [
+          "hypotenuse[56]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        843290,
+        1012249
+      ],
+      "outputs": [
+        [
+          "hypotenuse[57]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        842025,
+        1010979
+      ],
+      "outputs": [
+        [
+          "hypotenuse[58]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        840775,
+        1009735
+      ],
+      "outputs": [
+        [
+          "hypotenuse[59]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        933823,
+        1102805
+      ],
+      "outputs": [
+        [
+          "hypotenuse[5]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        839549,
+        1008505
+      ],
+      "outputs": [
+        [
+          "hypotenuse[60]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        838341,
+        1007295
+      ],
+      "outputs": [
+        [
+          "hypotenuse[61]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        837143,
+        1006103
+      ],
+      "outputs": [
+        [
+          "hypotenuse[62]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        835967,
+        1004925
+      ],
+      "outputs": [
+        [
+          "hypotenuse[63]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        834813,
+        1003769
+      ],
+      "outputs": [
+        [
+          "hypotenuse[64]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        833675,
+        1002628
+      ],
+      "outputs": [
+        [
+          "hypotenuse[65]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        832555,
+        1001509
+      ],
+      "outputs": [
+        [
+          "hypotenuse[66]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        831453,
+        1000405
+      ],
+      "outputs": [
+        [
+          "hypotenuse[67]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        830369,
+        999319
+      ],
+      "outputs": [
+        [
+          "hypotenuse[68]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        829301,
+        998253
+      ],
+      "outputs": [
+        [
+          "hypotenuse[69]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        931623,
+        1100609
+      ],
+      "outputs": [
+        [
+          "hypotenuse[6]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        828255,
+        997203
+      ],
+      "outputs": [
+        [
+          "hypotenuse[70]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        827219,
+        996173
+      ],
+      "outputs": [
+        [
+          "hypotenuse[71]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        826207,
+        995157
+      ],
+      "outputs": [
+        [
+          "hypotenuse[72]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        825215,
+        994162
+      ],
+      "outputs": [
+        [
+          "hypotenuse[73]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        824237,
+        993187
+      ],
+      "outputs": [
+        [
+          "hypotenuse[74]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        823277,
+        992227
+      ],
+      "outputs": [
+        [
+          "hypotenuse[75]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        822333,
+        991289
+      ],
+      "outputs": [
+        [
+          "hypotenuse[76]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        821409,
+        990361
+      ],
+      "outputs": [
+        [
+          "hypotenuse[77]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        820503,
+        989455
+      ],
+      "outputs": [
+        [
+          "hypotenuse[78]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        819615,
+        988565
+      ],
+      "outputs": [
+        [
+          "hypotenuse[79]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        929443,
+        1098431
+      ],
+      "outputs": [
+        [
+          "hypotenuse[7]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        818747,
+        987699
+      ],
+      "outputs": [
+        [
+          "hypotenuse[80]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        817897,
+        986849
+      ],
+      "outputs": [
+        [
+          "hypotenuse[81]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        817063,
+        986015
+      ],
+      "outputs": [
+        [
+          "hypotenuse[82]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        816248,
+        985201
+      ],
+      "outputs": [
+        [
+          "hypotenuse[83]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        815449,
+        984407
+      ],
+      "outputs": [
+        [
+          "hypotenuse[84]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        814669,
+        983623
+      ],
+      "outputs": [
+        [
+          "hypotenuse[85]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        813909,
+        982865
+      ],
+      "outputs": [
+        [
+          "hypotenuse[86]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        813171,
+        982122
+      ],
+      "outputs": [
+        [
+          "hypotenuse[87]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        812441,
+        981399
+      ],
+      "outputs": [
+        [
+          "hypotenuse[88]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        811733,
+        980697
+      ],
+      "outputs": [
+        [
+          "hypotenuse[89]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        927283,
+        1096265
+      ],
+      "outputs": [
+        [
+          "hypotenuse[8]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        811043,
+        980005
+      ],
+      "outputs": [
+        [
+          "hypotenuse[90]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        810371,
+        979335
+      ],
+      "outputs": [
+        [
+          "hypotenuse[91]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        809719,
+        978677
+      ],
+      "outputs": [
+        [
+          "hypotenuse[92]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        809081,
+        978045
+      ],
+      "outputs": [
+        [
+          "hypotenuse[93]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        808463,
+        977427
+      ],
+      "outputs": [
+        [
+          "hypotenuse[94]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        807866,
+        976831
+      ],
+      "outputs": [
+        [
+          "hypotenuse[95]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        807285,
+        976243
+      ],
+      "outputs": [
+        [
+          "hypotenuse[96]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        806721,
+        975683
+      ],
+      "outputs": [
+        [
+          "hypotenuse[97]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        806175,
+        975135
+      ],
+      "outputs": [
+        [
+          "hypotenuse[98]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        805649,
+        974605
+      ],
+      "outputs": [
+        [
+          "hypotenuse[99]",
+          0
+        ]
+      ]
+    },
+    {
+      "literals": [
+        925137,
+        1094123
+      ],
+      "outputs": [
+        [
+          "hypotenuse[9]",
+          0
+        ]
+      ]
+    }
+  ],
+  "abc": {
+    "path": "/opt/oss-cad-suite/bin/yosys-abc",
+    "sha256": "9a47b87ed0f705246d61b289669c5540a42f31203da2c7971e35baed9fdfb4cf"
+  },
+  "residuals": [
+    {
+      "name": "residual-cut",
+      "outputs": 128,
+      "gold_and_nodes": 83800,
+      "candidate_and_nodes": 83799,
+      "shared_and_nodes": 0,
+      "input_nodes": 1988,
+      "abstract_cut_nodes": 1984,
+      "proved_substitutions_reused": true,
+      "status": "different",
+      "jobs": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 0.3715682430192828,
+          "log": "residual-cut-cec.log",
+          "status": "different"
+        }
+      ],
+      "bindings": "residual-cut-bindings.json",
+      "bindings_sha256": "bfc625ede91030740d7d2245f325637faba50d26a0d10e1caf31926e09a9f443",
+      "gold_blif_sha256": "f4b96918221092fb1e641441fec7381404640a3389cfa96def0a1b682de8f73e",
+      "gate_blif_sha256": "94f7bbbd12415577d636f5bdc5ae6ad55ffac8066d937027c6f32a222f74dcc0",
+      "seconds": 0.6957102329470217,
+      "accepted_counterexample": false,
+      "reason": "abstract_counterexample_requires_expansion",
+      "frontier_expansion": 0
+    },
+    {
+      "name": "residual-cut-expand1",
+      "outputs": 128,
+      "gold_and_nodes": 85778,
+      "candidate_and_nodes": 85779,
+      "shared_and_nodes": 1974,
+      "input_nodes": 2772,
+      "abstract_cut_nodes": 2768,
+      "proved_substitutions_reused": true,
+      "status": "unknown",
+      "jobs": [
+        {
+          "returncode": -15,
+          "timed_out": true,
+          "seconds": 22.25262121297419,
+          "log": "residual-cut-expand1-cec.log",
+          "status": "unknown"
+        },
+        {
+          "returncode": -15,
+          "timed_out": true,
+          "seconds": 2.2137898858636618,
+          "log": "residual-cut-expand1-sat.log",
+          "status": "unknown"
+        }
+      ],
+      "bindings": "residual-cut-expand1-bindings.json",
+      "bindings_sha256": "ec065cb25c2cc50d31d184eb4a894029adb406887e40acdc44ec2bf915088f25",
+      "gold_blif_sha256": "7d8aaf89a1d3fe3bb09b122afc60f149f13b65423b762df47b35d7fad11b52bd",
+      "gate_blif_sha256": "3e51a67a7b001cf801a5ad8cb4a0e69790e57988fadf059bb8126b4353e347c3",
+      "sat_and_nodes": 170094,
+      "miter_sha256": "054fe861c79c74c0a10f9f41884be62cf30a204153e493eadf561e36c3165159",
+      "seconds": 30.115264154970646,
+      "accepted_counterexample": false,
+      "frontier_expansion": 1
+    },
+    {
+      "name": "residual-cut-expand2",
+      "outputs": 128,
+      "gold_and_nodes": 88546,
+      "candidate_and_nodes": 88547,
+      "shared_and_nodes": 4742,
+      "input_nodes": 3728,
+      "abstract_cut_nodes": 3720,
+      "proved_substitutions_reused": true,
+      "status": "unknown",
+      "jobs": [
+        {
+          "returncode": -15,
+          "timed_out": true,
+          "seconds": 22.239640346262604,
+          "log": "residual-cut-expand2-cec.log",
+          "status": "unknown"
+        },
+        {
+          "returncode": -15,
+          "timed_out": true,
+          "seconds": 1.9369243122637272,
+          "log": "residual-cut-expand2-sat.log",
+          "status": "unknown"
+        }
+      ],
+      "bindings": "residual-cut-expand2-bindings.json",
+      "bindings_sha256": "fe5d4d8f96c765ad883bb100c00f1141e214f93be3f9b082d8d010cf1d121c83",
+      "gold_blif_sha256": "32222fa5d3ea47d3d377d87046432d9290b0279b159c47fe9f04a6f4f6c570fc",
+      "gate_blif_sha256": "62ea04e122340d8b9acf3413e28a2578f193f1242fd19c7642af41daa59ce54f",
+      "sat_and_nodes": 172862,
+      "miter_sha256": "d14400b689b015c70cd01f0968eb4d82ddc326175395c04e54aaedb01e7425ee",
+      "seconds": 30.115623211022466,
+      "accepted_counterexample": false,
+      "frontier_expansion": 2
+    },
+    {
+      "name": "residual-cut-expand3",
+      "outputs": 128,
+      "gold_and_nodes": 92268,
+      "candidate_and_nodes": 92268,
+      "shared_and_nodes": 8465,
+      "input_nodes": 5477,
+      "abstract_cut_nodes": 5287,
+      "proved_substitutions_reused": true,
+      "status": "unknown",
+      "jobs": [
+        {
+          "returncode": -15,
+          "timed_out": true,
+          "seconds": 22.222676215227693,
+          "log": "residual-cut-expand3-cec.log",
+          "status": "unknown"
+        },
+        {
+          "returncode": -15,
+          "timed_out": true,
+          "seconds": 5.111812640912831,
+          "log": "residual-cut-expand3-sat.log",
+          "status": "unknown"
+        }
+      ],
+      "bindings": "residual-cut-expand3-bindings.json",
+      "bindings_sha256": "83b9b1dfc44f78d8ee4647be7e45d539bb17d9e7e6dcd3d65c1475483e29d4b2",
+      "gold_blif_sha256": "5efa183e5ccc003c422428cf4658c9896ea34b4d52980470da37f42246f4b0d3",
+      "gate_blif_sha256": "2ac4524ea41436f7c216f3c8925a6dbea8c0cc8675d24cc7dab6021397a48f39",
+      "sat_and_nodes": 176582,
+      "miter_sha256": "087b64ba331d2baf97ea4fbe85bcca3baa5c61574c30529360c59b06d8efd661",
+      "seconds": 30.118324100971222,
+      "accepted_counterexample": false,
+      "frontier_expansion": 3
+    },
+    {
+      "name": "residual-concrete",
+      "outputs": 128,
+      "gold_and_nodes": 225994,
+      "candidate_and_nodes": 225993,
+      "shared_and_nodes": 142194,
+      "input_nodes": 256,
+      "abstract_cut_nodes": 0,
+      "proved_substitutions_reused": true,
+      "status": "equivalent",
+      "jobs": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 264.76856785966083,
+          "log": "residual-concrete-cec.log",
+          "status": "equivalent"
+        }
+      ],
+      "bindings": "residual-concrete-bindings.json",
+      "bindings_sha256": "186d239672aee558063a914ff6e5f87ada2c7e38d9ee520e54ed329e58770ffc",
+      "gold_blif_sha256": "37b946e2ca2bccf4d6b818e491a5f46570bbc2e6d81cc03df2cd2ff477f15bcf",
+      "gate_blif_sha256": "85167adf41040ec91ad8abed25a7595eb87ad1058b42cad414b2662f24b90fe6",
+      "seconds": 265.6702995519154,
+      "accepted_counterexample": false
+    }
+  ],
+  "full_design_method": "abc_cec_proved_residual",
+  "total_seconds": 595.6327965189703
+}

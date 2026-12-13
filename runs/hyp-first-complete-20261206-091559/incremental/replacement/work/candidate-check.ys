@@ -1,0 +1,4 @@
+read_json candidate.json
+hierarchy -check -top top
+check -assert
+scc -expect 0

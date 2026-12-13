@@ -1,0 +1,4 @@
+read_json candidate.json
+hierarchy -top top
+write_rtlil candidate.il
+write_verilog -noattr candidate.v

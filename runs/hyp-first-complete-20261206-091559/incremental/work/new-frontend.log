@@ -1,0 +1,23 @@
+
+-- Executing script file `new-frontend.ys' --
+
+1. Executing Verilog-2005 frontend: /workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v
+Parsing SystemVerilog input from `/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v' to AST representation.
+Storing AST representation for module `$abstract\top'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\top'.
+Generating RTLIL representation for module `\top'.
+
+3.1. Analyzing design hierarchy..
+Top module:  \top
+
+3.2. Analyzing design hierarchy..
+Top module:  \top
+Removing unused module `$abstract\top'.
+Removed 1 unused modules.
+
+4. Executing RTLIL backend.
+Output filename: new.frontend.il

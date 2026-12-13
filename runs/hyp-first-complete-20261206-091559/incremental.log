@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "selected_scopes": [
+    "top"
+  ],
+  "checks": {
+    "contract_replayed": true,
+    "outside_cells_identical": true,
+    "all_boundary_outputs_implement_local_RTL": true,
+    "all_external_consumers_preserved": true,
+    "single_drivers_and_no_cycles": true,
+    "all_top_outputs_match_new_full_synthesis": true,
+    "emitted_Verilog_equivalent": true,
+    "baseline_unchanged": true
+  },
+  "report": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/report.json"
+}

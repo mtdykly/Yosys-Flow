@@ -1,0 +1,4 @@
+read_rtlil "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/patch.il"
+hierarchy -check -top __auto_patch
+proc
+write_verilog -noattr "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/patch.v"

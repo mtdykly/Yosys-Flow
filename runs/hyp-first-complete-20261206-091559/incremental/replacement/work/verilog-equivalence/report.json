@@ -1,0 +1,816 @@
+{
+  "schema_version": 1,
+  "method": "proved_residual_cec_sat_v2",
+  "status": "equivalent",
+  "stage": "finished",
+  "top": "top",
+  "semantic_domain": "fully_defined_two_state_combinational",
+  "options": {
+    "timeout": 1200.0,
+    "partition_timeout": 5.0,
+    "partition_budget": 30.0,
+    "matching_budget": 360.0,
+    "max_partition_nodes": 20000,
+    "abc": null,
+    "functional_matching": true,
+    "fast_sat": true
+  },
+  "inputs": {
+    "gold": {
+      "path": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/replacement/work/candidate.json",
+      "sha256": "524587cb5a5e7818f6b0c73b632888edbbc6b76273a1982e5cd9b1e3c113a87c"
+    },
+    "candidate": {
+      "path": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/replacement/work/readback.json",
+      "sha256": "c2f808d4ba87aa478a5d6933723a17f2f5dbb8532611c1ead53113e45ba90461"
+    }
+  },
+  "outputs": [
+    {
+      "port": "hypotenuse[0]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[100]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[101]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[102]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[103]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[104]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[105]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[106]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[107]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[108]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[109]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[10]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[110]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[111]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[112]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[113]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[114]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[115]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[116]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[117]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[118]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[119]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[11]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[120]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[121]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[122]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[123]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[124]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[125]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[126]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[127]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[12]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[13]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[14]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[15]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[16]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[17]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[18]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[19]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[1]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[20]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[21]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[22]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[23]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[24]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[25]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[26]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[27]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[28]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[29]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[2]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[30]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[31]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[32]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[33]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[34]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[35]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[36]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[37]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[38]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[39]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[3]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[40]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[41]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[42]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[43]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[44]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[45]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[46]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[47]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[48]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[49]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[4]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[50]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[51]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[52]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[53]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[54]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[55]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[56]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[57]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[58]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[59]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[5]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[60]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[61]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[62]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[63]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[64]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[65]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[66]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[67]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[68]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[69]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[6]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[70]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[71]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[72]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[73]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[74]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[75]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[76]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[77]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[78]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[79]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[7]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[80]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[81]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[82]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[83]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[84]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[85]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[86]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[87]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[88]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[89]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[8]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[90]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[91]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[92]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[93]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[94]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[95]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[96]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[97]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[98]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[99]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    },
+    {
+      "port": "hypotenuse[9]",
+      "bit": 0,
+      "status": "equivalent",
+      "method": "structural_boolean_identity"
+    }
+  ],
+  "partitions": [],
+  "jobs": [],
+  "structural": {
+    "aig_nodes": 226688,
+    "gold_cells": 163799,
+    "candidate_cells": 268367,
+    "matched_outputs": 128
+  },
+  "internal_names_assumed_equal": false,
+  "all_top_outputs_verified": true,
+  "yosys": {
+    "path": "/opt/oss-cad-suite/bin/yosys",
+    "sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6"
+  },
+  "encoding_seconds": 14.728674191050231,
+  "preparation_seconds": 14.923691214062274,
+  "partition_stage_finished_seconds": 14.924664478283376,
+  "total_seconds": 15.645819155965
+}

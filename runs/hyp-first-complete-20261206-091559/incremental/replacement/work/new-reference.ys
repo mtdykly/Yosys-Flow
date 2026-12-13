@@ -1,0 +1,4 @@
+read_rtlil "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/work/new.frontend.il"
+synth -top top
+check -assert
+write_json new-reference.json

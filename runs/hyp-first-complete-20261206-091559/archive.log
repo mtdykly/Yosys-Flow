@@ -1,0 +1,1526 @@
+[yosys-flow] traced: running; elapsed 0.0s
+[yosys-flow] artifact_hashes: running; elapsed 998.0s
+[yosys-flow] capture_inventory: running; elapsed 1007.4s
+[yosys-flow] capture_binding: running; elapsed 1012.4s
+[yosys-flow] artifact_hashes: running; elapsed 1022.5s
+[yosys-flow] final_netlist_load: running; elapsed 1032.0s
+[yosys-flow] native_record_scan: running; elapsed 1033.5s
+[yosys-flow] native_replay: running; elapsed 1036.5s; {'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1041.5s; {'records': 800000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1047.1s; {'records': 1410000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1052.1s; {'records': 1570000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1057.1s; {'records': 1750000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1062.2s; {'records': 1900000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1067.2s; {'records': 2010000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1075.0s; {'records': 2160000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1085.5s; {'records': 2350000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1094.5s; {'records': 2530000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1103.4s; {'records': 2660000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1108.4s; {'records': 2890000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1121.5s; {'records': 3030000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1142.4s; {'records': 3190000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1147.4s; {'records': 3460000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1160.8s; {'records': 3570000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1165.9s; {'records': 3860000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1171.1s; {'records': 4150000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1186.5s; {'records': 4290000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1191.6s; {'records': 4580000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1198.2s; {'records': 4870000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1219.4s; {'records': 5290000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1224.5s; {'records': 5640000, 'total_records': 6036466}
+[yosys-flow] native_replay: running; elapsed 1229.6s; {'records': 5790000, 'total_records': 6036466}
+[yosys-flow] final_netlist_check: running; elapsed 1234.3s
+[yosys-flow] abc_artifact_validation: running; elapsed 1256.5s; {'invocation': 'native:abc_1'}
+[yosys-flow] abc_internal_evidence: running; elapsed 1259.4s
+[yosys-flow] abc_input_binding: running; elapsed 1604.4s
+[yosys-flow] abc_region_functions: running; elapsed 1604.9s
+[yosys-flow] abc_independent_mapping: running; elapsed 1605.7s
+[yosys-flow] abc_structural_boundaries: running; elapsed 1631.4s
+[yosys-flow] abc_independent_source_cuts: running; elapsed 1638.6s
+[yosys-flow] abc_independent_output_groups: running; elapsed 1641.0s
+[yosys-flow] read_captured_checkpoints: running; elapsed 1644.6s
+[yosys-flow] checkpoint_exported: running; elapsed 1650.5s; {'seq': 3, 'command_id': 1, 'command': 'read_blif', 'file': '3.blif', 'sha256': '5a65de6872d2ecf070abca62600f476184aa33a7cade83665acc9a06d54107c8'}
+[yosys-flow] checkpoint_exported: running; elapsed 1657.3s; {'seq': 85, 'command_id': 5, 'command': '&fraig', 'file': '85.blif', 'sha256': 'c2becfb3280561f2762b0df919defc0215166fbd75d1a93df42efd58a0192807'}
+[yosys-flow] checkpoint_exported: running; elapsed 1664.1s; {'seq': 387196, 'command_id': 8, 'command': 'dc2', 'file': '387196.blif', 'sha256': '68aa0b59aadd86a283f12c8f71f2509a94d69e29de2d6df1eb68c5a5cf0e8f25'}
+[yosys-flow] checkpoint_exported: running; elapsed 1670.7s; {'seq': 387205, 'command_id': 11, 'command': '&get', 'file': '387205.blif', 'sha256': '6b734909b16f4bb92771ab9cf1a27ddfb808447d9710d83ee7d537900e31c2bf'}
+[yosys-flow] checkpoint_exported: running; elapsed 1679.4s; {'seq': 1374354, 'command_id': 14, 'command': '&put', 'file': '1374354.blif', 'sha256': '42cfb8eaa825e57ae16cc886caba09ee2789408532df8ff04e0127656c448631'}
+[yosys-flow] recorded_solver_lemmas_exported: running; elapsed 1690.0s; {'snapshot': 752308, 'events': 192306}
+[yosys-flow] verify_actual_dch_copy: running; elapsed 1723.6s; {'visited': 0, 'total': 566934, 'verified': 1, 'unknown': 0}
+[yosys-flow] verify_actual_dch_copy: running; elapsed 1731.4s; {'visited': 50000, 'total': 566934, 'verified': 50001, 'unknown': 0}
+[yosys-flow] verify_actual_dch_copy: running; elapsed 1739.3s; {'visited': 100000, 'total': 566934, 'verified': 100001, 'unknown': 0}
+[yosys-flow] verify_actual_dch_copy: running; elapsed 1747.3s; {'visited': 150000, 'total': 566934, 'verified': 150001, 'unknown': 0}
+[yosys-flow] verify_actual_dch_copy: running; elapsed 1753.2s; {'visited': 200000, 'total': 566934, 'verified': 200001, 'unknown': 0}
+[yosys-flow] verify_actual_dch_copy: running; elapsed 1764.0s; {'visited': 350000, 'total': 566934, 'verified': 350001, 'unknown': 0}
+[yosys-flow] verify_actual_dch_copy: running; elapsed 1809.3s; {'visited': 500000, 'total': 566934, 'verified': 500001, 'unknown': 0}
+[yosys-flow] verify_actual_dch_copy: running; elapsed 1817.3s; {'visited': 550000, 'total': 566934, 'verified': 550001, 'unknown': 0}
+[yosys-flow] verify_selected_mapping_cuts: running; elapsed 1835.6s; {'verified': 25000, 'unknown': 0, 'total': 163799}
+[yosys-flow] verify_selected_mapping_cuts: running; elapsed 1843.8s; {'verified': 124996, 'unknown': 4, 'total': 163799}
+[yosys-flow] captured_pi_cec: running; elapsed 1855.1s; {'entry': '__checkpoint_172504', 'export': '__checkpoint_354152', 'entry_nodes': 137721, 'export_nodes': 137723, 'budget_seconds': 60}
+[yosys-flow] captured_pi_cec: running; elapsed 1861.3s; {'entry': '__checkpoint_174227', 'export': '__checkpoint_355178', 'entry_nodes': 138961, 'export_nodes': 138819, 'budget_seconds': 60}
+[yosys-flow] selected_mapping_lemmas_exported: running; elapsed 1871.1s; {'verified': 163799, 'unknown': 0}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1871.2s; {'records': 0, 'total': 1374362, 'statistics': {}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1877.3s; {'records': 5000, 'total': 1374362, 'statistics': {'node_computations': 435101, 'full_snapshots': 2, 'aig_replace': 2454, 'accepted': 747, 'context_equations': 1941, 'delta_snapshots': 2453, 'already_equal': 1707}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1884.9s; {'records': 10000, 'total': 1374362, 'statistics': {'node_computations': 867725, 'full_snapshots': 4, 'aig_replace': 4954, 'accepted': 1615, 'context_equations': 204776, 'delta_snapshots': 4951, 'already_equal': 3339}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1890.2s; {'records': 80000, 'total': 1374362, 'statistics': {'node_computations': 951629, 'full_snapshots': 4, 'aig_replace': 39954, 'accepted': 18601, 'context_equations': 233862, 'delta_snapshots': 39951, 'already_equal': 21353}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1895.3s; {'records': 155000, 'total': 1374362, 'statistics': {'node_computations': 1059909, 'full_snapshots': 4, 'aig_replace': 77454, 'accepted': 33095, 'context_equations': 304454, 'delta_snapshots': 77451, 'already_equal': 44359}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1902.2s; {'records': 190000, 'total': 1374362, 'statistics': {'node_computations': 1323953, 'full_snapshots': 5, 'aig_replace': 94954, 'accepted': 39758, 'context_equations': 515403, 'delta_snapshots': 94950, 'already_equal': 55196}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1907.4s; {'records': 205000, 'total': 1374362, 'statistics': {'node_computations': 1556102, 'full_snapshots': 6, 'aig_replace': 102454, 'accepted': 41124, 'context_equations': 609784, 'delta_snapshots': 102449, 'already_equal': 61330}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1918.9s; {'records': 280000, 'total': 1374362, 'statistics': {'node_computations': 2072946, 'full_snapshots': 6, 'aig_replace': 139954, 'accepted': 49144, 'context_equations': 884923, 'delta_snapshots': 139949, 'already_equal': 90808, 'rewrite_unknown': 2, 'topological_rebuilds': 2}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1924.1s; {'records': 290000, 'total': 1374362, 'statistics': {'node_computations': 2300555, 'full_snapshots': 6, 'aig_replace': 144954, 'accepted': 51226, 'context_equations': 966365, 'delta_snapshots': 144949, 'already_equal': 93725, 'rewrite_unknown': 3, 'topological_rebuilds': 3}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1932.0s; {'records': 300000, 'total': 1374362, 'statistics': {'node_computations': 2741716, 'full_snapshots': 6, 'aig_replace': 149954, 'accepted': 53092, 'context_equations': 1106647, 'delta_snapshots': 149949, 'already_equal': 96857, 'rewrite_unknown': 5, 'topological_rebuilds': 5}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1941.8s; {'records': 335000, 'total': 1374362, 'statistics': {'node_computations': 3218668, 'full_snapshots': 6, 'aig_replace': 167454, 'accepted': 59765, 'context_equations': 1235549, 'delta_snapshots': 167449, 'already_equal': 107682, 'rewrite_unknown': 7, 'topological_rebuilds': 7}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1946.8s; {'records': 345000, 'total': 1374362, 'statistics': {'node_computations': 3446430, 'full_snapshots': 6, 'aig_replace': 172454, 'accepted': 61801, 'context_equations': 1280465, 'delta_snapshots': 172449, 'already_equal': 110645, 'rewrite_unknown': 8, 'topological_rebuilds': 8}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1958.3s; {'records': 390000, 'total': 1374362, 'statistics': {'node_computations': 3935950, 'full_snapshots': 8, 'aig_replace': 194948, 'accepted': 70237, 'context_equations': 1432047, 'delta_snapshots': 194941, 'already_equal': 124703, 'rewrite_unknown': 8, 'topological_rebuilds': 8}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1963.5s; {'records': 490000, 'total': 1374362, 'statistics': {'node_computations': 4061938, 'full_snapshots': 8, 'aig_replace': 244948, 'accepted': 78924, 'context_equations': 1492715, 'delta_snapshots': 244941, 'already_equal': 166016, 'rewrite_unknown': 8, 'topological_rebuilds': 8}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1969.0s; {'records': 565000, 'total': 1374362, 'statistics': {'node_computations': 4170072, 'full_snapshots': 8, 'aig_replace': 282448, 'accepted': 93468, 'context_equations': 1563312, 'delta_snapshots': 282441, 'already_equal': 188972, 'rewrite_unknown': 8, 'topological_rebuilds': 8}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1974.3s; {'records': 575000, 'total': 1374362, 'statistics': {'node_computations': 4395864, 'full_snapshots': 9, 'aig_replace': 287448, 'accepted': 94856, 'context_equations': 1715549, 'delta_snapshots': 287440, 'already_equal': 192584, 'rewrite_unknown': 8, 'topological_rebuilds': 8}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1979.6s; {'records': 660000, 'total': 1374362, 'statistics': {'node_computations': 4500874, 'full_snapshots': 9, 'aig_replace': 329948, 'accepted': 102103, 'context_equations': 1756938, 'delta_snapshots': 329940, 'already_equal': 227837, 'rewrite_unknown': 8, 'topological_rebuilds': 8}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1984.8s; {'records': 735000, 'total': 1374362, 'statistics': {'node_computations': 4608997, 'full_snapshots': 9, 'aig_replace': 367448, 'accepted': 116763, 'context_equations': 1827538, 'delta_snapshots': 367440, 'already_equal': 250677, 'rewrite_unknown': 8, 'topological_rebuilds': 8}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 1990.9s; {'records': 750000, 'total': 1374362, 'statistics': {'node_computations': 4843057, 'full_snapshots': 10, 'aig_replace': 374948, 'accepted': 119403, 'context_equations': 1983591, 'delta_snapshots': 374939, 'already_equal': 255537, 'rewrite_unknown': 8, 'topological_rebuilds': 8}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 2001.7s; {'records': 755000, 'total': 1374362, 'statistics': {'node_computations': 5413382, 'full_snapshots': 11, 'aig_replace': 376101, 'accepted': 119739, 'context_equations': 2155267, 'delta_snapshots': 377438, 'already_equal': 257701, 'rewrite_unknown': 8, 'topological_rebuilds': 8, 'proved_equivalence': 1347}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 2009.9s; {'records': 1140000, 'total': 1374362, 'statistics': {'node_computations': 5598774, 'full_snapshots': 12, 'aig_replace': 376101, 'accepted': 120877, 'context_equations': 2200846, 'delta_snapshots': 569937, 'already_equal': 447522, 'rewrite_unknown': 8, 'topological_rebuilds': 8, 'proved_equivalence': 192306}}
+[yosys-flow] replay_local_rewrite_functions: running; elapsed 2033.1s; {'records': 1215000, 'total': 1374362, 'statistics': {'node_computations': 6763585, 'full_snapshots': 14, 'aig_replace': 376101, 'accepted': 120877, 'context_equations': 2601300, 'delta_snapshots': 605207, 'already_equal': 447522, 'rewrite_unknown': 8, 'topological_rebuilds': 8, 'proved_equivalence': 192306}}
+[yosys-flow] fraig_evidence_load: running; elapsed 2144.9s; {'decoded_reused': True}
+[yosys-flow] fraig_evidence_index: running; elapsed 2150.0s; {'records': 0, 'total': 1374362}
+[yosys-flow] fraig_evidence_validate: running; elapsed 2150.5s; {'checked': 0, 'total': 29}
+[yosys-flow] fraig_evidence_write: running; elapsed 2152.2s; {'commands': 1, 'facts': 29}
+[yosys-flow] fraig_evidence_complete: running; elapsed 2154.0s; {'statistics': {'load_seconds': 5.031898306217045, 'decoded_reused': True, 'records_indexed': 1374362, 'facts_total': 29, 'facts_checked': 29, 'copy_maps_built': 1, 'cleanup_validations': 1, 'shared_node_storage_checks': 29, 'shape_builds': 0, 'shape_cache_hits': 0, 'phase_seconds': {'index': 0.5209632320329547, 'validate': 1.6841483237221837, 'write': 1.8350419229827821}, 'total_seconds': 4.040156694129109}}
+[yosys-flow] recover_old_rewrite: running; elapsed 2178.8s; {'event': 278577, 'verified': True, 'proof_seconds': 3.5130930193699896, 'completed': 1, 'total': 8}
+[yosys-flow] recover_old_rewrite: running; elapsed 2190.7s; {'event': 279081, 'verified': True, 'proof_seconds': 3.5670748841948807, 'completed': 2, 'total': 8}
+[yosys-flow] recover_old_rewrite: running; elapsed 2202.6s; {'event': 287565, 'verified': True, 'proof_seconds': 3.694199183024466, 'completed': 3, 'total': 8}
+[yosys-flow] recover_old_rewrite: running; elapsed 2214.7s; {'event': 290981, 'verified': True, 'proof_seconds': 3.719180356245488, 'completed': 4, 'total': 8}
+[yosys-flow] recover_old_rewrite: running; elapsed 2226.7s; {'event': 299699, 'verified': True, 'proof_seconds': 3.7884202050045133, 'completed': 5, 'total': 8}
+[yosys-flow] recover_old_rewrite: running; elapsed 2239.3s; {'event': 332229, 'verified': True, 'proof_seconds': 4.212012420874089, 'completed': 6, 'total': 8}
+[yosys-flow] recover_old_rewrite: running; elapsed 2251.9s; {'event': 334721, 'verified': True, 'proof_seconds': 4.235473633743823, 'completed': 7, 'total': 8}
+[yosys-flow] recover_old_rewrite: running; elapsed 2264.7s; {'event': 343579, 'verified': True, 'proof_seconds': 4.395365160889924, 'completed': 8, 'total': 8}
+[yosys-flow] abc_input_cones: running; elapsed 2284.3s; {'output': 0, 'outputs': 128}
+[yosys-flow] abc_input_cones: running; elapsed 2289.5s; {'output': 20, 'outputs': 128}
+[yosys-flow] abc_input_cones: running; elapsed 2294.7s; {'output': 39, 'outputs': 128}
+[yosys-flow] abc_input_cones: running; elapsed 2299.8s; {'output': 64, 'outputs': 128}
+[yosys-flow] abc_input_cones: running; elapsed 2304.9s; {'output': 88, 'outputs': 128}
+[yosys-flow] abc_input_cones: running; elapsed 2310.0s; {'output': 110, 'outputs': 128}
+[yosys-flow] abc_input_cones: running; elapsed 2315.2s; {'output': 126, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2319.1s; {'output': 0, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2324.1s; {'output': 10, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2329.2s; {'output': 20, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2334.3s; {'output': 30, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2339.6s; {'output': 40, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2344.9s; {'output': 53, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2350.1s; {'output': 66, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2355.3s; {'output': 78, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2360.5s; {'output': 90, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2365.8s; {'output': 102, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2370.8s; {'output': 112, 'outputs': 128}
+[yosys-flow] abc_output_cones: running; elapsed 2375.9s; {'output': 121, 'outputs': 128}
+[yosys-flow] abc_candidates: running; elapsed 2380.4s; {'invocation': 'native:abc_1'}
+[yosys-flow] abc_candidates: running; elapsed 2386.5s; {'events': 3950000, 'cached_cones': 5}
+[yosys-flow] abc_candidates: running; elapsed 2391.8s; {'events': 3980000, 'cached_cones': 24}
+[yosys-flow] abc_candidates: running; elapsed 2397.8s; {'events': 4010000, 'cached_cones': 47}
+[yosys-flow] abc_candidates: running; elapsed 2405.8s; {'events': 4040000, 'cached_cones': 80}
+[yosys-flow] abc_candidates: running; elapsed 2416.4s; {'events': 4060000, 'cached_cones': 129}
+[yosys-flow] abc_candidates: running; elapsed 2434.7s; {'events': 4190000, 'cached_cones': 129}
+[yosys-flow] abc_candidates: running; elapsed 2441.4s; {'events': 4270000, 'cached_cones': 256}
+[yosys-flow] abc_source_propagation: running; elapsed 2442.2s; {'replacements': 163927, 'member_sets': 29586}
+[yosys-flow] abc_source_propagation: running; elapsed 2461.8s; {'objects': 0, 'total_objects': 2773308}
+[yosys-flow] abc_source_propagation: running; elapsed 2466.9s; {'objects': 670000, 'total_objects': 2773308}
+[yosys-flow] abc_source_propagation: running; elapsed 2471.9s; {'objects': 1460000, 'total_objects': 2773308}
+[yosys-flow] abc_source_propagation: running; elapsed 2483.3s; {'objects': 2410000, 'total_objects': 2773308}
+[yosys-flow] abc_source_propagation: running; elapsed 2491.0s; {'objects': 2570000, 'total_objects': 2773308}
+[yosys-flow] instance_view: running; elapsed 2494.1s
+[yosys-flow] artifact_hashes: running; elapsed 2517.3s
+[yosys-flow] input_and_tool_binding: running; elapsed 2526.9s
+[yosys-flow] baseline: running; elapsed 2526.9s
+[yosys-flow] artifact_hashes: running; elapsed 3036.4s
+[yosys-flow] equivalence: running; elapsed 3047.6s
+[yosys-flow] artifact_hashes: running; elapsed 3057.5s
+[yosys-flow] artifact_hashes: running; elapsed 3068.4s
+[yosys-flow] verified_index_build: running; elapsed 3078.6s
+[yosys-flow] index_source_groups: running; elapsed 3089.3s; {'objects': 0, 'groups': 1}
+[yosys-flow] index_electrical_lookup: running; elapsed 3117.1s
+[yosys-flow] index_write_rows: running; elapsed 3118.0s; {'field': 'records', 'rows': 0}
+[yosys-flow] index_write_rows: running; elapsed 3123.3s; {'field': 'records', 'rows': 80000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3128.9s; {'field': 'records', 'rows': 160000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3134.5s; {'field': 'records', 'rows': 240000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3139.7s; {'field': 'records', 'rows': 310000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3144.7s; {'field': 'records', 'rows': 380000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3150.4s; {'field': 'records', 'rows': 460000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3155.5s; {'field': 'records', 'rows': 530000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3160.5s; {'field': 'records', 'rows': 600000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3165.6s; {'field': 'records', 'rows': 670000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3170.7s; {'field': 'records', 'rows': 740000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3175.8s; {'field': 'records', 'rows': 810000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3180.9s; {'field': 'records', 'rows': 880000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3186.1s; {'field': 'records', 'rows': 950000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3191.2s; {'field': 'records', 'rows': 1020000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3196.4s; {'field': 'records', 'rows': 1090000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3201.5s; {'field': 'records', 'rows': 1160000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3206.6s; {'field': 'records', 'rows': 1230000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3211.8s; {'field': 'records', 'rows': 1300000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3217.4s; {'field': 'records', 'rows': 1370000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3222.9s; {'field': 'records', 'rows': 1430000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3228.2s; {'field': 'records', 'rows': 1490000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3233.6s; {'field': 'records', 'rows': 1550000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3239.0s; {'field': 'records', 'rows': 1610000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3244.4s; {'field': 'records', 'rows': 1670000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3249.8s; {'field': 'records', 'rows': 1730000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3255.2s; {'field': 'records', 'rows': 1790000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3260.6s; {'field': 'records', 'rows': 1850000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3266.0s; {'field': 'records', 'rows': 1910000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3271.4s; {'field': 'records', 'rows': 1970000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3276.8s; {'field': 'records', 'rows': 2030000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3282.7s; {'field': 'records', 'rows': 2080000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3288.8s; {'field': 'records', 'rows': 2130000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3295.0s; {'field': 'records', 'rows': 2180000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3301.1s; {'field': 'records', 'rows': 2230000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3307.3s; {'field': 'records', 'rows': 2280000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3313.4s; {'field': 'records', 'rows': 2330000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3319.5s; {'field': 'records', 'rows': 2380000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3325.6s; {'field': 'records', 'rows': 2430000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3331.8s; {'field': 'records', 'rows': 2480000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3338.7s; {'field': 'records', 'rows': 2530000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3344.3s; {'field': 'records', 'rows': 2600000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3350.0s; {'field': 'records', 'rows': 2670000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3355.7s; {'field': 'records', 'rows': 2740000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3360.8s; {'field': 'records', 'rows': 2780000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3365.9s; {'field': 'records', 'rows': 2820000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3371.0s; {'field': 'records', 'rows': 2860000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3376.1s; {'field': 'records', 'rows': 2900000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3381.1s; {'field': 'records', 'rows': 2940000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3386.3s; {'field': 'records', 'rows': 2990000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3391.9s; {'field': 'records', 'rows': 3060000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3396.9s; {'field': 'records', 'rows': 3110000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3403.1s; {'field': 'records', 'rows': 3160000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3408.8s; {'field': 'records', 'rows': 3200000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3414.5s; {'field': 'records', 'rows': 3260000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3420.2s; {'field': 'records', 'rows': 3320000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3425.9s; {'field': 'records', 'rows': 3380000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3431.7s; {'field': 'records', 'rows': 3440000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3437.4s; {'field': 'records', 'rows': 3500000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3443.1s; {'field': 'records', 'rows': 3560000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3448.8s; {'field': 'records', 'rows': 3620000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3454.5s; {'field': 'records', 'rows': 3680000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3460.2s; {'field': 'records', 'rows': 3740000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3466.0s; {'field': 'records', 'rows': 3800000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3471.7s; {'field': 'records', 'rows': 3860000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3477.4s; {'field': 'records', 'rows': 3920000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3483.2s; {'field': 'records', 'rows': 3980000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3488.9s; {'field': 'records', 'rows': 4040000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3494.6s; {'field': 'records', 'rows': 4100000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3500.4s; {'field': 'records', 'rows': 4160000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3506.1s; {'field': 'records', 'rows': 4220000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3511.9s; {'field': 'records', 'rows': 4280000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3517.6s; {'field': 'records', 'rows': 4340000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3523.3s; {'field': 'records', 'rows': 4400000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3529.0s; {'field': 'records', 'rows': 4460000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3534.8s; {'field': 'records', 'rows': 4520000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3540.5s; {'field': 'records', 'rows': 4580000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3546.3s; {'field': 'records', 'rows': 4640000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3552.1s; {'field': 'records', 'rows': 4700000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3557.8s; {'field': 'records', 'rows': 4760000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3563.6s; {'field': 'records', 'rows': 4820000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3568.9s; {'field': 'records', 'rows': 4870000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3574.2s; {'field': 'records', 'rows': 4940000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3579.5s; {'field': 'records', 'rows': 5010000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3584.8s; {'field': 'records', 'rows': 5080000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3590.1s; {'field': 'records', 'rows': 5150000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3595.4s; {'field': 'records', 'rows': 5220000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3622.3s; {'field': 'records', 'rows': 5290000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3627.5s; {'field': 'records', 'rows': 5340000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3632.7s; {'field': 'records', 'rows': 5390000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3637.9s; {'field': 'records', 'rows': 5440000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3643.1s; {'field': 'records', 'rows': 5490000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3648.2s; {'field': 'records', 'rows': 5540000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3653.5s; {'field': 'records', 'rows': 5590000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3659.0s; {'field': 'records', 'rows': 5640000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3664.8s; {'field': 'records', 'rows': 5690000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3669.8s; {'field': 'records', 'rows': 5730000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3675.9s; {'field': 'records', 'rows': 5780000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3681.1s; {'field': 'records', 'rows': 5840000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3686.9s; {'field': 'records', 'rows': 5920000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3692.2s; {'field': 'records', 'rows': 5990000, 'total': 6036466}
+[yosys-flow] index_write_rows: running; elapsed 3698.1s; {'field': 'sources', 'rows': 0}
+[yosys-flow] index_write_rows: running; elapsed 3703.5s; {'field': 'sources', 'rows': 60000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3709.0s; {'field': 'sources', 'rows': 120000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3714.4s; {'field': 'sources', 'rows': 180000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3720.0s; {'field': 'sources', 'rows': 240000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3725.4s; {'field': 'sources', 'rows': 300000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3730.8s; {'field': 'sources', 'rows': 360000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3736.3s; {'field': 'sources', 'rows': 420000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3741.7s; {'field': 'sources', 'rows': 480000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3747.2s; {'field': 'sources', 'rows': 540000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3752.7s; {'field': 'sources', 'rows': 600000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3758.1s; {'field': 'sources', 'rows': 660000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3763.6s; {'field': 'sources', 'rows': 720000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3769.1s; {'field': 'sources', 'rows': 780000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3774.5s; {'field': 'sources', 'rows': 840000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3780.0s; {'field': 'sources', 'rows': 900000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3785.5s; {'field': 'sources', 'rows': 960000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3791.1s; {'field': 'sources', 'rows': 1020000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3796.7s; {'field': 'sources', 'rows': 1080000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3802.3s; {'field': 'sources', 'rows': 1140000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3807.9s; {'field': 'sources', 'rows': 1200000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3813.5s; {'field': 'sources', 'rows': 1260000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3819.1s; {'field': 'sources', 'rows': 1320000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 3824.9s; {'field': 'objects', 'rows': 50000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3830.1s; {'field': 'objects', 'rows': 120000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3835.4s; {'field': 'objects', 'rows': 190000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3840.6s; {'field': 'objects', 'rows': 260000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3845.8s; {'field': 'objects', 'rows': 330000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3851.1s; {'field': 'objects', 'rows': 400000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3856.4s; {'field': 'objects', 'rows': 470000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3861.6s; {'field': 'objects', 'rows': 520000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3867.5s; {'field': 'objects', 'rows': 570000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3873.4s; {'field': 'objects', 'rows': 620000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3879.2s; {'field': 'objects', 'rows': 670000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3885.1s; {'field': 'objects', 'rows': 720000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3891.0s; {'field': 'objects', 'rows': 770000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3896.1s; {'field': 'objects', 'rows': 810000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3902.2s; {'field': 'objects', 'rows': 860000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3908.2s; {'field': 'objects', 'rows': 910000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3914.4s; {'field': 'objects', 'rows': 960000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3920.0s; {'field': 'objects', 'rows': 1000000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3925.2s; {'field': 'objects', 'rows': 1040000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3931.3s; {'field': 'objects', 'rows': 1090000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3937.4s; {'field': 'objects', 'rows': 1130000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3942.7s; {'field': 'objects', 'rows': 1170000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3949.1s; {'field': 'objects', 'rows': 1210000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3954.4s; {'field': 'objects', 'rows': 1250000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3959.7s; {'field': 'objects', 'rows': 1290000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3964.8s; {'field': 'objects', 'rows': 1330000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3970.4s; {'field': 'objects', 'rows': 1380000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3976.2s; {'field': 'objects', 'rows': 1440000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3982.1s; {'field': 'objects', 'rows': 1500000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3987.2s; {'field': 'objects', 'rows': 1550000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3992.2s; {'field': 'objects', 'rows': 1600000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 3997.5s; {'field': 'objects', 'rows': 1650000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4002.5s; {'field': 'objects', 'rows': 1700000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4007.9s; {'field': 'objects', 'rows': 1750000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4013.8s; {'field': 'objects', 'rows': 1810000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4018.9s; {'field': 'objects', 'rows': 1860000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4024.0s; {'field': 'objects', 'rows': 1910000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4029.9s; {'field': 'objects', 'rows': 1970000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4035.1s; {'field': 'objects', 'rows': 2020000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4041.0s; {'field': 'objects', 'rows': 2070000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4046.4s; {'field': 'objects', 'rows': 2120000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4051.9s; {'field': 'objects', 'rows': 2170000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4058.2s; {'field': 'objects', 'rows': 2210000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4063.7s; {'field': 'objects', 'rows': 2270000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4070.9s; {'field': 'objects', 'rows': 2300000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4078.9s; {'field': 'objects', 'rows': 2360000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4084.2s; {'field': 'objects', 'rows': 2400000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4090.3s; {'field': 'objects', 'rows': 2450000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4096.5s; {'field': 'objects', 'rows': 2500000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4102.0s; {'field': 'objects', 'rows': 2540000, 'total': 2556474}
+[yosys-flow] index_write_rows: running; elapsed 4107.8s; {'field': 'assignments', 'rows': 40000, 'total': 214463}
+[yosys-flow] index_write_rows: running; elapsed 4113.4s; {'field': 'assignments', 'rows': 100000, 'total': 214463}
+[yosys-flow] index_write_rows: running; elapsed 4118.9s; {'field': 'assignments', 'rows': 160000, 'total': 214463}
+[yosys-flow] index_write_rows: running; elapsed 4124.5s; {'field': 'assignments', 'rows': 200000, 'total': 214463}
+[yosys-flow] index_write_rows: running; elapsed 4150.6s; {'field': 'events', 'rows': 0}
+[yosys-flow] index_write_rows: running; elapsed 4155.6s; {'field': 'events', 'rows': 40000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4160.7s; {'field': 'events', 'rows': 130000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4165.8s; {'field': 'events', 'rows': 220000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4170.9s; {'field': 'events', 'rows': 310000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4176.0s; {'field': 'events', 'rows': 400000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4181.1s; {'field': 'events', 'rows': 490000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4186.3s; {'field': 'events', 'rows': 580000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4191.4s; {'field': 'events', 'rows': 670000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4197.0s; {'field': 'events', 'rows': 750000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4202.2s; {'field': 'events', 'rows': 820000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4207.4s; {'field': 'events', 'rows': 890000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4212.7s; {'field': 'events', 'rows': 960000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4217.9s; {'field': 'events', 'rows': 1030000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4223.2s; {'field': 'events', 'rows': 1100000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4228.5s; {'field': 'events', 'rows': 1170000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4233.8s; {'field': 'events', 'rows': 1260000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4239.3s; {'field': 'events', 'rows': 1360000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4244.7s; {'field': 'events', 'rows': 1440000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4250.1s; {'field': 'events', 'rows': 1510000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4255.5s; {'field': 'events', 'rows': 1580000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4260.7s; {'field': 'events', 'rows': 1660000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4266.2s; {'field': 'events', 'rows': 1760000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4271.7s; {'field': 'events', 'rows': 1830000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4276.9s; {'field': 'events', 'rows': 1910000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4281.9s; {'field': 'events', 'rows': 1990000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4287.5s; {'field': 'events', 'rows': 2080000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4293.1s; {'field': 'events', 'rows': 2170000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4298.6s; {'field': 'events', 'rows': 2260000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4304.1s; {'field': 'events', 'rows': 2350000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4309.6s; {'field': 'events', 'rows': 2440000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4315.1s; {'field': 'events', 'rows': 2530000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4320.1s; {'field': 'events', 'rows': 2610000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4325.2s; {'field': 'events', 'rows': 2690000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4330.8s; {'field': 'events', 'rows': 2780000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4336.3s; {'field': 'events', 'rows': 2870000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4344.8s; {'field': 'events', 'rows': 2950000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4350.3s; {'field': 'events', 'rows': 3040000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4355.9s; {'field': 'events', 'rows': 3130000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4361.5s; {'field': 'events', 'rows': 3220000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4367.0s; {'field': 'events', 'rows': 3310000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4372.5s; {'field': 'events', 'rows': 3400000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4378.0s; {'field': 'events', 'rows': 3490000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4383.1s; {'field': 'events', 'rows': 3580000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4388.3s; {'field': 'events', 'rows': 3680000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4393.5s; {'field': 'events', 'rows': 3780000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4398.8s; {'field': 'events', 'rows': 3880000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4405.8s; {'field': 'events', 'rows': 3950000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4411.4s; {'field': 'events', 'rows': 4010000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4417.1s; {'field': 'events', 'rows': 4070000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4422.7s; {'field': 'events', 'rows': 4130000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4428.5s; {'field': 'events', 'rows': 4190000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4434.2s; {'field': 'events', 'rows': 4250000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4439.9s; {'field': 'events', 'rows': 4300000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4445.0s; {'field': 'events', 'rows': 4340000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4450.0s; {'field': 'events', 'rows': 4380000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4455.1s; {'field': 'events', 'rows': 4420000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4460.2s; {'field': 'events', 'rows': 4500000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4465.3s; {'field': 'events', 'rows': 4600000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4470.5s; {'field': 'events', 'rows': 4670000, 'total': 4688114}
+[yosys-flow] index_write_rows: running; elapsed 4475.6s; {'field': 'edges', 'rows': 90000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4480.9s; {'field': 'edges', 'rows': 260000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4485.9s; {'field': 'edges', 'rows': 420000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4491.2s; {'field': 'edges', 'rows': 590000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4496.2s; {'field': 'edges', 'rows': 750000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4501.2s; {'field': 'edges', 'rows': 910000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4506.5s; {'field': 'edges', 'rows': 1080000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4511.5s; {'field': 'edges', 'rows': 1240000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4516.8s; {'field': 'edges', 'rows': 1410000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4521.8s; {'field': 'edges', 'rows': 1570000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4526.8s; {'field': 'edges', 'rows': 1730000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4531.8s; {'field': 'edges', 'rows': 1890000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4537.1s; {'field': 'edges', 'rows': 2060000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4542.1s; {'field': 'edges', 'rows': 2220000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4547.5s; {'field': 'edges', 'rows': 2390000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4552.8s; {'field': 'edges', 'rows': 2560000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4557.9s; {'field': 'edges', 'rows': 2720000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4563.2s; {'field': 'edges', 'rows': 2880000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4568.3s; {'field': 'edges', 'rows': 3030000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4573.5s; {'field': 'edges', 'rows': 3190000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4578.6s; {'field': 'edges', 'rows': 3350000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4584.0s; {'field': 'edges', 'rows': 3510000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4589.0s; {'field': 'edges', 'rows': 3670000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4594.1s; {'field': 'edges', 'rows': 3830000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4599.2s; {'field': 'edges', 'rows': 3990000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4604.3s; {'field': 'edges', 'rows': 4150000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4609.4s; {'field': 'edges', 'rows': 4310000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4614.5s; {'field': 'edges', 'rows': 4490000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4619.7s; {'field': 'edges', 'rows': 4680000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4624.9s; {'field': 'edges', 'rows': 4870000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4629.9s; {'field': 'edges', 'rows': 5050000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4635.2s; {'field': 'edges', 'rows': 5240000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4640.5s; {'field': 'edges', 'rows': 5420000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4645.5s; {'field': 'edges', 'rows': 5580000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4650.7s; {'field': 'edges', 'rows': 5740000, 'total': 5835665}
+[yosys-flow] index_write_rows: running; elapsed 4661.3s; {'field': 'removals', 'rows': 0}
+[yosys-flow] index_write_rows: running; elapsed 4666.4s; {'field': 'removals', 'rows': 70000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4672.0s; {'field': 'removals', 'rows': 150000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4677.6s; {'field': 'removals', 'rows': 230000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4683.3s; {'field': 'removals', 'rows': 310000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4689.0s; {'field': 'removals', 'rows': 390000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4694.0s; {'field': 'removals', 'rows': 460000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4699.6s; {'field': 'removals', 'rows': 530000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4705.1s; {'field': 'removals', 'rows': 600000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4710.5s; {'field': 'removals', 'rows': 670000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4715.9s; {'field': 'removals', 'rows': 740000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4721.3s; {'field': 'removals', 'rows': 810000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4726.7s; {'field': 'removals', 'rows': 880000, 'total': 904194}
+[yosys-flow] index_write_rows: running; elapsed 4733.9s; {'field': 'techmap_bits', 'rows': 0}
+[yosys-flow] index_write_rows: running; elapsed 4739.5s; {'field': 'techmap_bits', 'rows': 90000, 'total': 420512}
+[yosys-flow] index_write_rows: running; elapsed 4744.6s; {'field': 'techmap_bits', 'rows': 170000, 'total': 420512}
+[yosys-flow] index_write_rows: running; elapsed 4749.7s; {'field': 'techmap_bits', 'rows': 250000, 'total': 420512}
+[yosys-flow] index_write_rows: running; elapsed 4754.8s; {'field': 'techmap_bits', 'rows': 330000, 'total': 420512}
+[yosys-flow] index_write_rows: running; elapsed 4759.8s; {'field': 'techmap_bits', 'rows': 410000, 'total': 420512}
+[yosys-flow] index_write_rows: running; elapsed 4765.4s; {'field': 'abc_associations', 'rows': 30000, 'total': 163927}
+[yosys-flow] index_write_rows: running; elapsed 4770.5s; {'field': 'abc_associations', 'rows': 70000, 'total': 163927}
+[yosys-flow] index_write_rows: running; elapsed 4776.6s; {'field': 'abc_associations', 'rows': 110000, 'total': 163927}
+[yosys-flow] index_write_rows: running; elapsed 4782.8s; {'field': 'abc_associations', 'rows': 150000, 'total': 163927}
+[yosys-flow] index_write_rows: running; elapsed 4803.4s; {'field': 'abc_fallbacks', 'rows': 0}
+[yosys-flow] index_write_rows: running; elapsed 4808.5s; {'field': 'lookup.sources_to_final.sources', 'rows': 70000, 'total': 698017}
+[yosys-flow] index_write_rows: running; elapsed 4813.7s; {'field': 'lookup.sources_to_final.sources', 'rows': 280000, 'total': 698017}
+[yosys-flow] index_write_rows: running; elapsed 4818.8s; {'field': 'lookup.sources_to_final.sources', 'rows': 500000, 'total': 698017}
+[yosys-flow] index_write_rows: running; elapsed 4823.9s; {'field': 'lookup.sources_to_final.members', 'rows': 10000, 'total': 29459}
+[yosys-flow] index_write_rows: running; elapsed 4829.4s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 90000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4834.9s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 200000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4839.9s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 300000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4844.9s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 400000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4850.2s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 500000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4855.6s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 600000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4860.6s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 700000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4866.1s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 810000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4871.5s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 920000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4876.8s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 1020000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4881.9s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 1150000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4887.0s; {'field': 'lookup.sources_to_assignments.sources', 'rows': 1300000, 'total': 1341022}
+[yosys-flow] index_write_rows: running; elapsed 4892.0s; {'field': 'lookup.sources_to_assignments.members', 'rows': 80000, 'total': 214463}
+[yosys-flow] index_write_rows: running; elapsed 4897.3s; {'field': 'lookup.sources_to_assignments.members', 'rows': 190000, 'total': 214463}
+[yosys-flow] index_write_rows: running; elapsed 4902.5s; {'field': 'lookup.consumers', 'rows': 110000, 'total': 164055}
+[yosys-flow] index_write_rows: running; elapsed 4907.7s; {'field': 'lookup.consumer_rows', 'rows': 50000, 'total': 327729}
+[yosys-flow] index_write_rows: running; elapsed 4913.6s; {'field': 'lookup.consumer_rows', 'rows': 130000, 'total': 327729}
+[yosys-flow] index_write_rows: running; elapsed 4918.7s; {'field': 'lookup.consumer_rows', 'rows': 220000, 'total': 327729}
+[yosys-flow] index_write_rows: running; elapsed 4923.9s; {'field': 'lookup.consumer_rows', 'rows': 310000, 'total': 327729}
+[yosys-flow] index_write_rows: running; elapsed 4929.3s; {'field': 'lookup.drivers', 'rows': 70000, 'total': 164055}
+[yosys-flow] index_write_rows: running; elapsed 4934.4s; {'field': 'lookup.drivers', 'rows': 160000, 'total': 164055}
+[yosys-flow] index_write_rows: running; elapsed 4939.8s; {'field': 'lookup.aliases', 'rows': 100000, 'total': 164055}
+[yosys-flow] final_artifact_hashes: running; elapsed 5049.0s
+[yosys-flow] final_artifact_hashes: complete; elapsed 5074.8s
+[proof-evidence] reuse_validated_archive
+[proof-evidence] prepare_invocation
+[proof-evidence] reuse_verified_endpoint_equations
+[proof-evidence] reuse_recorded_fraig_results
+[proof-evidence] install_local_rewrite_functions
+[proof-evidence] install_recovered_old_rewrites
+[proof-evidence] reuse_recorded_solver_results
+[proof-evidence] install_verified_copy_functions
+[proof-evidence] install_verified_mapping_functions
+[proof-evidence] normalize_proved_function_classes
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] normalized_and_associativity
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] and_associativity_closure
+[proof-evidence] base_evidence_available
+[proof-evidence] prepare_typed_evidence
+[proof-evidence] prepare_old_source_representation
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_checkpoint
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+[proof-evidence] boundary_scan_nodes
+{
+  "run_directory": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/base",
+  "status": "complete",
+  "index_backend": "sqlite",
+  "valid": true,
+  "run_id": "fcccc238701d4696baa14851788f43a1",
+  "schema_version": 2,
+  "coverage": "partial",
+  "endpoint": "synth -top top",
+  "safe_for_incremental_reuse": false,
+  "checks": {
+    "cell_lifecycle_replay": true,
+    "source_references": true,
+    "final_cell_netlist_match": true,
+    "recorded_connections_match": true,
+    "stock_flow_exact_match": true,
+    "abc_boundary_matches_exported_network": true,
+    "abc_internal_evidence_validated": true,
+    "stock_to_traced_equivalence": true,
+    "inputs_unchanged": true
+  },
+  "counts": {
+    "sources": 1341022,
+    "final_cells": 163799,
+    "assignments": 214463,
+    "abc_invocations": 1
+  },
+  "full_transformation_coverage": false,
+  "exact_proc_cell_attribution": false,
+  "stock_equivalence_method": "internal_name_structural_matching_v1",
+  "proof_evidence": {
+    "status": "base_ready_partial",
+    "new_rtl_used": false,
+    "edit_target_used": false,
+    "timings": {
+      "archive_load_seconds": 1.1290695453062654,
+      "base_evidence_seconds": 1638.727793046739,
+      "boundary_scan_seconds": 639.6085380828008,
+      "boundary_commit_seconds": 172.06055246200413,
+      "enhancement_seconds": 0.0,
+      "publication_seconds": 137.38780403696,
+      "source_preparation_seconds": 103.34991455217823,
+      "typed_evidence_seconds": 25.560603458900005,
+      "total_seconds": 2580.595657974016
+    },
+    "resumed": false,
+    "invocations": [],
+    "complete_causal_history": false,
+    "evidence_directory": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/proofs",
+    "validated_context_reused": true,
+    "decoded_abc_reused": 1,
+    "replay_witness_capture_seconds": 633.4001555358991,
+    "base_available": true,
+    "database": "generations/2e235370ca044f5ba80dbb1dca5a9a29/functions.sqlite3",
+    "sha256": "01afd2e4fbc6af49c2efb70823a09cfa401f7174c06d869156752aa6eb7db2f4",
+    "typed_evidence": {
+      "schema": 1,
+      "baseline": "be0e085dc708a280160ba4edf7214474c7278b5169036b66bfba0d23eab96bec",
+      "implementation": {
+        "native.py": "82d3a7335f56deb835946681ba7d4580de6f6f333773f5a6b96bd6d9bf66f20f",
+        "capture.py": "52cc747630055e6955543ac968494e03412bfe234e533f3e08398aca240a30bb",
+        "native_storage.py": "6c8fe610259eb2a0728a6c84b7069664f2a17b07b63ac8ee92be96d1bd405a47",
+        "jsonl_records.py": "8c83c824ddfa86d3f8d98ebd524deae64820f6cff5953cb0707c4238bd9b1e17",
+        "streaming.py": "68839e4a31948f133fabc66a114c36adfcba64aba03bd8f6b5699cd1ed0c039d",
+        "common.py": "6fa753634bce4242e463d05f402ed3cbe44c4d1d75336312a31b680017688f66",
+        "hierarchy.py": "2b324ed82116b98a4c7820037f6421be6d6ab9e16807f7225af6bf6d8affa965",
+        "persistent_index.py": "4d036c877d49ab21ed2ed3bfd50bea1fda66ce9ffe2dbf17cc8b342a25573698",
+        "abc_provenance.py": "acb7245ea830d3c713ef79b7178e385b805210f5aaa279d7c193bc0959a9e6b5",
+        "abc_internal.py": "a67df98b87c6e243bb197d7d93bf0a74df4994cc61f6b13831f373fb10076a76",
+        "abc_snapshots.py": "b4418a092475a37d4f9624178a37514e5b620b5c3a1b218f1d4c955a6230aa6b",
+        "abc_joint.py": "de85e3cdf39363d082eb2e884e37daff4d62d3472797d11f78e8cbbffcd4eba2",
+        "abc_local.py": "475e101b52d28deb24e0c20cee26c00c4a804cd1b1494956ab9a241667606139",
+        "structural.py": "1e5427d084243baf1635cf2e076a10d67000ea69ea77ca02c801303f4667f564",
+        "traversal.py": "5b04cda20b59c008246e65c964d6b6d7c9663645d4315da89f5dfec865b558d7",
+        "abc_partition.py": "6d2ead5ffd6326fff9db097a0023f47ccad4a58394cdeab972009f016a8739f3",
+        "abc_checkpoints.py": "0627ab5115ed89af208b7f12f6da90ba42e0b0b9f964ee10ea76a7ce8bb36d7a",
+        "abc_lemmas.py": "2f8228ff3118c00e183bf2fe4de7b560c9962bb643cacdf8f3b6962f129cb06e",
+        "abc_rewrites.py": "9c142f182d23c5e922f166bc5a3b3603dd00096fb430b64fc6f9ce2dfae382c8",
+        "abc_copy.py": "ded73f72fe0b9c991e191c9173a6bb8b1c4178d87103def5485188ead787ab45",
+        "abc_mapping.py": "c6d528ef175746146f3dbd6bf202099811e8bfde3a69347f0d09e5d5368dd2ee",
+        "partition_archive.py": "033232c252288c8231b10d2b38e60f8f8c620790cd14916e443c440a2bd0b32a",
+        "partition_store.py": "fc79e9e409a6e7b836a41b2806e9953f6679e1757a9535fe4691eacd06f800c2",
+        "source_endpoints.py": "ee6935683def7a2e34028a740f34c242baa5b490743b19cc9f387c26a3965d92",
+        "source_regions.py": "43c6a51aed42142e2fb1276eabf90bcd4a229dbf34ba97cd4bde00c40e07f8cf",
+        "abc_lineage.py": "d46b71dadf5bcf02dfbb08ebbfe8c9ec095dab6d3d378905563bbdcf0b053167",
+        "boolean.py": "d11a98c91ba2269a4e5203d5a651d90678af681eebf7b0026d136bbd32519ab8",
+        "index_store.py": "5063f6516378375be29e909cf41d0045dffa0d13fdfc73ec78b9380792e2e817",
+        "sqlite_index.py": "68d1556e6d65ffd5aee9a047e02561f765fdf34839390ff34dae60331a0e33c3",
+        "gzip_index.py": "ade974fb00ddb8ef977f76452deb4bf441505b1db945d751f991809be08501cf",
+        "graph_index.py": "b20b86996585ed6833c18c039cd49655c2242546e2bb51d573eeccc9023e143f",
+        "source_index.py": "4e3f103a68300c11805aa6c3ab4f4845d7485c8ea6a3e27d25837030298c1351",
+        "origin_sets.py": "490b2fc9d3973d1e32450299700343c2c7a663ae64c576c5c1bb83d5a52fb77c",
+        "diagnostics.py": "7f1d2f2ee8e9f579fac2c3690b78f4f78775e7a4e03444f6eb0d814c3f4f3ae5",
+        "optimization.py": "77a781b1fc707d66072ca0c6c7932f76c8cd4596927cb443b3b15b05939c171d",
+        "proof_store.py": "490f5638900dcee7728d882242828dc96f0d393013bb1f70fc38a5a27d980491",
+        "proof_regions.py": "b2a4621c4797ca8f69fd7ecbafd72045ae1a7046c3d765c02f2f74b9a400e2c7",
+        "checkpoint_evidence.py": "bea756d6478c6119956366dec2e1da88839ff22a0ec233227b076a9fd034e928",
+        "witness_reuse.py": "5a2f01198a8e3974440006371078deff61c0d8e409babb3f0bab44c3904d6822",
+        "source_bridge.py": "f4a06185d69032ed8dbdc7193e0ff9658659b452f2bd22c8f6f0dc5fccb9faf7",
+        "conditioned_regions.py": "5a0db76ce1e0b96b9dad548bfe67c076e123396e74835cfcfba0a62b14686d19",
+        "proof_checkpoint.py": "0031340af7851076c36071fab9e176558010327a398cef2324ce2baf19e5cf25",
+        "proof_bridge.py": "c85424d6a8dedf6c50ef992268525464c947b9a9db5a81f332c2fe23a2221398",
+        "prepare_evidence.py": "d1aba569760190436bd4ba5e66d034dd051a4285a2b64fc55b4fdea632ae44ea",
+        "proof_pipeline.py": "89def53de9e8ea7cf36e183aa9236f382f3c54164cc19359a6b5523e8ba73dec",
+        "source_cache.py": "c243866d628fac47ab0e773e8b7c1cf1b66f4c11a12372ef43a966e85e1aa71e",
+        "contracts.py": "80d6375ce11323fa4cccdcfc735fe68f4f684d50b2ec7d6abfc4fed02079ef3e",
+        "reindex.py": "5e595d6e3cd4daf198c9e9c207f255bd920d7017c491593c82cac219f84ae65c",
+        "evidence_relations.py": "8e9b4b03ea6569a2a6c9be468b13f1bf7372843681559fa8fd5b2193e998c750",
+        "online_evidence.py": "d78f5950f84a3259987ef487fefb21912e4d74d288756aad76ce97259ba67b17",
+        "boundary_scan.py": "9ab29e8aa4a9db3f5d4cddc11b067c114742106b077af6dda9bedf0dab8a8f2c",
+        "boundary_candidates.py": "10c74a136923fdf9d0d6f1b707cbb99306bfa831444c2a3bba045a802a2df7fa",
+        "boundary_forms.py": "f2c33c69729c5a7fdc61df76a6182d9a4abca3f0f9dc804ae01f982bf532db2f",
+        "fraig_evidence.py": "2d5cf4c36e3647481dcefa7c22fd1d3a1ae7e436fa8f53648cd8bdec21ef3743",
+        "rewrite_recovery.py": "60170711b65abe665432852d8fdcbf2a547dfb43916233670fd7e5fe15e32e9a",
+        "region_functions.py": "b6ba717201d014199bcf6bbc4bed6a96b4420459a76f61e10385d5fd15851408"
+      },
+      "database": "fd72da39cecc40fcb29493a1fbc0983c.sqlite3",
+      "sha256": "e1f10ac9259d7d1ee3844d4b12e14cdb303047efb871160574ccf6dcf3cf3723",
+      "counts": {
+        "source_association": 2842233,
+        "rule_checked_transform": 63172,
+        "function_equivalence": 29459
+      },
+      "per_yosys_object_sat_calls": 0
+    },
+    "source_representation": {
+      "status": "ready",
+      "reused": false,
+      "schema": 1,
+      "baseline": "be0e085dc708a280160ba4edf7214474c7278b5169036b66bfba0d23eab96bec",
+      "implementation": {
+        "native.py": "82d3a7335f56deb835946681ba7d4580de6f6f333773f5a6b96bd6d9bf66f20f",
+        "capture.py": "52cc747630055e6955543ac968494e03412bfe234e533f3e08398aca240a30bb",
+        "native_storage.py": "6c8fe610259eb2a0728a6c84b7069664f2a17b07b63ac8ee92be96d1bd405a47",
+        "jsonl_records.py": "8c83c824ddfa86d3f8d98ebd524deae64820f6cff5953cb0707c4238bd9b1e17",
+        "streaming.py": "68839e4a31948f133fabc66a114c36adfcba64aba03bd8f6b5699cd1ed0c039d",
+        "common.py": "6fa753634bce4242e463d05f402ed3cbe44c4d1d75336312a31b680017688f66",
+        "hierarchy.py": "2b324ed82116b98a4c7820037f6421be6d6ab9e16807f7225af6bf6d8affa965",
+        "persistent_index.py": "4d036c877d49ab21ed2ed3bfd50bea1fda66ce9ffe2dbf17cc8b342a25573698",
+        "abc_provenance.py": "acb7245ea830d3c713ef79b7178e385b805210f5aaa279d7c193bc0959a9e6b5",
+        "abc_internal.py": "a67df98b87c6e243bb197d7d93bf0a74df4994cc61f6b13831f373fb10076a76",
+        "abc_snapshots.py": "b4418a092475a37d4f9624178a37514e5b620b5c3a1b218f1d4c955a6230aa6b",
+        "abc_joint.py": "de85e3cdf39363d082eb2e884e37daff4d62d3472797d11f78e8cbbffcd4eba2",
+        "abc_local.py": "475e101b52d28deb24e0c20cee26c00c4a804cd1b1494956ab9a241667606139",
+        "structural.py": "1e5427d084243baf1635cf2e076a10d67000ea69ea77ca02c801303f4667f564",
+        "traversal.py": "5b04cda20b59c008246e65c964d6b6d7c9663645d4315da89f5dfec865b558d7",
+        "abc_partition.py": "6d2ead5ffd6326fff9db097a0023f47ccad4a58394cdeab972009f016a8739f3",
+        "abc_checkpoints.py": "0627ab5115ed89af208b7f12f6da90ba42e0b0b9f964ee10ea76a7ce8bb36d7a",
+        "abc_lemmas.py": "2f8228ff3118c00e183bf2fe4de7b560c9962bb643cacdf8f3b6962f129cb06e",
+        "abc_rewrites.py": "9c142f182d23c5e922f166bc5a3b3603dd00096fb430b64fc6f9ce2dfae382c8",
+        "abc_copy.py": "ded73f72fe0b9c991e191c9173a6bb8b1c4178d87103def5485188ead787ab45",
+        "abc_mapping.py": "c6d528ef175746146f3dbd6bf202099811e8bfde3a69347f0d09e5d5368dd2ee",
+        "partition_archive.py": "033232c252288c8231b10d2b38e60f8f8c620790cd14916e443c440a2bd0b32a",
+        "partition_store.py": "fc79e9e409a6e7b836a41b2806e9953f6679e1757a9535fe4691eacd06f800c2",
+        "source_endpoints.py": "ee6935683def7a2e34028a740f34c242baa5b490743b19cc9f387c26a3965d92",
+        "source_regions.py": "43c6a51aed42142e2fb1276eabf90bcd4a229dbf34ba97cd4bde00c40e07f8cf",
+        "abc_lineage.py": "d46b71dadf5bcf02dfbb08ebbfe8c9ec095dab6d3d378905563bbdcf0b053167",
+        "boolean.py": "d11a98c91ba2269a4e5203d5a651d90678af681eebf7b0026d136bbd32519ab8",
+        "index_store.py": "5063f6516378375be29e909cf41d0045dffa0d13fdfc73ec78b9380792e2e817",
+        "sqlite_index.py": "68d1556e6d65ffd5aee9a047e02561f765fdf34839390ff34dae60331a0e33c3",
+        "gzip_index.py": "ade974fb00ddb8ef977f76452deb4bf441505b1db945d751f991809be08501cf",
+        "graph_index.py": "b20b86996585ed6833c18c039cd49655c2242546e2bb51d573eeccc9023e143f",
+        "source_index.py": "4e3f103a68300c11805aa6c3ab4f4845d7485c8ea6a3e27d25837030298c1351",
+        "origin_sets.py": "490b2fc9d3973d1e32450299700343c2c7a663ae64c576c5c1bb83d5a52fb77c",
+        "diagnostics.py": "7f1d2f2ee8e9f579fac2c3690b78f4f78775e7a4e03444f6eb0d814c3f4f3ae5",
+        "optimization.py": "77a781b1fc707d66072ca0c6c7932f76c8cd4596927cb443b3b15b05939c171d",
+        "proof_store.py": "490f5638900dcee7728d882242828dc96f0d393013bb1f70fc38a5a27d980491",
+        "proof_regions.py": "b2a4621c4797ca8f69fd7ecbafd72045ae1a7046c3d765c02f2f74b9a400e2c7",
+        "checkpoint_evidence.py": "bea756d6478c6119956366dec2e1da88839ff22a0ec233227b076a9fd034e928",
+        "witness_reuse.py": "5a2f01198a8e3974440006371078deff61c0d8e409babb3f0bab44c3904d6822",
+        "source_bridge.py": "f4a06185d69032ed8dbdc7193e0ff9658659b452f2bd22c8f6f0dc5fccb9faf7",
+        "conditioned_regions.py": "5a0db76ce1e0b96b9dad548bfe67c076e123396e74835cfcfba0a62b14686d19",
+        "proof_checkpoint.py": "0031340af7851076c36071fab9e176558010327a398cef2324ce2baf19e5cf25",
+        "proof_bridge.py": "c85424d6a8dedf6c50ef992268525464c947b9a9db5a81f332c2fe23a2221398",
+        "prepare_evidence.py": "d1aba569760190436bd4ba5e66d034dd051a4285a2b64fc55b4fdea632ae44ea",
+        "proof_pipeline.py": "89def53de9e8ea7cf36e183aa9236f382f3c54164cc19359a6b5523e8ba73dec",
+        "source_cache.py": "c243866d628fac47ab0e773e8b7c1cf1b66f4c11a12372ef43a966e85e1aa71e",
+        "contracts.py": "80d6375ce11323fa4cccdcfc735fe68f4f684d50b2ec7d6abfc4fed02079ef3e",
+        "reindex.py": "5e595d6e3cd4daf198c9e9c207f255bd920d7017c491593c82cac219f84ae65c",
+        "evidence_relations.py": "8e9b4b03ea6569a2a6c9be468b13f1bf7372843681559fa8fd5b2193e998c750",
+        "online_evidence.py": "d78f5950f84a3259987ef487fefb21912e4d74d288756aad76ce97259ba67b17",
+        "boundary_scan.py": "9ab29e8aa4a9db3f5d4cddc11b067c114742106b077af6dda9bedf0dab8a8f2c",
+        "boundary_candidates.py": "10c74a136923fdf9d0d6f1b707cbb99306bfa831444c2a3bba045a802a2df7fa",
+        "boundary_forms.py": "f2c33c69729c5a7fdc61df76a6182d9a4abca3f0f9dc804ae01f982bf532db2f",
+        "fraig_evidence.py": "2d5cf4c36e3647481dcefa7c22fd1d3a1ae7e436fa8f53648cd8bdec21ef3743",
+        "rewrite_recovery.py": "60170711b65abe665432852d8fdcbf2a547dfb43916233670fd7e5fe15e32e9a",
+        "region_functions.py": "b6ba717201d014199bcf6bbc4bed6a96b4420459a76f61e10385d5fd15851408"
+      },
+      "frontend": "bda95735f7035f149a6253ef5db45a184748b67be38b3ef658ecb3623cc2a8ad",
+      "tool": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+      "lowering": "proc; opt_expr; techmap; opt_expr; opt_clean; check -assert",
+      "database": "338d760d88724e2f9e99cfbe15ea5355.sqlite3",
+      "sha256": "60d8fa34d01e6438f5160aa9d9a9c8c1fa5fea909db5c258af24c7d1f571e44d",
+      "cells": 483682,
+      "aliases": 214591,
+      "lowering_seconds": 91.9929542671889,
+      "seconds": 103.34113884484395,
+      "new_rtl_used": false,
+      "edit_target_used": false
+    },
+    "boundary_scans": {
+      "native:abc_1": {
+        "complete": false,
+        "completed": 8,
+        "stages": {
+          "0": {
+            "visited": 420512,
+            "matched": 420512,
+            "unknown": 0,
+            "unknown_preview": [],
+            "new_proofs": 0,
+            "attempts": {},
+            "candidate_sampling": {
+              "rule": "bounded_sparse_dense_candidates_v1",
+              "vectors": 4096,
+              "budget": 4096,
+              "inputs": 256,
+              "sparse_dense_pairs": 1663,
+              "proof": false,
+              "largest_bucket": 370
+            },
+            "retry_node_limit": 256,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 73247,
+              "forms": 214591,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 73363,
+            "complete": true,
+            "seconds": 54.73728786595166
+          },
+          "1": {
+            "visited": 420768,
+            "matched": 420768,
+            "unknown": 0,
+            "unknown_preview": [],
+            "new_proofs": 0,
+            "attempts": {},
+            "candidate_sampling": {
+              "rule": "bounded_sparse_dense_candidates_v1",
+              "vectors": 4096,
+              "budget": 4096,
+              "inputs": 256,
+              "sparse_dense_pairs": 1663,
+              "proof": false,
+              "largest_bucket": 185
+            },
+            "retry_node_limit": 256,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 0,
+              "forms": 214591,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 0,
+            "complete": true,
+            "seconds": 15.425961951725185
+          },
+          "2": {
+            "visited": 214592,
+            "matched": 214592,
+            "unknown": 0,
+            "unknown_preview": [],
+            "new_proofs": 0,
+            "attempts": {},
+            "candidate_sampling": {
+              "rule": "bounded_sparse_dense_candidates_v1",
+              "vectors": 4096,
+              "budget": 4096,
+              "inputs": 256,
+              "sparse_dense_pairs": 1663,
+              "proof": false,
+              "largest_bucket": 185
+            },
+            "retry_node_limit": 256,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 0,
+              "forms": 214591,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 0,
+            "complete": true,
+            "seconds": 11.027433566283435
+          },
+          "3": {
+            "visited": 214592,
+            "matched": 214592,
+            "unknown": 0,
+            "unknown_preview": [],
+            "new_proofs": 0,
+            "attempts": {},
+            "candidate_sampling": {
+              "rule": "bounded_sparse_dense_candidates_v1",
+              "vectors": 4096,
+              "budget": 4096,
+              "inputs": 256,
+              "sparse_dense_pairs": 1663,
+              "proof": false,
+              "largest_bucket": 185
+            },
+            "retry_node_limit": 256,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 0,
+              "forms": 289356,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 0,
+            "complete": true,
+            "seconds": 10.878066524863243
+          },
+          "4": {
+            "visited": 214563,
+            "matched": 214563,
+            "unknown": 0,
+            "unknown_preview": [],
+            "new_proofs": 0,
+            "attempts": {},
+            "candidate_sampling": {
+              "rule": "bounded_sparse_dense_candidates_v1",
+              "vectors": 4096,
+              "budget": 4096,
+              "inputs": 256,
+              "sparse_dense_pairs": 1663,
+              "proof": false,
+              "largest_bucket": 185
+            },
+            "retry_node_limit": 256,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 0,
+              "forms": 214562,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 0,
+            "complete": true,
+            "seconds": 11.041573352646083
+          },
+          "5": {
+            "visited": 214563,
+            "matched": 193197,
+            "unknown": 21366,
+            "unknown_preview": [
+              "__checkpoint_414",
+              "__checkpoint_442",
+              "__checkpoint_480",
+              "__checkpoint_493",
+              "__checkpoint_494",
+              "__checkpoint_502",
+              "__checkpoint_503",
+              "__checkpoint_504",
+              "__checkpoint_513",
+              "__checkpoint_543",
+              "__checkpoint_571",
+              "__checkpoint_572",
+              "__checkpoint_581",
+              "__checkpoint_618",
+              "__checkpoint_627",
+              "__checkpoint_647"
+            ],
+            "new_proofs": 30,
+            "attempts": {
+              "verified": 30,
+              "partition_window_node_limit": 31
+            },
+            "candidate_sampling": {
+              "rule": "bounded_sparse_dense_candidates_v1",
+              "vectors": 4096,
+              "budget": 4096,
+              "inputs": 256,
+              "sparse_dense_pairs": 1663,
+              "proof": false,
+              "largest_bucket": 185
+            },
+            "retry_node_limit": 256,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 0,
+              "forms": 389309,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 74,
+            "complete": true,
+            "seconds": 46.30517909117043
+          },
+          "6": {
+            "visited": 212321,
+            "matched": 212321,
+            "unknown": 0,
+            "unknown_preview": [],
+            "new_proofs": 0,
+            "attempts": {},
+            "candidate_sampling": {
+              "rule": "bounded_sparse_dense_candidates_v1",
+              "vectors": 4096,
+              "budget": 4096,
+              "inputs": 256,
+              "sparse_dense_pairs": 1663,
+              "proof": false,
+              "largest_bucket": 185
+            },
+            "retry_node_limit": 256,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 0,
+              "forms": 212320,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 0,
+            "complete": true,
+            "seconds": 11.262127708178014
+          },
+          "7": {
+            "visited": 212321,
+            "matched": 205927,
+            "unknown": 6394,
+            "unknown_preview": [
+              "__checkpoint_138717",
+              "__checkpoint_139113",
+              "__checkpoint_139114",
+              "__checkpoint_139116",
+              "__checkpoint_139162",
+              "__checkpoint_139163",
+              "__checkpoint_139171",
+              "__checkpoint_139172",
+              "__checkpoint_139238",
+              "__checkpoint_139239",
+              "__checkpoint_139247",
+              "__checkpoint_139248",
+              "__checkpoint_139267",
+              "__checkpoint_139268",
+              "__checkpoint_139269",
+              "__checkpoint_139270"
+            ],
+            "new_proofs": 11,
+            "attempts": {
+              "partition_window_node_limit": 173,
+              "verified": 11
+            },
+            "candidate_sampling": {
+              "rule": "bounded_sparse_dense_candidates_v1",
+              "vectors": 4096,
+              "budget": 4096,
+              "inputs": 256,
+              "sparse_dense_pairs": 1663,
+              "proof": false,
+              "largest_bucket": 185
+            },
+            "retry_node_limit": 256,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 0,
+              "forms": 397192,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 11,
+            "complete": true,
+            "seconds": 48.9008098077029
+          },
+          "8": {
+            "new_proofs": 68793,
+            "attempts": {
+              "verified": 68793,
+              "independent_functions_differ": 5771,
+              "partition_window_node_limit": 21342,
+              "partition_function_expansion_limit": 2
+            },
+            "interrupted": true,
+            "gate_forms": {
+              "rule": "exhaustive_gate_function_dag_v1",
+              "unions": 11306,
+              "forms": 377066,
+              "opaque_gates": 0,
+              "operand_limit": 6
+            },
+            "congruence_unions": 489801,
+            "complete": false,
+            "seconds": 383.2282987041399
+          }
+        },
+        "target_independent": true
+      }
+    },
+    "enhancement_complete": false,
+    "reason": "generic boundary scan time budget exhausted",
+    "checkpoint_stats": {
+      "engine_builds": 1,
+      "engine_restores": 0,
+      "state_save_seconds": 1007.5301941074431,
+      "state_restore_seconds": 0.0
+    },
+    "phase_wall_seconds": {
+      "prepare_invocation": 115.08683077199385,
+      "reuse_verified_endpoint_equations": 38.182692574337125,
+      "reuse_recorded_fraig_results": 41.51865574577823,
+      "install_local_rewrite_functions": 169.35622053220868,
+      "install_recovered_old_rewrites": 198.99237404670566,
+      "reuse_recorded_solver_results": 179.988761626184,
+      "install_verified_copy_functions": 208.7509327591397,
+      "install_verified_mapping_functions": 189.80811842298135,
+      "normalize_proved_function_classes": 24.315451554954052,
+      "and_associativity_closure": 286.7893732832745,
+      "normalized_and_associativity": 185.93915646150708,
+      "base_evidence_available": 0.0004970282316207886,
+      "prepare_typed_evidence": 25.561041445937008,
+      "prepare_old_source_representation": 107.09901453088969,
+      "boundary_scan_checkpoint": 112.0860671470873,
+      "boundary_scan_nodes": 695.991287836805
+    }
+  }
+}

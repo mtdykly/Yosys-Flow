@@ -1,0 +1,1 @@
+cec -T 652 residual-concrete-gold.blif residual-concrete-gate.blif

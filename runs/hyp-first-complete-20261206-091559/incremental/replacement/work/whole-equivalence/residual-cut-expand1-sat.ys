@@ -1,0 +1,7 @@
+read_json residual-cut-expand1-miter.json
+hierarchy -check -top miter
+check -assert
+opt_merge
+opt_expr -keepdc
+opt_clean
+sat -timeout 3 -prove trigger 0 -set-def-inputs -show-inputs -show-outputs -dump_json residual-cut-expand1-cex.json

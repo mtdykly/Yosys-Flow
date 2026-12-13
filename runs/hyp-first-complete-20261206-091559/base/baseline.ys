@@ -1,0 +1,6 @@
+read_verilog -sv -defer "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/base.v"
+hierarchy -check -top top 
+synth -top top
+check -assert
+write_json "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/base/baseline.json"
+write_rtlil "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/base/baseline.il"

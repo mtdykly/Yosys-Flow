@@ -1,0 +1,28 @@
+{
+  "status": "candidate_generated",
+  "validated": false,
+  "netlist_generation_seconds": 57.921361363027245,
+  "caller_preparation_included": false,
+  "timings": {
+    "baseline_load_and_evidence_replay_seconds": 0.0,
+    "baseline_artifact_recheck_seconds": 26.19441419420764,
+    "contract_validation_seconds": 0.5187760139815509,
+    "local_synth_seconds": 0.052949693985283375,
+    "binding_validation_and_splice_seconds": 9.815705676097423,
+    "candidate_export_seconds": 4.251951819751412,
+    "netlist_generation_seconds": 57.921361363027245
+  },
+  "yosys_call_timeout_seconds": 3600.0,
+  "whole_equivalence_timeout_seconds": 1200.0,
+  "cells": {
+    "base_cells": 163799,
+    "removed_cells": 6,
+    "reused_cells": 163793,
+    "result_cells": 163799
+  },
+  "candidate_files": [
+    "work/candidate.json",
+    "work/candidate.il",
+    "work/candidate.v"
+  ]
+}

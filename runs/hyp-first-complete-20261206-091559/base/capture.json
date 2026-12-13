@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "run_id": "fcccc238701d4696baa14851788f43a1",
+  "capture_started_ns": 1796548559786315360,
+  "configuration": {
+    "top": "top",
+    "sources": [
+      "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/base.v"
+    ],
+    "include_dirs": [],
+    "defines": [],
+    "parameters": [],
+    "passes": [
+      "synth -top top"
+    ],
+    "flatten": false
+  },
+  "inputs": [
+    {
+      "path": "/workspace/Yosys-Flow/build/native/install/share/yosys/techmap.v",
+      "sha256": "9cae09999a99182452bd7a2b384bdf7508e0e8a745df7044a95dd0174665d847",
+      "size_bytes": 16627
+    },
+    {
+      "path": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/base.v",
+      "sha256": "ca578a27ce121d7f4ae9f56b02f071661118871534d314e187635b1b2309e653",
+      "size_bytes": 10270795
+    }
+  ],
+  "abc": [
+    {
+      "executable": "/workspace/Yosys-Flow/build/abc/install/bin/yosys-abc",
+      "recorded_executable": "/workspace/Yosys-Flow/build/abc/install/bin/yosys-abc",
+      "sha256": "c11bdd0f382bdfac0b224e1569d22f0eff9e04e23a618c04f9205633cdd1d932",
+      "size_bytes": 166522848,
+      "version_output": "======== ABC command line \"version\"\nYosys-Flow ABC internal trace v5 (e026ed5380f3bdc3beea2ff9ffc23236fc549d5b)\nUC Berkeley, ABC 1.01 (compiled Nov  9 2026 09:36:51)"
+    }
+  ],
+  "native_sha256": "b96bcc0f5e21c3b939f44dd10383ea474f44f224bc6a9edbf16427ccd1c22146",
+  "script_directory": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/base",
+  "input_binding_basis": "capture_time_guard",
+  "artifacts": {
+    "after.il": {
+      "sha256": "5dad6fb187dc0af1226e1aa9f65160664480e889fdcc2fe209088c5ce8faf878",
+      "size_bytes": 35108437
+    },
+    "after.json": {
+      "sha256": "9dca7e4e73f3cc381e9faac174c0d000e8f7c1c2780cbcb4ea07ad483ec8580a",
+      "size_bytes": 97372890
+    },
+    "after.v": {
+      "sha256": "e532bcb9474788e2e73d041c0cbe8df4934824c1de7c2f41809a989aa63119fd",
+      "size_bytes": 10050840
+    },
+    "frontend.d": {
+      "sha256": "ae42cccfb3dc36d6413462e50a608b9f83efe76a0b95b82fcfe9e5f6d42ff174",
+      "size_bytes": 534
+    },
+    "frontend.il": {
+      "sha256": "bda95735f7035f149a6253ef5db45a184748b67be38b3ef658ecb3623cc2a8ad",
+      "size_bytes": 408772226
+    },
+    "traced.log": {
+      "sha256": "b9a3f1bcaa233a2c0144a3fddfcd86a08ab88a9a791ed19317d98a9b2a442f63",
+      "size_bytes": 17618
+    },
+    "traced.ys": {
+      "sha256": "57260835477ee94d38d81a9c9c24e94bdc8fe32ac1909c72876517570aa78a1c",
+      "size_bytes": 673
+    },
+    "yosys.jsonl": {
+      "sha256": "9dbaab008526358f37c593eba149ee1cbe27daa45c9a892a691b8f583bd4ec7f",
+      "size_bytes": 2911071986
+    },
+    "yosys.jsonl.abc_1.input.blif": {
+      "sha256": "3448cb3ed378c9b109e73a37131fcb6f64ead6f7d6782f91ceea6e99f990ea23",
+      "size_bytes": 44681858
+    },
+    "yosys.jsonl.abc_1.input.blif.flow.jsonl": {
+      "sha256": "f11bdb5ad5d17d07fbbd10e32878db7bbeca6dad0950579de27f217d34221597",
+      "size_bytes": 851938297
+    },
+    "yosys.jsonl.abc_1.output.blif": {
+      "sha256": "8549294dcdd41f898f697688c67a115892bebd80d9d135f2c3fc982fc1e43af7",
+      "size_bytes": 8662919
+    },
+    "yosys.jsonl.abc_1.script": {
+      "sha256": "be4fa55dd40416fd4de7dd78446bab545fa80027043c2e101281a90a917425f6",
+      "size_bytes": 577
+    }
+  }
+}

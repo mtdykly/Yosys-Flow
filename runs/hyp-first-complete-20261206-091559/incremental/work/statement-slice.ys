@@ -1,0 +1,4 @@
+read_json statement-slice.json
+hierarchy -check -top __auto_patch
+check -assert
+write_rtlil statement-slice.il

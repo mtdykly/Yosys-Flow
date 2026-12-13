@@ -1,0 +1,28 @@
+{
+  "enabled": false,
+  "solver": "yosys_miter_sat",
+  "per_proof_wall_seconds": 5.0,
+  "total_wall_budget_seconds": 15.0,
+  "checks": [
+    {
+      "instance": "top",
+      "old_module": "top",
+      "new_module": "top",
+      "status": "unknown",
+      "reason": "disabled"
+    }
+  ],
+  "skipped_equivalent_scopes": [],
+  "remaining_scopes": [
+    "top"
+  ],
+  "proof_scope": "unchanged-interface leaves in structurally unchanged instance contexts",
+  "PPA_improvement_preserved": false,
+  "unique_proof_count": 0,
+  "elapsed_seconds": 1.6435980796813965e-05,
+  "counts": {
+    "equivalent": 0,
+    "different": 0,
+    "unknown": 1
+  }
+}

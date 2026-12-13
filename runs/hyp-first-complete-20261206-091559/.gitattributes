@@ -1,0 +1,7 @@
+# Keep captured bytes identical to SHA256SUMS, including Yosys whitespace.
+* -text linguist-generated=true
+*.v -whitespace
+*.ys -whitespace
+*.log -whitespace
+README.md text eol=lf -linguist-generated
+.gitattributes text eol=lf -linguist-generated

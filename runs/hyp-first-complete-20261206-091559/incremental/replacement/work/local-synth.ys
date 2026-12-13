@@ -1,0 +1,5 @@
+read_rtlil "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/incremental/patch.il"
+synth -top __auto_patch -flatten
+check -assert
+write_json local.json
+write_verilog -noattr local.v

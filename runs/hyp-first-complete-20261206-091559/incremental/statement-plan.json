@@ -1,0 +1,50 @@
+{
+  "rule": "changed_pre_proc_assignments_v1",
+  "seeds": [
+    {
+      "wire": "\\n214713",
+      "offset": 0,
+      "old_fingerprint": "0f8aa2f01d3b623f2197fc5b2e8faa7853025939b0d615c738efc4a38bcfbe5f",
+      "new_fingerprint": "5b174d48d35ff319165aa37d62c0981e18720f29fb0ef96299bb89fb6aa8eb06",
+      "definition_kind": "cell",
+      "instance": "top",
+      "selectors": [
+        {
+          "source": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/base.v",
+          "line": 239742,
+          "end_line": 239742,
+          "column": 20,
+          "end_column": 49,
+          "object": null,
+          "instance": "top"
+        }
+      ],
+      "impact_selection": [
+        {
+          "rule": "captured_operator_creation",
+          "roots": [
+            "native:cell_697997@0"
+          ],
+          "unchanged_operand_sources_removed": false,
+          "operand_binding_must_be_verified": true
+        }
+      ]
+    }
+  ],
+  "expansions": [],
+  "timings_seconds": {
+    "old_graph_load_or_build": 0.8205491728149354,
+    "new_graph_build": 26.116040693596005,
+    "statement_difference": 9.55464439978823
+  },
+  "seed_cell_count": 6,
+  "status": "ready",
+  "selected_cell_count": 6,
+  "copied_coarse_cell_count": 11,
+  "anchor_queries": {
+    "on_demand": false,
+    "available_new_bits": 0,
+    "visited_new_bits": 0,
+    "resolved_source_rows": 389
+  }
+}

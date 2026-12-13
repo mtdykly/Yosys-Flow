@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "-m",
+    "yosys_flow",
+    "run",
+    "--flow",
+    "synth",
+    "--source",
+    "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/base.v",
+    "--top",
+    "top",
+    "--yosys",
+    "/opt/oss-cad-suite/bin/yosys",
+    "--native-yosys",
+    "/workspace/Yosys-Flow/build/native/install/bin/yosys",
+    "--index-backend",
+    "sqlite",
+    "--prepare-evidence",
+    "--evidence-out",
+    "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/proofs",
+    "--source-timeout",
+    "600",
+    "--out",
+    "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/base"
+  ],
+  "timeout_seconds": 21600,
+  "cpu": 0,
+  "returncode": 0,
+  "seconds": 7675.007025940809
+}

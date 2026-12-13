@@ -1,0 +1,1 @@
+cec -T 22 residual-cut-expand2-gold.blif residual-cut-expand2-gate.blif

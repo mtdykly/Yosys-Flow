@@ -1,0 +1,200 @@
+{
+  "status": "complete",
+  "pid": 2250777,
+  "stage": "final_artifact_hashes",
+  "updated_utc": "2026-12-06T10:40:34.640163+00:00",
+  "elapsed_seconds": 5074.828959579114,
+  "stage_elapsed_seconds": 25.788535846862942,
+  "completed_stages": [
+    {
+      "stage": "traced",
+      "seconds": 997.9557062718086
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 9.484419198241085
+    },
+    {
+      "stage": "capture_inventory",
+      "seconds": 4.989001464098692
+    },
+    {
+      "stage": "capture_binding",
+      "seconds": 10.083240692969412
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 9.471732195932418
+    },
+    {
+      "stage": "final_netlist_load",
+      "seconds": 1.5599458888173103
+    },
+    {
+      "stage": "native_record_scan",
+      "seconds": 2.9274309310130775
+    },
+    {
+      "stage": "native_replay",
+      "seconds": 197.87003107415512
+    },
+    {
+      "stage": "final_netlist_check",
+      "seconds": 22.11091196909547
+    },
+    {
+      "stage": "abc_artifact_validation",
+      "seconds": 2.9341044388711452
+    },
+    {
+      "stage": "abc_internal_evidence",
+      "seconds": 344.9827896710485
+    },
+    {
+      "stage": "abc_input_binding",
+      "seconds": 0.5186603739857674
+    },
+    {
+      "stage": "abc_region_functions",
+      "seconds": 0.846097107976675
+    },
+    {
+      "stage": "abc_independent_mapping",
+      "seconds": 25.649526582099497
+    },
+    {
+      "stage": "abc_structural_boundaries",
+      "seconds": 7.219607028644532
+    },
+    {
+      "stage": "abc_independent_source_cuts",
+      "seconds": 2.442428317386657
+    },
+    {
+      "stage": "abc_independent_output_groups",
+      "seconds": 3.553074220661074
+    },
+    {
+      "stage": "read_captured_checkpoints",
+      "seconds": 5.950685352087021
+    },
+    {
+      "stage": "checkpoint_exported",
+      "seconds": 39.48776201810688
+    },
+    {
+      "stage": "recorded_solver_lemmas_exported",
+      "seconds": 33.58540533576161
+    },
+    {
+      "stage": "verify_actual_dch_copy",
+      "seconds": 111.98482526512817
+    },
+    {
+      "stage": "verify_selected_mapping_cuts",
+      "seconds": 19.48985462123528
+    },
+    {
+      "stage": "captured_pi_cec",
+      "seconds": 16.04288415890187
+    },
+    {
+      "stage": "selected_mapping_lemmas_exported",
+      "seconds": 0.09141261596232653
+    },
+    {
+      "stage": "replay_local_rewrite_functions",
+      "seconds": 273.7089477418922
+    },
+    {
+      "stage": "fraig_evidence_load",
+      "seconds": 5.03192034503445
+    },
+    {
+      "stage": "fraig_evidence_index",
+      "seconds": 0.5209496808238328
+    },
+    {
+      "stage": "fraig_evidence_validate",
+      "seconds": 1.6841510371305048
+    },
+    {
+      "stage": "fraig_evidence_write",
+      "seconds": 1.8350426000542939
+    },
+    {
+      "stage": "fraig_evidence_complete",
+      "seconds": 24.800696296151727
+    },
+    {
+      "stage": "recover_old_rewrite",
+      "seconds": 105.4377577197738
+    },
+    {
+      "stage": "abc_input_cones",
+      "seconds": 34.83488801307976
+    },
+    {
+      "stage": "abc_output_cones",
+      "seconds": 61.362301032058895
+    },
+    {
+      "stage": "abc_candidates",
+      "seconds": 61.75394837697968
+    },
+    {
+      "stage": "abc_source_propagation",
+      "seconds": 51.943788800854236
+    },
+    {
+      "stage": "instance_view",
+      "seconds": 23.12029070407152
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 9.642466368153691
+    },
+    {
+      "stage": "input_and_tool_binding",
+      "seconds": 0.0005789878778159618
+    },
+    {
+      "stage": "baseline",
+      "seconds": 509.44845056999475
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 11.196152722928673
+    },
+    {
+      "stage": "equivalence",
+      "seconds": 9.93909022724256
+    },
+    {
+      "stage": "artifact_hashes",
+      "seconds": 21.140741182025522
+    },
+    {
+      "stage": "verified_index_build",
+      "seconds": 10.65324429469183
+    },
+    {
+      "stage": "index_source_groups",
+      "seconds": 27.802329547237605
+    },
+    {
+      "stage": "index_electrical_lookup",
+      "seconds": 0.9266774249263108
+    },
+    {
+      "stage": "index_write_rows",
+      "seconds": 1931.0243292381056
+    },
+    {
+      "stage": "final_artifact_hashes",
+      "seconds": 25.788535846862942,
+      "finished": true
+    }
+  ],
+  "details": {}
+}

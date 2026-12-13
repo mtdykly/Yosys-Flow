@@ -1,0 +1,6 @@
+flow_start new-frontend.jsonl 2c60d91f44744ad9952b3bc3173412fe
+read_verilog -sv -defer "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v"
+hierarchy -check -top top 
+flow_hierarchy
+write_rtlil new.frontend.il
+flow_stop

@@ -1,0 +1,28 @@
+{
+  "valid": true,
+  "run_id": "fcccc238701d4696baa14851788f43a1",
+  "schema_version": 2,
+  "coverage": "partial",
+  "endpoint": "synth -top top",
+  "safe_for_incremental_reuse": false,
+  "checks": {
+    "cell_lifecycle_replay": true,
+    "source_references": true,
+    "final_cell_netlist_match": true,
+    "recorded_connections_match": true,
+    "stock_flow_exact_match": true,
+    "abc_boundary_matches_exported_network": true,
+    "abc_internal_evidence_validated": true,
+    "stock_to_traced_equivalence": true,
+    "inputs_unchanged": true
+  },
+  "counts": {
+    "sources": 1341022,
+    "final_cells": 163799,
+    "assignments": 214463,
+    "abc_invocations": 1
+  },
+  "full_transformation_coverage": false,
+  "exact_proc_cell_attribution": false,
+  "stock_equivalence_method": "internal_name_structural_matching_v1"
+}

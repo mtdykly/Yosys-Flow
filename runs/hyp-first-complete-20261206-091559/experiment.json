@@ -1,0 +1,8 @@
+{
+  "case": "epfl_hyp_local",
+  "cpu": 0,
+  "old": "/workspace/Yosys-Flow/build/epfl-large-screen/sources/hyp.v",
+  "new": "/workspace/Yosys-Flow/runs/hyp-incremental-20261109/fixture/new.v",
+  "stream_replay": false,
+  "new_RTL_supplied_to_old_preparation": false
+}

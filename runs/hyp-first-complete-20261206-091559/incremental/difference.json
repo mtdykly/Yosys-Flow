@@ -1,0 +1,85 @@
+{
+  "rule": "instance_path_and_structured_pre_proc_rtlil_v2",
+  "scope": "smallest_changed_module_instances_not_minimal_statement_slices",
+  "changes": [
+    {
+      "instance": "top",
+      "old_module": "top",
+      "new_module": "top",
+      "old_src": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/base.v:1.1-239749.10",
+      "new_src": "/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:1.1-239749.10",
+      "old_fingerprint": "698ce43b20eb37f626acc9432688dd00321667d7ab979470d5e37bf428e8b29b",
+      "new_fingerprint": "66aeea8b1ce7d4232f9e908fae3654d63b13fe3e0aa3cfd560834186953a51d1",
+      "ir_changes": [
+        {
+          "operation": "replace",
+          "old": [
+            [
+              "cell",
+              "$and",
+              "@generated_967350"
+            ]
+          ],
+          "new": [
+            [
+              "cell",
+              "$or",
+              "@generated_967350"
+            ]
+          ]
+        }
+      ],
+      "diff_statistics": {
+        "method": "structured_bounded_rtlil_v2",
+        "old_rows": 4941389,
+        "new_rows": 4941389,
+        "old_objects": 1396292,
+        "new_objects": 1396292,
+        "positional_edit_limit": 256,
+        "timings_seconds": {
+          "positional_scan_seconds": 0.5179536999203265
+        },
+        "functional_equivalence_claimed": false,
+        "matching_path": "exact_identity",
+        "aligned_generated_identifiers": 0,
+        "alignment_conflicts": 0,
+        "alignment_passes": 0,
+        "exact_gap_work_cells": 0,
+        "exact_gap_work_limit": 262144,
+        "conservative_gap_fallbacks": 0,
+        "name_alignment_scope": "module_wide_identity"
+      }
+    }
+  ],
+  "unchanged_local_bodies": [],
+  "diff_statistics": [
+    {
+      "instance": "top",
+      "method": "structured_bounded_rtlil_v2",
+      "old_rows": 4941389,
+      "new_rows": 4941389,
+      "old_objects": 1396292,
+      "new_objects": 1396292,
+      "positional_edit_limit": 256,
+      "timings_seconds": {
+        "positional_scan_seconds": 0.5179536999203265
+      },
+      "functional_equivalence_claimed": false,
+      "matching_path": "exact_identity",
+      "aligned_generated_identifiers": 0,
+      "alignment_conflicts": 0,
+      "alignment_passes": 0,
+      "exact_gap_work_cells": 0,
+      "exact_gap_work_limit": 262144,
+      "conservative_gap_fallbacks": 0,
+      "name_alignment_scope": "module_wide_identity"
+    }
+  ],
+  "timings_seconds": {
+    "hierarchy_and_ports_seconds": 5.867725509684533,
+    "canonicalization_seconds": 37.7515664389357,
+    "object_difference_seconds": 0.5179746118374169,
+    "report_fingerprints_seconds": 4.02065252000466,
+    "total_seconds": 48.874796519987285
+  }
+}

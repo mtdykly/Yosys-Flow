@@ -1,0 +1,2870 @@
+{
+  "selection_strategy": "statement_dependency_slice",
+  "scopes": [
+    "top"
+  ],
+  "additional_input_bits": [],
+  "endpoint_evidence": [
+    {
+      "instance": "top",
+      "wire": "a[0]",
+      "offset": 0,
+      "final_bit": 2,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[1]",
+      "offset": 0,
+      "final_bit": 3,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[2]",
+      "offset": 0,
+      "final_bit": 4,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[3]",
+      "offset": 0,
+      "final_bit": 5,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[4]",
+      "offset": 0,
+      "final_bit": 6,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[5]",
+      "offset": 0,
+      "final_bit": 7,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[6]",
+      "offset": 0,
+      "final_bit": 8,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[7]",
+      "offset": 0,
+      "final_bit": 9,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[8]",
+      "offset": 0,
+      "final_bit": 10,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[9]",
+      "offset": 0,
+      "final_bit": 11,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[10]",
+      "offset": 0,
+      "final_bit": 12,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[11]",
+      "offset": 0,
+      "final_bit": 13,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[12]",
+      "offset": 0,
+      "final_bit": 14,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[13]",
+      "offset": 0,
+      "final_bit": 15,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[14]",
+      "offset": 0,
+      "final_bit": 16,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[15]",
+      "offset": 0,
+      "final_bit": 17,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[16]",
+      "offset": 0,
+      "final_bit": 18,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[17]",
+      "offset": 0,
+      "final_bit": 19,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[18]",
+      "offset": 0,
+      "final_bit": 20,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[19]",
+      "offset": 0,
+      "final_bit": 21,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[20]",
+      "offset": 0,
+      "final_bit": 22,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[21]",
+      "offset": 0,
+      "final_bit": 23,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[22]",
+      "offset": 0,
+      "final_bit": 24,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[23]",
+      "offset": 0,
+      "final_bit": 25,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[24]",
+      "offset": 0,
+      "final_bit": 26,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[25]",
+      "offset": 0,
+      "final_bit": 27,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[26]",
+      "offset": 0,
+      "final_bit": 28,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[27]",
+      "offset": 0,
+      "final_bit": 29,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[28]",
+      "offset": 0,
+      "final_bit": 30,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[29]",
+      "offset": 0,
+      "final_bit": 31,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[30]",
+      "offset": 0,
+      "final_bit": 32,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[31]",
+      "offset": 0,
+      "final_bit": 33,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[32]",
+      "offset": 0,
+      "final_bit": 34,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[33]",
+      "offset": 0,
+      "final_bit": 35,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[34]",
+      "offset": 0,
+      "final_bit": 36,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[35]",
+      "offset": 0,
+      "final_bit": 37,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[36]",
+      "offset": 0,
+      "final_bit": 38,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[37]",
+      "offset": 0,
+      "final_bit": 39,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[38]",
+      "offset": 0,
+      "final_bit": 40,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[39]",
+      "offset": 0,
+      "final_bit": 41,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[40]",
+      "offset": 0,
+      "final_bit": 42,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[41]",
+      "offset": 0,
+      "final_bit": 43,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[42]",
+      "offset": 0,
+      "final_bit": 44,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[43]",
+      "offset": 0,
+      "final_bit": 45,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[44]",
+      "offset": 0,
+      "final_bit": 46,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[45]",
+      "offset": 0,
+      "final_bit": 47,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[46]",
+      "offset": 0,
+      "final_bit": 48,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[47]",
+      "offset": 0,
+      "final_bit": 49,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[48]",
+      "offset": 0,
+      "final_bit": 50,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[49]",
+      "offset": 0,
+      "final_bit": 51,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[50]",
+      "offset": 0,
+      "final_bit": 52,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[51]",
+      "offset": 0,
+      "final_bit": 53,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[52]",
+      "offset": 0,
+      "final_bit": 54,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[53]",
+      "offset": 0,
+      "final_bit": 55,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[54]",
+      "offset": 0,
+      "final_bit": 56,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[55]",
+      "offset": 0,
+      "final_bit": 57,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[56]",
+      "offset": 0,
+      "final_bit": 58,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[57]",
+      "offset": 0,
+      "final_bit": 59,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[58]",
+      "offset": 0,
+      "final_bit": 60,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[59]",
+      "offset": 0,
+      "final_bit": 61,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[60]",
+      "offset": 0,
+      "final_bit": 62,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[61]",
+      "offset": 0,
+      "final_bit": 63,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[62]",
+      "offset": 0,
+      "final_bit": 64,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[63]",
+      "offset": 0,
+      "final_bit": 65,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[64]",
+      "offset": 0,
+      "final_bit": 66,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[65]",
+      "offset": 0,
+      "final_bit": 67,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[66]",
+      "offset": 0,
+      "final_bit": 68,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[67]",
+      "offset": 0,
+      "final_bit": 69,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[68]",
+      "offset": 0,
+      "final_bit": 70,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[69]",
+      "offset": 0,
+      "final_bit": 71,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[70]",
+      "offset": 0,
+      "final_bit": 72,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[71]",
+      "offset": 0,
+      "final_bit": 73,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[72]",
+      "offset": 0,
+      "final_bit": 74,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[73]",
+      "offset": 0,
+      "final_bit": 75,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[74]",
+      "offset": 0,
+      "final_bit": 76,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[75]",
+      "offset": 0,
+      "final_bit": 77,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[76]",
+      "offset": 0,
+      "final_bit": 78,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[77]",
+      "offset": 0,
+      "final_bit": 79,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[78]",
+      "offset": 0,
+      "final_bit": 80,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[79]",
+      "offset": 0,
+      "final_bit": 81,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[80]",
+      "offset": 0,
+      "final_bit": 82,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[81]",
+      "offset": 0,
+      "final_bit": 83,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[82]",
+      "offset": 0,
+      "final_bit": 84,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[83]",
+      "offset": 0,
+      "final_bit": 85,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[84]",
+      "offset": 0,
+      "final_bit": 86,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[85]",
+      "offset": 0,
+      "final_bit": 87,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[86]",
+      "offset": 0,
+      "final_bit": 88,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[87]",
+      "offset": 0,
+      "final_bit": 89,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[88]",
+      "offset": 0,
+      "final_bit": 90,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[89]",
+      "offset": 0,
+      "final_bit": 91,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[90]",
+      "offset": 0,
+      "final_bit": 92,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[91]",
+      "offset": 0,
+      "final_bit": 93,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[92]",
+      "offset": 0,
+      "final_bit": 94,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[93]",
+      "offset": 0,
+      "final_bit": 95,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[94]",
+      "offset": 0,
+      "final_bit": 96,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[95]",
+      "offset": 0,
+      "final_bit": 97,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[96]",
+      "offset": 0,
+      "final_bit": 98,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[97]",
+      "offset": 0,
+      "final_bit": 99,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[98]",
+      "offset": 0,
+      "final_bit": 100,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[99]",
+      "offset": 0,
+      "final_bit": 101,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[100]",
+      "offset": 0,
+      "final_bit": 102,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[101]",
+      "offset": 0,
+      "final_bit": 103,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[102]",
+      "offset": 0,
+      "final_bit": 104,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[103]",
+      "offset": 0,
+      "final_bit": 105,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[104]",
+      "offset": 0,
+      "final_bit": 106,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[105]",
+      "offset": 0,
+      "final_bit": 107,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[106]",
+      "offset": 0,
+      "final_bit": 108,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[107]",
+      "offset": 0,
+      "final_bit": 109,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[108]",
+      "offset": 0,
+      "final_bit": 110,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[109]",
+      "offset": 0,
+      "final_bit": 111,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[110]",
+      "offset": 0,
+      "final_bit": 112,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[111]",
+      "offset": 0,
+      "final_bit": 113,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[112]",
+      "offset": 0,
+      "final_bit": 114,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[113]",
+      "offset": 0,
+      "final_bit": 115,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[114]",
+      "offset": 0,
+      "final_bit": 116,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[115]",
+      "offset": 0,
+      "final_bit": 117,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[116]",
+      "offset": 0,
+      "final_bit": 118,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[117]",
+      "offset": 0,
+      "final_bit": 119,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[118]",
+      "offset": 0,
+      "final_bit": 120,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[119]",
+      "offset": 0,
+      "final_bit": 121,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[120]",
+      "offset": 0,
+      "final_bit": 122,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[121]",
+      "offset": 0,
+      "final_bit": 123,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[122]",
+      "offset": 0,
+      "final_bit": 124,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[123]",
+      "offset": 0,
+      "final_bit": 125,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[124]",
+      "offset": 0,
+      "final_bit": 126,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[125]",
+      "offset": 0,
+      "final_bit": 127,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[126]",
+      "offset": 0,
+      "final_bit": 128,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "a[127]",
+      "offset": 0,
+      "final_bit": 129,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[0]",
+      "offset": 0,
+      "final_bit": 130,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[1]",
+      "offset": 0,
+      "final_bit": 131,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[2]",
+      "offset": 0,
+      "final_bit": 132,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[3]",
+      "offset": 0,
+      "final_bit": 133,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[4]",
+      "offset": 0,
+      "final_bit": 134,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[5]",
+      "offset": 0,
+      "final_bit": 135,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[6]",
+      "offset": 0,
+      "final_bit": 136,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[7]",
+      "offset": 0,
+      "final_bit": 137,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[8]",
+      "offset": 0,
+      "final_bit": 138,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[9]",
+      "offset": 0,
+      "final_bit": 139,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[10]",
+      "offset": 0,
+      "final_bit": 140,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[11]",
+      "offset": 0,
+      "final_bit": 141,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[12]",
+      "offset": 0,
+      "final_bit": 142,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[13]",
+      "offset": 0,
+      "final_bit": 143,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[14]",
+      "offset": 0,
+      "final_bit": 144,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[15]",
+      "offset": 0,
+      "final_bit": 145,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[16]",
+      "offset": 0,
+      "final_bit": 146,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[17]",
+      "offset": 0,
+      "final_bit": 147,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[18]",
+      "offset": 0,
+      "final_bit": 148,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[19]",
+      "offset": 0,
+      "final_bit": 149,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[20]",
+      "offset": 0,
+      "final_bit": 150,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[21]",
+      "offset": 0,
+      "final_bit": 151,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[22]",
+      "offset": 0,
+      "final_bit": 152,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[23]",
+      "offset": 0,
+      "final_bit": 153,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[24]",
+      "offset": 0,
+      "final_bit": 154,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[25]",
+      "offset": 0,
+      "final_bit": 155,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[26]",
+      "offset": 0,
+      "final_bit": 156,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[27]",
+      "offset": 0,
+      "final_bit": 157,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[28]",
+      "offset": 0,
+      "final_bit": 158,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[29]",
+      "offset": 0,
+      "final_bit": 159,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[30]",
+      "offset": 0,
+      "final_bit": 160,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[31]",
+      "offset": 0,
+      "final_bit": 161,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[32]",
+      "offset": 0,
+      "final_bit": 162,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[33]",
+      "offset": 0,
+      "final_bit": 163,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[34]",
+      "offset": 0,
+      "final_bit": 164,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[35]",
+      "offset": 0,
+      "final_bit": 165,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[36]",
+      "offset": 0,
+      "final_bit": 166,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[37]",
+      "offset": 0,
+      "final_bit": 167,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[38]",
+      "offset": 0,
+      "final_bit": 168,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[39]",
+      "offset": 0,
+      "final_bit": 169,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[40]",
+      "offset": 0,
+      "final_bit": 170,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[41]",
+      "offset": 0,
+      "final_bit": 171,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[42]",
+      "offset": 0,
+      "final_bit": 172,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[43]",
+      "offset": 0,
+      "final_bit": 173,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[44]",
+      "offset": 0,
+      "final_bit": 174,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[45]",
+      "offset": 0,
+      "final_bit": 175,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[46]",
+      "offset": 0,
+      "final_bit": 176,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[47]",
+      "offset": 0,
+      "final_bit": 177,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[48]",
+      "offset": 0,
+      "final_bit": 178,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[49]",
+      "offset": 0,
+      "final_bit": 179,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[50]",
+      "offset": 0,
+      "final_bit": 180,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[51]",
+      "offset": 0,
+      "final_bit": 181,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[52]",
+      "offset": 0,
+      "final_bit": 182,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[53]",
+      "offset": 0,
+      "final_bit": 183,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[54]",
+      "offset": 0,
+      "final_bit": 184,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[55]",
+      "offset": 0,
+      "final_bit": 185,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[56]",
+      "offset": 0,
+      "final_bit": 186,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[57]",
+      "offset": 0,
+      "final_bit": 187,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[58]",
+      "offset": 0,
+      "final_bit": 188,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[59]",
+      "offset": 0,
+      "final_bit": 189,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[60]",
+      "offset": 0,
+      "final_bit": 190,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[61]",
+      "offset": 0,
+      "final_bit": 191,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[62]",
+      "offset": 0,
+      "final_bit": 192,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[63]",
+      "offset": 0,
+      "final_bit": 193,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[64]",
+      "offset": 0,
+      "final_bit": 194,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[65]",
+      "offset": 0,
+      "final_bit": 195,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[66]",
+      "offset": 0,
+      "final_bit": 196,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[67]",
+      "offset": 0,
+      "final_bit": 197,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[68]",
+      "offset": 0,
+      "final_bit": 198,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[69]",
+      "offset": 0,
+      "final_bit": 199,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[70]",
+      "offset": 0,
+      "final_bit": 200,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[71]",
+      "offset": 0,
+      "final_bit": 201,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[72]",
+      "offset": 0,
+      "final_bit": 202,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[73]",
+      "offset": 0,
+      "final_bit": 203,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[74]",
+      "offset": 0,
+      "final_bit": 204,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[75]",
+      "offset": 0,
+      "final_bit": 205,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[76]",
+      "offset": 0,
+      "final_bit": 206,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[77]",
+      "offset": 0,
+      "final_bit": 207,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[78]",
+      "offset": 0,
+      "final_bit": 208,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[79]",
+      "offset": 0,
+      "final_bit": 209,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[80]",
+      "offset": 0,
+      "final_bit": 210,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[81]",
+      "offset": 0,
+      "final_bit": 211,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[82]",
+      "offset": 0,
+      "final_bit": 212,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[83]",
+      "offset": 0,
+      "final_bit": 213,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[84]",
+      "offset": 0,
+      "final_bit": 214,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[85]",
+      "offset": 0,
+      "final_bit": 215,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[86]",
+      "offset": 0,
+      "final_bit": 216,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[87]",
+      "offset": 0,
+      "final_bit": 217,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[88]",
+      "offset": 0,
+      "final_bit": 218,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[89]",
+      "offset": 0,
+      "final_bit": 219,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[90]",
+      "offset": 0,
+      "final_bit": 220,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[91]",
+      "offset": 0,
+      "final_bit": 221,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[92]",
+      "offset": 0,
+      "final_bit": 222,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[93]",
+      "offset": 0,
+      "final_bit": 223,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[94]",
+      "offset": 0,
+      "final_bit": 224,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[95]",
+      "offset": 0,
+      "final_bit": 225,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[96]",
+      "offset": 0,
+      "final_bit": 226,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[97]",
+      "offset": 0,
+      "final_bit": 227,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[98]",
+      "offset": 0,
+      "final_bit": 228,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[99]",
+      "offset": 0,
+      "final_bit": 229,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[100]",
+      "offset": 0,
+      "final_bit": 230,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[101]",
+      "offset": 0,
+      "final_bit": 231,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[102]",
+      "offset": 0,
+      "final_bit": 232,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[103]",
+      "offset": 0,
+      "final_bit": 233,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[104]",
+      "offset": 0,
+      "final_bit": 234,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[105]",
+      "offset": 0,
+      "final_bit": 235,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[106]",
+      "offset": 0,
+      "final_bit": 236,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[107]",
+      "offset": 0,
+      "final_bit": 237,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[108]",
+      "offset": 0,
+      "final_bit": 238,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[109]",
+      "offset": 0,
+      "final_bit": 239,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[110]",
+      "offset": 0,
+      "final_bit": 240,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[111]",
+      "offset": 0,
+      "final_bit": 241,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[112]",
+      "offset": 0,
+      "final_bit": 242,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[113]",
+      "offset": 0,
+      "final_bit": 243,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[114]",
+      "offset": 0,
+      "final_bit": 244,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[115]",
+      "offset": 0,
+      "final_bit": 245,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[116]",
+      "offset": 0,
+      "final_bit": 246,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[117]",
+      "offset": 0,
+      "final_bit": 247,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[118]",
+      "offset": 0,
+      "final_bit": 248,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[119]",
+      "offset": 0,
+      "final_bit": 249,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[120]",
+      "offset": 0,
+      "final_bit": 250,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[121]",
+      "offset": 0,
+      "final_bit": 251,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[122]",
+      "offset": 0,
+      "final_bit": 252,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[123]",
+      "offset": 0,
+      "final_bit": 253,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[124]",
+      "offset": 0,
+      "final_bit": 254,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[125]",
+      "offset": 0,
+      "final_bit": 255,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[126]",
+      "offset": 0,
+      "final_bit": 256,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "b[127]",
+      "offset": 0,
+      "final_bit": 257,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[0]",
+      "offset": 0,
+      "final_bit": 258,
+      "inverted": false,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[1]",
+      "offset": 0,
+      "final_bit": 259,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[2]",
+      "offset": 0,
+      "final_bit": 260,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[3]",
+      "offset": 0,
+      "final_bit": 261,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[4]",
+      "offset": 0,
+      "final_bit": 262,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[5]",
+      "offset": 0,
+      "final_bit": 263,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[6]",
+      "offset": 0,
+      "final_bit": 264,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[7]",
+      "offset": 0,
+      "final_bit": 265,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[8]",
+      "offset": 0,
+      "final_bit": 266,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[9]",
+      "offset": 0,
+      "final_bit": 267,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[10]",
+      "offset": 0,
+      "final_bit": 268,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[11]",
+      "offset": 0,
+      "final_bit": 269,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[12]",
+      "offset": 0,
+      "final_bit": 270,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[13]",
+      "offset": 0,
+      "final_bit": 271,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[14]",
+      "offset": 0,
+      "final_bit": 272,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[15]",
+      "offset": 0,
+      "final_bit": 273,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[16]",
+      "offset": 0,
+      "final_bit": 274,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[17]",
+      "offset": 0,
+      "final_bit": 275,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[18]",
+      "offset": 0,
+      "final_bit": 276,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[19]",
+      "offset": 0,
+      "final_bit": 277,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[20]",
+      "offset": 0,
+      "final_bit": 278,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[21]",
+      "offset": 0,
+      "final_bit": 279,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[22]",
+      "offset": 0,
+      "final_bit": 280,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[23]",
+      "offset": 0,
+      "final_bit": 281,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[24]",
+      "offset": 0,
+      "final_bit": 282,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[25]",
+      "offset": 0,
+      "final_bit": 283,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[26]",
+      "offset": 0,
+      "final_bit": 284,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[27]",
+      "offset": 0,
+      "final_bit": 285,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[28]",
+      "offset": 0,
+      "final_bit": 286,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[29]",
+      "offset": 0,
+      "final_bit": 287,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[30]",
+      "offset": 0,
+      "final_bit": 288,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[31]",
+      "offset": 0,
+      "final_bit": 289,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[32]",
+      "offset": 0,
+      "final_bit": 290,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[33]",
+      "offset": 0,
+      "final_bit": 291,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[34]",
+      "offset": 0,
+      "final_bit": 292,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[35]",
+      "offset": 0,
+      "final_bit": 293,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[36]",
+      "offset": 0,
+      "final_bit": 294,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[37]",
+      "offset": 0,
+      "final_bit": 295,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[38]",
+      "offset": 0,
+      "final_bit": 296,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[39]",
+      "offset": 0,
+      "final_bit": 297,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[40]",
+      "offset": 0,
+      "final_bit": 298,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[41]",
+      "offset": 0,
+      "final_bit": 299,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[42]",
+      "offset": 0,
+      "final_bit": 300,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[43]",
+      "offset": 0,
+      "final_bit": 301,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[44]",
+      "offset": 0,
+      "final_bit": 302,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[45]",
+      "offset": 0,
+      "final_bit": 303,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[46]",
+      "offset": 0,
+      "final_bit": 304,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[47]",
+      "offset": 0,
+      "final_bit": 305,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[48]",
+      "offset": 0,
+      "final_bit": 306,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[49]",
+      "offset": 0,
+      "final_bit": 307,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[50]",
+      "offset": 0,
+      "final_bit": 308,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[51]",
+      "offset": 0,
+      "final_bit": 309,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[52]",
+      "offset": 0,
+      "final_bit": 310,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[53]",
+      "offset": 0,
+      "final_bit": 311,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[54]",
+      "offset": 0,
+      "final_bit": 312,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[55]",
+      "offset": 0,
+      "final_bit": 313,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[56]",
+      "offset": 0,
+      "final_bit": 314,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[57]",
+      "offset": 0,
+      "final_bit": 315,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[58]",
+      "offset": 0,
+      "final_bit": 316,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[59]",
+      "offset": 0,
+      "final_bit": 317,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[60]",
+      "offset": 0,
+      "final_bit": 318,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[61]",
+      "offset": 0,
+      "final_bit": 319,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[62]",
+      "offset": 0,
+      "final_bit": 320,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[63]",
+      "offset": 0,
+      "final_bit": 321,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[64]",
+      "offset": 0,
+      "final_bit": 322,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[65]",
+      "offset": 0,
+      "final_bit": 323,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[66]",
+      "offset": 0,
+      "final_bit": 324,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[67]",
+      "offset": 0,
+      "final_bit": 325,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[68]",
+      "offset": 0,
+      "final_bit": 326,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[69]",
+      "offset": 0,
+      "final_bit": 327,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[70]",
+      "offset": 0,
+      "final_bit": 328,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[71]",
+      "offset": 0,
+      "final_bit": 329,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[72]",
+      "offset": 0,
+      "final_bit": 330,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[73]",
+      "offset": 0,
+      "final_bit": 331,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[74]",
+      "offset": 0,
+      "final_bit": 332,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[75]",
+      "offset": 0,
+      "final_bit": 333,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[76]",
+      "offset": 0,
+      "final_bit": 334,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[77]",
+      "offset": 0,
+      "final_bit": 335,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[78]",
+      "offset": 0,
+      "final_bit": 336,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[79]",
+      "offset": 0,
+      "final_bit": 337,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[80]",
+      "offset": 0,
+      "final_bit": 338,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[81]",
+      "offset": 0,
+      "final_bit": 339,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[82]",
+      "offset": 0,
+      "final_bit": 340,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[83]",
+      "offset": 0,
+      "final_bit": 341,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[84]",
+      "offset": 0,
+      "final_bit": 342,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[85]",
+      "offset": 0,
+      "final_bit": 343,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[86]",
+      "offset": 0,
+      "final_bit": 344,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[87]",
+      "offset": 0,
+      "final_bit": 345,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[88]",
+      "offset": 0,
+      "final_bit": 346,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[89]",
+      "offset": 0,
+      "final_bit": 347,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[90]",
+      "offset": 0,
+      "final_bit": 348,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[91]",
+      "offset": 0,
+      "final_bit": 349,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[92]",
+      "offset": 0,
+      "final_bit": 350,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[93]",
+      "offset": 0,
+      "final_bit": 351,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[94]",
+      "offset": 0,
+      "final_bit": 352,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[95]",
+      "offset": 0,
+      "final_bit": 353,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[96]",
+      "offset": 0,
+      "final_bit": 354,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[97]",
+      "offset": 0,
+      "final_bit": 355,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[98]",
+      "offset": 0,
+      "final_bit": 356,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[99]",
+      "offset": 0,
+      "final_bit": 357,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[100]",
+      "offset": 0,
+      "final_bit": 358,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[101]",
+      "offset": 0,
+      "final_bit": 359,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[102]",
+      "offset": 0,
+      "final_bit": 360,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[103]",
+      "offset": 0,
+      "final_bit": 361,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[104]",
+      "offset": 0,
+      "final_bit": 362,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[105]",
+      "offset": 0,
+      "final_bit": 363,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[106]",
+      "offset": 0,
+      "final_bit": 364,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[107]",
+      "offset": 0,
+      "final_bit": 365,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[108]",
+      "offset": 0,
+      "final_bit": 366,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[109]",
+      "offset": 0,
+      "final_bit": 367,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[110]",
+      "offset": 0,
+      "final_bit": 368,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[111]",
+      "offset": 0,
+      "final_bit": 369,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[112]",
+      "offset": 0,
+      "final_bit": 370,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[113]",
+      "offset": 0,
+      "final_bit": 371,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[114]",
+      "offset": 0,
+      "final_bit": 372,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[115]",
+      "offset": 0,
+      "final_bit": 373,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[116]",
+      "offset": 0,
+      "final_bit": 374,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[117]",
+      "offset": 0,
+      "final_bit": 375,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[118]",
+      "offset": 0,
+      "final_bit": 376,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[119]",
+      "offset": 0,
+      "final_bit": 377,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[120]",
+      "offset": 0,
+      "final_bit": 378,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[121]",
+      "offset": 0,
+      "final_bit": 379,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[122]",
+      "offset": 0,
+      "final_bit": 380,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[123]",
+      "offset": 0,
+      "final_bit": 381,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[124]",
+      "offset": 0,
+      "final_bit": 382,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[125]",
+      "offset": 0,
+      "final_bit": 383,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[126]",
+      "offset": 0,
+      "final_bit": 384,
+      "rule": "recorded_top_wire"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[127]",
+      "offset": 0,
+      "final_bit": 12553,
+      "inverted": true,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "hypotenuse[127]",
+      "offset": 0,
+      "final_bit": 385,
+      "inverted": false,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "n214702",
+      "offset": 0,
+      "final_bit": 70161,
+      "inverted": false,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "n214707",
+      "offset": 0,
+      "final_bit": 70164,
+      "inverted": true,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "n214711",
+      "offset": 0,
+      "final_bit": 70169,
+      "inverted": true,
+      "rule": "authenticated_independent_functional_partition"
+    },
+    {
+      "instance": "top",
+      "wire": "n214717",
+      "offset": 0,
+      "final_bit": 70173,
+      "inverted": true,
+      "rule": "authenticated_independent_functional_partition"
+    }
+  ],
+  "semantic_anchor_bindings": [
+    {
+      "instance": "top",
+      "wire": "\\hypotenuse[0]",
+      "offset": 0,
+      "old_bit": 258,
+      "new_bit": 258,
+      "old_inverted": false,
+      "old_function_fingerprint": "1879e704c8cff5256c95e46dceaa7adca062a70ee24d175639dfe5fa20c50d06",
+      "new_function_fingerprint": "a817985f27a3f8c1bc2fe956bb74cd5dfe0480f09ecee8982df205258278db7c",
+      "unchanged_full_definition": false
+    },
+    {
+      "instance": "top",
+      "wire": "\\hypotenuse[127]",
+      "offset": 0,
+      "old_bit": 385,
+      "new_bit": 385,
+      "old_inverted": false,
+      "old_function_fingerprint": "18edea3c90b44785d7cd4f14a59934d8bcdb6c9dc632ff332c428e21b3667c5f",
+      "new_function_fingerprint": "18edea3c90b44785d7cd4f14a59934d8bcdb6c9dc632ff332c428e21b3667c5f",
+      "unchanged_full_definition": true
+    },
+    {
+      "instance": "top",
+      "wire": "\\hypotenuse[127]",
+      "offset": 0,
+      "old_bit": 12553,
+      "new_bit": 385,
+      "old_inverted": true,
+      "old_function_fingerprint": "18edea3c90b44785d7cd4f14a59934d8bcdb6c9dc632ff332c428e21b3667c5f",
+      "new_function_fingerprint": "18edea3c90b44785d7cd4f14a59934d8bcdb6c9dc632ff332c428e21b3667c5f",
+      "unchanged_full_definition": true
+    },
+    {
+      "instance": "top",
+      "wire": "\\n214702",
+      "offset": 0,
+      "old_bit": 70161,
+      "new_bit": 317328,
+      "old_inverted": false,
+      "old_function_fingerprint": "52b534f2d711029e1beada296ad2ec2cc98e2610c9b558cc2f8f96279b55c9e2",
+      "new_function_fingerprint": "52b534f2d711029e1beada296ad2ec2cc98e2610c9b558cc2f8f96279b55c9e2",
+      "unchanged_full_definition": true
+    },
+    {
+      "instance": "top",
+      "wire": "\\n214711",
+      "offset": 0,
+      "old_bit": 70169,
+      "new_bit": 317346,
+      "old_inverted": true,
+      "old_function_fingerprint": "cfa3f8297e67dadc5cd911f6694fa6c8b717714334bf076860e965b483195490",
+      "new_function_fingerprint": "cfa3f8297e67dadc5cd911f6694fa6c8b717714334bf076860e965b483195490",
+      "unchanged_full_definition": true
+    },
+    {
+      "instance": "top",
+      "wire": "\\n214707",
+      "offset": 0,
+      "old_bit": 70164,
+      "new_bit": 317338,
+      "old_inverted": true,
+      "old_function_fingerprint": "015a3e9e50943a74c9044a535f19ffcf7e14db988ee26222f0445a5ae0009e43",
+      "new_function_fingerprint": "015a3e9e50943a74c9044a535f19ffcf7e14db988ee26222f0445a5ae0009e43",
+      "unchanged_full_definition": true
+    },
+    {
+      "instance": "top",
+      "wire": "\\n214717",
+      "offset": 0,
+      "old_bit": 70173,
+      "new_bit": 317356,
+      "old_inverted": true,
+      "old_function_fingerprint": "d1a60f5c4c51dd0dd05b0d3511bd185453425bf648f483feabe2ec24c09ebd28",
+      "new_function_fingerprint": "d1a60f5c4c51dd0dd05b0d3511bd185453425bf648f483feabe2ec24c09ebd28",
+      "unchanged_full_definition": true
+    }
+  ],
+  "reused_input_cut_count": 5,
+  "recorded_constant_inputs": [],
+  "local_coarse_cells": [
+    {
+      "instance": "top",
+      "name": "$and$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239737$483657"
+    },
+    {
+      "instance": "top",
+      "name": "$and$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239741$483666"
+    },
+    {
+      "instance": "top",
+      "name": "$and$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239747$483680"
+    },
+    {
+      "instance": "top",
+      "name": "$not$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239741$483665"
+    },
+    {
+      "instance": "top",
+      "name": "$not$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239742$483667"
+    },
+    {
+      "instance": "top",
+      "name": "$not$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239742$483668"
+    },
+    {
+      "instance": "top",
+      "name": "$not$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239747$483678"
+    },
+    {
+      "instance": "top",
+      "name": "$not$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239747$483679"
+    },
+    {
+      "instance": "top",
+      "name": "$not$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239748$483681"
+    },
+    {
+      "instance": "top",
+      "name": "$or$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239742$483669"
+    },
+    {
+      "instance": "top",
+      "name": "$or$/workspace/Yosys-Flow/runs/hyp-first-complete-20261206-091559/inputs/new.v:239748$483682"
+    }
+  ],
+  "local_coarse_cell_count": 11,
+  "whole_changed_modules_coarse_cell_count": 483682,
+  "process_semantics": "Yosys proc output cone; conditions, priority and data dependencies retained",
+  "minimal_region_claimed": false
+}

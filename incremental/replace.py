@@ -3,6 +3,7 @@
 No automatic RTL diff or dependency discovery: callers supply a local RTL spec,
 all port bindings and the complete new RTL as an independent validation oracle.
 """
+from concurrent.futures import ThreadPoolExecutor, wait
 from copy import deepcopy
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -214,7 +215,27 @@ def splice(module, contract, patch, bindings, *, conditional_edit=None):
         'shared_consumer_policy':'all_consumers_follow_the_bound_output; consumer splitting is unsupported'}
 
 
-def run_yosys(binary, out, name, script):
+def _stream_yosys(command, out, log, consume):
+    """Drain verbose tool output while the caller enforces the usual wall timeout."""
+    with ThreadPoolExecutor(max_workers=1) as reader, log.open('wb') as sink:
+        with subprocess.Popen(command, cwd=out, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as child:
+            task = reader.submit(consume, child.stdout, sink)
+            try:
+                status = child.wait(timeout=_YOSYS_TIMEOUT.get())
+            except BaseException:
+                child.kill()
+                child.wait()
+                raise
+            finally:
+                # Drain diagnostics before Popen closes stdout. An incomplete
+                # AST on timeout or parse failure must not mask the tool error.
+                wait([task])
+            if status == 0:
+                task.result()
+    return status
+
+
+def run_yosys(binary, out, name, script, *, extra_args=(), stream_log=None):
     # Resolve against the caller's working directory before subprocess changes
     # cwd. which() can return a relative path, including relative PATH entries.
     executable = shutil.which(str(binary))
@@ -222,8 +243,14 @@ def run_yosys(binary, out, name, script):
     binary = str(Path(executable).absolute())
     (out/(name+'.ys')).write_text(script+'\n')
     start = time.perf_counter()
+    command = [binary, '-Q', '-T', *extra_args, '-s', name+'.ys']
+    if stream_log is not None:
+        log = out/(name+'.log')
+        status = _stream_yosys(command, out, log, stream_log)
+        require(status == 0, f'{name} failed; see {log}')
+        return time.perf_counter()-start
     try:
-        result = subprocess.run([binary,'-Q','-T','-s',name+'.ys'],cwd=out,capture_output=True,text=True,
+        result = subprocess.run(command,cwd=out,capture_output=True,text=True,
                                 timeout=_YOSYS_TIMEOUT.get())
     except subprocess.TimeoutExpired as exc:
         def decoded(value):

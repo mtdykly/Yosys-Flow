@@ -128,7 +128,6 @@ PYTHONPATH="$PWD/provenance:$PWD" PATH="/opt/oss-cad-suite/bin:$PATH" \
     --proof-evidence "$proof_out" \
     --new-source "$PWD/build/epfl-div/new.v" \
     --yosys /opt/oss-cad-suite/bin/yosys \
-    --native-yosys "$PWD/build/native/install/bin/yosys" \
     --selection-mode fine --no-equivalence-precheck \
     --yosys-timeout 3600 --whole-equivalence-timeout 1200 \
     --region-proof-budget 60 --region-node-limit 4096 \
@@ -326,7 +325,6 @@ PYTHONPATH=provenance:. PATH=/opt/oss-cad-suite/bin:$PATH \
   --proof-evidence "$PWD/$edit_run/proofs" \
   --new-source "$PWD/build/epfl-div/new.v" \
   --yosys /opt/oss-cad-suite/bin/yosys \
-  --native-yosys "$PWD/build/native/install/bin/yosys" \
   --selection-mode fine --no-equivalence-precheck \
   --yosys-timeout 3600 --whole-equivalence-timeout 1200 \
   --region-proof-budget 60 --region-node-limit 4096 \

@@ -28,6 +28,12 @@ def parser():
     evidence.add_argument('--no-boundary-scan',action='store_true',help='跳过通用相邻检查点局部函数扫描（默认启用）')
     evidence.add_argument('--boundary-budget',type=float,default=600,help='通用边界扫描预算秒，默认 600，0 不限；预算停止仍保存已证明关系')
     evidence.add_argument('--source-timeout',type=float,default=600,help='离线准备旧 RTL 组合表示的工具上限，默认 600 秒')
+    regions=commands.add_parser('prepare-regions',help='从已建档的旧设计和函数证据预计算独立区域证书')
+    regions.add_argument('directory',help='旧综合归档')
+    regions.add_argument('--proof-evidence',required=True,help='已准备的旧设计函数证据库')
+    regions.add_argument('--limit',type=int,default=64,help='按创建顺序尝试的不同前端操作数上限')
+    regions.add_argument('--node-limit',type=int,default=4096)
+    regions.add_argument('--seconds-per-region',type=float,default=60)
     # 定义 run 命令及其基本参数
     execute = commands.add_parser("run", help="仅组合 RTL：默认 synth、来源记录、原版对照和等价检查")
     execute.add_argument("--source", action="append", required=True, help="RTL 源文件，可重复")
@@ -102,6 +108,9 @@ def main(argv=None):
             result = run(args)
         elif args.command == 'prepare-evidence':
             from .prepare_evidence import prepare
+            result = prepare(args)
+        elif args.command == 'prepare-regions':
+            from .precompute_regions import prepare
             result = prepare(args)
         elif args.command == "resume":
             from .capture import resume

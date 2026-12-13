@@ -371,8 +371,10 @@ class ContractContext:
                     result['verification']['status']='verified_old_region'
                     for output in result['outputs']:
                         output['rtl_function_of_this_output_proven']=True
-                        output['functional_correspondence']=('archived_source_original_input_functions'
-                            if proof.get('requires_edit_input_preservation') else 'archived_source_independent_cut_sat')
+                        if proof.get('requires_edit_input_preservation'):
+                            output['functional_correspondence']='archived_source_original_input_functions'
+                        else:
+                            output['functional_correspondence']=proof['rule'].removesuffix('_v1')
                     if proof.get('requires_edit_input_preservation'):
                         result['conditions']['inputs_are_independent_in_function_proof']=False
                         result['conditions']['requires_edit_input_preservation']=True
@@ -503,6 +505,10 @@ class ContractContext:
                 'original_candidate_associations_retained_in_baseline':True}
             if stored_library and library_partition:
                 provenance['functional_partition']['proof_library_sha256']=stored_library.document['sha256']
+            if partition.get('source_proof'):
+                # Original-input certificates identify the proof by method.
+                proof = partition['source_proof']
+                provenance['functional_partition']['source_proof_rule'] = proof.get('rule') or proof['method']
         if self.compact:
             # Indices name the deterministic, manifest-bound replay view, not
             # arbitrary caller files. validate() reconstructs each reference.

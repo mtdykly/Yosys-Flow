@@ -117,7 +117,7 @@ def commands(root, fixture, stock, native, capture=None):
         'full': [stock, '-Q', '-T', '-s', str(root / 'full.ys')],
         'incremental': [python, '-u', '-m', 'incremental', 'auto', '--base-run', str(root / 'base'),
             '--proof-evidence', str(root / 'proofs'), '--new-source', str(fixture / 'new.v'),
-            '--yosys', stock, '--native-yosys', native, '--selection-mode', 'fine',
+            '--yosys', stock, '--selection-mode', 'fine',
             '--no-equivalence-precheck', '--yosys-timeout', '3600', '--whole-equivalence-timeout', '1200',
             '--region-proof-budget', '60', '--region-node-limit', '4096', '--out', str(root / 'incremental')],
     }
@@ -262,13 +262,21 @@ def run(args):
         print('Preview only: no synthesis, proof preparation or output directory created.')
         return
     binding = {'fixture': str(fixture), 'catalog_sha256': digest(catalog), 'cpu': cpu,
-               'stock': stock, 'stock_sha256': digest(stock), 'native': native, 'native_sha256': digest(native),
+               'stock': stock, 'stock_sha256': digest(stock),
                'stream_replay': False, 'new_RTL_supplied_to_old_preparation': False}
+    if args.stage == 'incremental':
+        # Preserve the capture identity even when the native tool is no longer installed.
+        require(saved and 'native' in saved and 'native_sha256' in saved, 'missing archive tool identity')
+        binding.update(native=saved['native'], native_sha256=saved['native_sha256'])
+        binaries = (stock,)
+    else:
+        binding.update(native=native, native_sha256=digest(native))
+        binaries = (stock, native)
     if fp_sqrt:
         binding['case'] = read(catalog)['case']
     if capture_binding:
         binding['resume_capture'] = capture_binding
-    for binary in (stock, native):
+    for binary in binaries:
         require(PIN in subprocess.check_output([binary, '-V'], text=True), 'unexpected Yosys version')
     if root.exists():
         require(args.stage != 'all', 'use a new output directory for a complete first run')

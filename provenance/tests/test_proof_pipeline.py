@@ -125,6 +125,7 @@ class PipelineTests(unittest.TestCase):
         metrics=result['proof_evidence']['metrics']
         self.assertEqual(metrics['initial_region_cache_entries'],0)
         self.assertEqual(metrics['source_representation']['lowering_reused'],1)
+        self.assertGreater(result['proof_timings']['old_source_term_comparison_seconds'],0)
         self.assertGreater(result['proof_timings']['old_source_miter_and_sat_seconds'],0)
         self.assertGreater(result['splice']['reused_cells'],0)
         self.assertAlmostEqual(sum(metrics['phase_seconds'].values()),metrics['region_preparation_seconds'],delta=0.02)
@@ -135,6 +136,32 @@ class PipelineTests(unittest.TestCase):
         self.assertGreater(again['proof_evidence']['metrics']['initial_region_cache_entries'],0)
         self.assertGreater(again['proof_evidence']['metrics']['cache_hits'],0)
         self.assertEqual(again['timings']['required_old_region_proof_seconds'],0)
+
+    def test_precompute_without_new_rtl_then_first_edit_uses_certificate(self):
+        from incremental.__main__ import parser as auto_parser
+        from incremental.automatic import run as automatic
+        from yosys_flow.precompute_regions import prepare
+        from yosys_flow.source_regions import COMPOSED_RULE
+        library=self.root/'precomputed-library'
+        shutil.copytree(str(self.old)+'.proofs',library,ignore=shutil.ignore_patterns('regions*.sqlite3'))
+        with patch('yosys_flow.source_regions.prove_design',side_effect=AssertionError('unexpected old source SAT')):
+            result=prepare(parser().parse_args(['prepare-regions',str(self.old),'--proof-evidence',str(library)]))
+            self.assertGreater(result['written'],0,result)
+            self.assertFalse(result['edit_target_used'] or result['new_rtl_used'])
+            with sqlite3.connect(library/result['certificate_database']) as db:
+                for payload, in db.execute('SELECT payload FROM certificates'):
+                    self.assertEqual(json.loads(payload)['source_proof']['rule'],COMPOSED_RULE)
+            new=self.root/'first-offline-edit.v'
+            new.write_text(self.source.read_text().replace('d|e','d&e'))
+            out=self.root/'first-offline-edit'
+            with patch('yosys_flow.source_regions.make_cut',side_effect=AssertionError('online source cut rebuilt')):
+                edit=automatic(auto_parser().parse_args(['auto','--base-run',str(self.old),
+                    '--proof-evidence',str(library),'--new-source',str(new),'--out',str(out)]))
+        self.assertEqual(edit['status'],'passed',edit.get('failure'))
+        metrics=edit['proof_evidence']['metrics']
+        self.assertGreater(metrics['cache_hits'],0)
+        self.assertEqual(metrics['derived_regions'],0)
+        self.assertTrue(edit['checks']['all_top_outputs_match_new_full_synthesis'])
 
     def test_source_database_tampering_is_rejected(self):
         from yosys_flow.proof_store import Reader

@@ -5,7 +5,7 @@ import math
 import subprocess
 import sys
 
-from yosys_flow.common import ROOT, TraceError
+from yosys_flow.common import TraceError
 from . import replace, automatic, sequential
 from . import netlist_equivalence
 
@@ -74,7 +74,8 @@ def parser(include_experiments=True):
     auto.add_argument('--region-node-limit',type=positive_count,default=4096,
                       help='在线局部选区/证明节点上限，默认 4096；超限明确阻塞')
     auto.add_argument('--new-source',action='append',required=True)
-    auto.add_argument('--native-yosys',default=str(ROOT/'build/native/install/bin/yosys'))
+    # Historical auto commands passed both binaries. Only old-design capture uses native Yosys.
+    auto.add_argument('--native-yosys', help=argparse.SUPPRESS)
     auto.add_argument('--selection-mode',choices=['fine','module'],default='fine',
                       help='module 保留当前记录、契约和拼接，只禁用模块内切片，用于消融实验')
     for command in (auto,execute):

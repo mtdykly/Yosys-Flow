@@ -14,7 +14,7 @@ from experiments import anubis
 from incremental.__main__ import parser
 from incremental.tests.test_replacement import NATIVE
 from yosys_flow.cli import parser as flow_parser
-from yosys_flow.common import TraceError
+from yosys_flow.common import TraceError, digest
 from yosys_flow.contracts import ContractContext, seal
 from yosys_flow.extract import extract
 from yosys_flow.runner import run as baseline_run
@@ -43,6 +43,78 @@ end
         self.assertEqual(automatic.expanded(['chip%24top'],'chip$top'),['chip%24top'])
 
 
+@unittest.skipUnless(shutil.which('yosys'), 'stock Yosys not installed')
+class StockFrontendTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.work = self.root/'work'
+        self.work.mkdir()
+        self.source = self.root/'new top.v'
+        self.config = dict(top='top', parameters=[], defines=[], include_dirs=[])
+
+    def prepare(self):
+        context = SimpleNamespace(manifest={'configuration': self.config})
+        args = SimpleNamespace(yosys='yosys', new_source=[self.source])
+        return automatic.prepare(context, args, self.work)
+
+    def test_stock_frontend_freezes_active_includes_and_inherits_configuration(self):
+        includes = self.root/'headers'
+        includes.mkdir()
+        header = includes/'logic file.vh'
+        header.write_text('assign y = a ^ b;\n')
+        self.config.update(defines=['ACTIVE'], include_dirs=[str(includes)], parameters=['N=3'])
+        self.source.write_text('''module top #(parameter N=1)(input [N-1:0] a,b, output [N-1:0] y);
+// initial, posedge, generate and function in comments are harmless.
+`ifdef ACTIVE
+`include "logic file.vh"
+`else
+initial begin end
+`endif
+endmodule
+''')
+        modules, coarse, files = self.prepare()
+        self.assertEqual(modules['top'].ports()['y']['width'], 3)
+        self.assertEqual(len(coarse['top']['ports']['y']['bits']), 3)
+        self.assertEqual(files, {str(p): digest(p) for p in (self.source, header)})
+        self.assertFalse((self.work/'new-frontend.jsonl').exists())
+        self.assertNotIn('flow_', (self.work/'new-frontend.ys').read_text())
+        self.assertNotIn('AST_MODULE', (self.work/'new-frontend.log').read_text())
+
+    def test_source_checks_see_constructs_that_elaboration_could_remove(self):
+        for body, reason in [
+            ('initial begin end', 'initialization'),
+            ('always @(posedge a) begin end', 'clocked'),
+            ('(* init=0 *) wire unused = a;', 'initialization'),
+            ('generate if (0) begin wire unused; end endgenerate', 'AST_GENIF'),
+            ('reg [1:0] m [0:2];', 'AST_MEMORY'),
+            ('function f; input x; f=x; endfunction', 'AST_FUNCTION'),
+        ]:
+            with self.subTest(body=body):
+                self.source.write_text('module top(input a,output y); '+body+' assign y=a; endmodule\n')
+                with self.assertRaisesRegex(TraceError, reason):
+                    self.prepare()
+                self.assertFalse((self.work/'new.coarse.json').exists())
+
+    def test_syntax_error_preserves_yosys_diagnostic(self):
+        self.source.write_text('module top(input a); assign ; endmodule\n')
+        with self.assertRaisesRegex(TraceError, 'new-frontend failed'):
+            self.prepare()
+        self.assertIn('syntax error', (self.work/'new-frontend.log').read_text())
+
+    def test_inout_and_opaque_modules_are_rejected_before_planning(self):
+        for text, reason in [
+            ('module top(inout a, output y); assign y = a; endmodule', 'inout'),
+            ('(* blackbox *) module child(input a, output y); endmodule\n'
+             'module top(input a, output y); child u(a,y); endmodule', 'opaque'),
+        ]:
+            with self.subTest(reason=reason):
+                self.source.write_text(text+'\n')
+                with self.assertRaisesRegex(TraceError, reason):
+                    self.prepare()
+
+
 @unittest.skipUnless(NATIVE.is_file(),'native Yosys not built; run make native')
 class AutomaticTests(unittest.TestCase):
     @classmethod
@@ -64,7 +136,7 @@ class AutomaticTests(unittest.TestCase):
     def execute(self,case,name,source=None,base=None,selection_mode=None):
         fixture,original=self.cases[case];out=self.root/name
         args=parser().parse_args(['auto','--base-run',str(base or original),
-            '--new-source',str(source or fixture/'new.v'),'--out',str(out),'--native-yosys',str(NATIVE),
+            '--new-source',str(source or fixture/'new.v'),'--out',str(out),'--native-yosys',str(self.root/'missing-native'),
             '--no-equivalence-precheck'])
         if selection_mode is not None:args.selection_mode=selection_mode
         result=automatic.run(args)
@@ -271,8 +343,8 @@ class AutomaticTests(unittest.TestCase):
     def test_context_handoff_keeps_fresh_final_audit_after_local_synthesis(self):
         _,base=self.cases['bypass_noc1'];target=self.root/'handoff-late-tampered'
         shutil.copytree(base,target);original=replace.run_yosys
-        def corrupt_after_synthesis(binary,work,name,script):
-            elapsed=original(binary,work,name,script)
+        def corrupt_after_synthesis(binary,work,name,script,**options):
+            elapsed=original(binary,work,name,script,**options)
             if name=='local-synth':
                 with (target/'after.json').open('a') as file:file.write(' ')
             return elapsed

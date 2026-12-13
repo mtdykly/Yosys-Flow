@@ -1,7 +1,6 @@
 """Authenticated, indexed old-RTL lowering for local all-output proofs.
 
-This caches a representation, not an equivalence verdict. The existing source
-cut construction and definedness SAT still decide every previously unseen cut.
+Local structural composition or definedness SAT uses this representation.
 """
 from collections import defaultdict
 from collections.abc import Mapping
@@ -106,6 +105,7 @@ class StoredSource:
         path=self.directory/name
         require(path.resolve().is_relative_to(self.directory.resolve()) and digest(path)==document['sha256'],
                 'source representation hash mismatch')
+        self.document=document
         self.db=sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True);self.db.execute('PRAGMA query_only=ON')
         self.cells=Lookup(self,'cells','name','payload');self.drivers=Lookup(self,'drivers','bit','cell')
         self.primary={r[0] for r in self.db.execute('SELECT bit FROM inputs')}

@@ -92,7 +92,7 @@ def execute(job, directory):
         else:
             from incremental.automatic import run
             result = run(SimpleNamespace(base_run=job['base_run'], new_source=[job['source']],
-                out=str(directory/'auto'), yosys=job['yosys'], native_yosys=job['native_yosys'],
+                out=str(directory/'auto'), yosys=job['yosys'],
                 selection_mode=job['selection_mode'], no_equivalence_precheck=not job['precheck'],
                 equivalence_timeout=job['equivalence_timeout'], equivalence_budget=job['equivalence_budget']))
             result['auto_report'] = str(directory/'auto/report.json')

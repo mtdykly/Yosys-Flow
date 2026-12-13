@@ -200,7 +200,7 @@ def experiment(name, mode, fixture, directory, args):
         if getattr(args,'automatic',False):
             stage='automatic_derivation'
             result=automatic.run(SimpleNamespace(base_run=str(base),new_source=[str(fixture/'new.v')],
-                out=str(directory/'automatic'),yosys=args.yosys,native_yosys=args.native_yosys,
+                out=str(directory/'automatic'),yosys=args.yosys,
                 no_equivalence_precheck=getattr(args,'no_equivalence_precheck',False),
                 equivalence_timeout=getattr(args,'equivalence_timeout',5.0),
                 equivalence_budget=getattr(args,'equivalence_budget',15.0)))

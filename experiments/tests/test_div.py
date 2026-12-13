@@ -45,6 +45,7 @@ class DivProtocolTests(unittest.TestCase):
         self.assertEqual(args.whole_equivalence_timeout, 1200)
         self.assertNotIn('/tmp/job/full', ' '.join(plan['incremental']))
         self.assertNotIn('--input-wire', plan['incremental'])
+        self.assertNotIn('--native-yosys', plan['incremental'])
 
     def test_first_run_rejects_partial_preparation_and_both_cache_formats(self):
         with tempfile.TemporaryDirectory() as temporary:

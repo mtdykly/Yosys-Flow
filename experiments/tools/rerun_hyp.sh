@@ -22,10 +22,11 @@ hyp_pairs="${HYP_PAIRS:-$PWD/runs/hyp-rerun-20261115-060717/replay-inputs/partit
 hyp_base="${HYP_BASE_RUN:-$PWD/runs/hyp-rerun-20261115-060717/base-functional}"
 [[ "$hyp_suite" = /* ]] || hyp_suite="$PWD/$hyp_suite"
 [[ ! -e "$hyp_suite" ]] || { echo "Output already exists: $hyp_suite" >&2; exit 2; }
-for file in "$hyp_stock" "$hyp_native" "$hyp_old" "$hyp_new"; do
+for file in "$hyp_stock" "$hyp_old" "$hyp_new"; do
   [[ -f "$file" ]] || { echo "Missing prerequisite: $file" >&2; exit 2; }
 done
 if (( fresh )); then
+  [[ -f "$hyp_native" ]] || { echo "Missing prerequisite: $hyp_native" >&2; exit 2; }
   [[ -f "$hyp_pairs" ]] || { echo "Missing candidate pairs to re-prove: $hyp_pairs" >&2; exit 2; }
   hyp_base="$hyp_suite/base-functional"
 else
@@ -93,7 +94,7 @@ run_stage full-new 3600 "$hyp_stock" -Q -T -s "$hyp_suite/full-new.ys"
 # above starts from complete RTL and is the comparable full-synthesis timing.
 run_stage incremental 7200 python3 -u -m incremental auto \
   --base-run "$hyp_base" --new-source "$hyp_new" \
-  --yosys "$hyp_stock" --native-yosys "$hyp_native" \
+  --yosys "$hyp_stock" \
   --selection-mode fine --no-equivalence-precheck \
   --yosys-timeout 3600 --whole-equivalence-timeout 1200 --out "$hyp_suite/incremental"
 

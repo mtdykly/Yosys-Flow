@@ -9,6 +9,19 @@
 
 两个库位于旧归档之外，不复制原始 JSONL、最终网表和整个来源索引。原归档保持不变。函数库的描述符绑定实现指纹、旧 manifest 摘要、数据库摘要和本机认证密钥；密钥不归档。换基准、改数据库、损坏区域条目或改变证明实现会拒绝使用，不能只重算普通摘要来获得认证。
 
+## 在第一次修改前生成独立区域证书
+
+完成当前版本的 `prepare-evidence` 后，可以只提供旧归档及其函数库，按创建顺序枚举单模块组合设计的前端操作。下面的命令最多尝试 64 个不同操作。提高 `--limit` 可扩大覆盖；重跑会核验并复用已写入的证书。
+
+```bash
+python3 -m yosys_flow prepare-regions runs/old-run \
+  --proof-evidence runs/old-run.proofs --limit 64
+```
+
+对每个操作，先按既有规则确认 ABC 区域的独立边界、实际门和所有对外输出，再从已认证的旧 RTL 降低表示和最终门重建两份局部函数。两边的同一边界输入共用一个独立布尔变量，绑定极性保留，额外源输入也独立取值。每个输出及其源码锚点都得到相同的布尔表达式时，写入 `regions-<摘要>.sqlite3`，证书中的 `source_proof.rule` 为 `archived_source_independent_cut_term_identity_v1`。这一条旧 RTL 证明无需调用 Yosys SAT。已有的 ABC 边界检查仍按其自身规则执行。
+
+`precomputed-regions.json` 给出尝试数、写入数、命中数、未覆盖原因及是否达到枚举上限。表达式不同、遇到无法建模的值、边界缺失或预算用尽，都不发布这次未证实的推导。在线首次修改能命中先前的证书；未覆盖的区域仍可在线组合，必要时走原有局部 SAT 或扩区路径。验证新版的输入绑定和增量网表仍照常进行。
+
 ## 相关输入下的门组（2026-11-27）
 
 默认仍先构造独立输入的边界。若这条路径超过局部节点预算，且原始输入域的证据完整，可以使用 `all_external_outputs_original_input_domain_v1` 门组。它解决的是：函数对应点已经存在，但切割前沿之间有相关性，不能把所有中间信号任意、独立赋值。
@@ -167,7 +180,7 @@ python3 provenance/tools/refine_partitions.py runs/old-run \
 | `proof_evidence.metrics.region_preparation_seconds` | 请求区域的查库、闭合、绑定、必要证明及条目保存 | 计入，已包含在选区时间中 |
 | `proof_timings.boundary_function_proof_seconds` | 本次 ABC 局部独立边界上的 BDD/SAT 函数检查 | 必要证明，计入在线时间 |
 | `proof_timings.old_source_cut_proof_seconds` | 旧 RTL 局部语义准备和独立全输出证明 | 必要证明，计入在线时间；不是纯 SAT 求解器时间 |
-| `proof_timings.old_source_representation_seconds` / `old_source_cut_assembly_seconds` / `old_source_miter_and_sat_seconds` | 旧源表示获取、局部电路构造、miter 与 SAT 工具执行 | 上一行的子项，不重复相加 |
+| `proof_timings.old_source_representation_seconds` / `old_source_cut_assembly_seconds` / `old_source_term_comparison_seconds` / `old_source_miter_and_sat_seconds` | 旧源表示获取、局部电路构造、直接比较布尔表达式、必要时运行 miter 与 SAT | 上一行的子项，不重复相加 |
 | `proof_evidence.metrics.phase_seconds` | 查缓存、来源到 ABC、局部边界、最终绑定、旧源证明和保存 | 区域准备内部互不重叠的阶段；与其他证明子项有包含关系 |
 | `proof_timings.old_source_certificate_lookup_seconds` | 完整旧源区域证据命中后的绑定检查 | 计入在线时间，未重新求解 |
 | `timings.required_old_region_proof_seconds` | 上述边界函数证明与旧源区域证明的合计 | 在线选区的子项，不能再次加到总时间 |

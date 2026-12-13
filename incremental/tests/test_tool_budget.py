@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from incremental import automatic, replace
+from incremental import automatic, frontend, replace
 from incremental.__main__ import parser
 
 
@@ -52,6 +52,16 @@ class ToolBudgetTests(unittest.TestCase):
                 with self.assertRaises(subprocess.TimeoutExpired):
                     replace.run_yosys(sys.executable, out, 'proof', 'check -assert')
             self.assertIn('partial proof output', (out / 'proof.log').read_text())
+
+    def test_streamed_ast_timeout_preserves_tool_error_and_partial_log(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            log = work/'probe.log'
+            command = [sys.executable, '-u', '-c',
+                       'import time; print("Dumping AST before simplification:"); time.sleep(5)']
+            with replace.yosys_timeout(0.25), self.assertRaises(subprocess.TimeoutExpired):
+                replace._stream_yosys(command, work, log, frontend.check_ast_log)
+            self.assertTrue(log.is_file())
 
     def test_tool_paths_resolved_before_entering_job_directory(self):
         with tempfile.TemporaryDirectory() as tmp:

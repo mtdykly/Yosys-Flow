@@ -7,7 +7,7 @@ python3 -m incremental auto \
   --out runs/automatic-edit
 ```
 
-输入是旧综合运行目录和完整新版 RTL；多个源文件重复 `--new-source`。不需要提供修改行号、实例、局部代码、契约或绑定。`--out` 必须是新目录。工具链路径可通过 `--yosys`、`--native-yosys` 指定。
+输入是旧综合运行目录和完整新版 RTL。多个源文件重复 `--new-source`，`--out` 指向新目录。工具自动推导修改位置、局部代码和端口绑定。旧设计建档时使用插桩版，在线 `auto` 使用 `--yosys` 指定的普通版 Yosys。旧命令中的 `--native-yosys` 仍可传入，在线阶段忽略该参数。
 
 可提前运行 `python3 -m yosys_flow prepare-evidence runs/old-run`，只根据旧设计准备函数证据。`auto` 自动发现 `runs/old-run.proofs`，其他位置用 `--proof-evidence` 指定。查询和组合已证关系避免重复全局函数归并；新区域仍做独立边界和旧源功能检查，成功后保存供后续复用。`proof_timings` 单列必要证明，仍包含在生成时间内；不等同于生成后的 `post_generation_validation_seconds`。详见[持久证据与计时口径](../provenance/docs/proof-evidence.md)。
 
@@ -109,7 +109,7 @@ python3 -m incremental auto --base-run runs/old-run --new-source new.v \
 ## 推导过程
 
 1. **读取旧表示与索引。** 核对归档和索引身份，加载首次建档保存的来源状态；缺少兼容索引时重放旧记录。读取保存的 `proc` 前 `frontend.il`，不重新读入或综合旧源码。
-2. **展开完整新版。** 用原生前端及 `hierarchy` 展开新版，保留完整过程体、端口、参数和实例关系。另运行 `proc; check` 检查组合逻辑范围、计算端口依赖；这里没有运行 `synth`、`techmap` 或 ABC。保存全部源文件/include 的哈希。
+2. **展开完整新版。** 普通版 Yosys 执行 `read_verilog -sv -defer` 和 `hierarchy`，写出 `proc` 前的 `new.frontend.il`。程序流式检查 `-dump_ast1` 输出，识别可能在展开时消失的时序和未支持语法，只保存诊断日志。用 `-E` 收集实际读取的源文件和 include 依赖并计算哈希。随后读回 RTLIL，执行 `proc; check -assert`，从 `new.coarse.json` 检查组合逻辑范围并提取局部电路。
 3. **等价预检查与修改种子。** 先按实际实例路径比较模块本体，执行上述有预算的叶模块等价检查。对剩余单模块或叶模块，继续比较 `proc` 前具名赋值目标各位的定义：追踪前端临时表达式、过程动作顺序、包围条件以及先前 `case` 分支的优先级。源坐标、生成名称变化本身不算修改。其他具名信号是此层比较的叶子，因此仅修改 `t=a&b` 不会把未改写的 `y=t^c` 也列为源码修改种子。
 4. **确定旧区域并生成轻量计划。** 用旧表达式的源码范围或过程动作的赋值身份查询旧来源。单模块直接表达式若能由归档前端 cell 名称和 AST 创建边唯一绑定，则用 `source_operation` 从该操作对象沿真实转换边选择后代，避免把父表达式包含的未变操作数也当作修改起点；来源集合本身不删除。无法唯一绑定、过程动作或层次投影继续使用 `source_cells`。随后补齐已记录共同门组，保留所有实际门的外部输出和消费者；不把内部常量填充等源码观察连接作为门替换的额外输出。每个修改种子必须有门关联，否则进入模块后备方案。操作数复用仍须满足新旧完整定义和实际边界绑定检查；仍要求 `verified_old_region`，不提升候选来源精度。
 5. **提取新版完整局部功能。** 将旧区域的实际输出信号对应到新前端中的具名功能锚点，再从新版 `proc` 后粗粒度表示向输入遍历，只复制必要单元。Yosys 已保留 `if/case`、默认赋值和覆盖优先级；不会按文本剪一行，也不会因同一 `always` 含另一个独立目标就复制整个过程。粗粒度向量单元整颗复制，可能保守多选部分位。
@@ -149,7 +149,8 @@ python3 -m incremental auto --base-run runs/old-run --new-source new.v \
 | `patch.il` / `patch.v` | 只包含局部功能及包装；Verilog 是便于检查的转换结果 |
 | `bindings.json` | 全部边界输入输出的自动连接 |
 | `patch-specification.json` | 策略、实际端点证据、具名锚点的完整定义指纹、新增输入、复制的局部单元及数量；模块后备另列未使用输入 |
-| `work/new.frontend.il` / `new.coarse.json` | 完整新版展开结果及组合检查表示 |
+| `work/new-frontend.d` | 普通版 Yosys 写出的实际输入依赖，用于冻结源文件和 include 清单 |
+| `work/new.frontend.il` / `work/new.coarse.json` | 完整新版展开结果及组合检查表示 |
 | `work/statement-slice.json` / `.il` | 从新版粗粒度表示提取的局部功能，只在语句切片成功时生成 |
 | `replacement/` | 局部综合、拼接、独立边界检查、完整新版参考及全部验证脚本/日志 |
 | `incremental.v` / `incremental.json` | 全部检查通过后才交付的网表 |

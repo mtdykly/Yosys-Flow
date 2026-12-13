@@ -513,17 +513,17 @@ static std::string merged_precision(const std::string &a, const std::string &b) 
         {"cell_group_candidate", 2}, {"process_signal_candidate", 3}, {"abc_region_candidate", 4}, {"process_pending", 5}};
     return rank.at(a) >= rank.at(b) ? a : b;
 }
-void merge(RTLIL::Cell *keep, RTLIL::Cell *remove) {
-    if (!tracks(keep->module)) return;
-    if (!cells.count(keep) || !cells.count(remove)) { gap("untracked_merge_input"); return; }
-    auto &k = cells.at(keep); auto &r = cells.at(remove);
-    auto old = ref(k);
-    k.origins.insert(r.origins.begin(), r.origins.end());
-    k.precision = merged_precision(k.precision, r.precision);
-    ++k.version;
-    emit({{"record_type", "merge"}, {"inputs", J::array{old, ref(r)}}, {"output", ref(k)},
-          {"origins", ids(k.origins)}, {"precision", k.precision}});
-}
+    void merge(RTLIL::Cell *keep, RTLIL::Cell *remove) {
+        if (!tracks(keep->module)) return;
+        if (!cells.count(keep) || !cells.count(remove)) { gap("untracked_merge_input"); return; }
+        auto &k = cells.at(keep); auto &r = cells.at(remove);
+        auto old = ref(k);
+        k.origins.insert(r.origins.begin(), r.origins.end());
+        k.precision = merged_precision(k.precision, r.precision);
+        ++k.version;
+        emit({{"record_type", "merge"}, {"inputs", J::array{old, ref(r)}}, {"output", ref(k)},
+            {"origins", ids(k.origins)}, {"precision", k.precision}});
+    }
 void contribute(RTLIL::Cell *target, RTLIL::Cell *donor, const std::string &op) {
     if (target == donor || !cells.count(target) || !cells.count(donor) || !tracks(target->module)) return;
     observe(target, "before_contribution"); observe(donor, "before_contribution");

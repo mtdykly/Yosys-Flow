@@ -101,7 +101,6 @@ hyp_trial() {
   python3 -u -m incremental auto \
     --base-run "$hyp_base" --proof-evidence "$hyp_evidence" \
     --new-source "$hyp_new" \
-    --native-yosys "$PWD/build/native/install/bin/yosys" \
     --yosys /opt/oss-cad-suite/bin/yosys \
     --yosys-timeout 3600 --whole-equivalence-timeout 1200 \
     --region-proof-budget 60 --region-node-limit 4096 \

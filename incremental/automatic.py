@@ -13,13 +13,12 @@ import tempfile
 import traceback
 from types import SimpleNamespace
 from urllib.parse import quote
-import uuid
 
-from yosys_flow.common import PIN, digest, require, require_combinational, token, unescape, write_json
+from yosys_flow.common import PIN, TraceError, digest, require, token, unescape, write_json
 from yosys_flow.contracts import ContractContext
 from yosys_flow.online_evidence import Budget, EvidenceBlocked
 from yosys_flow.traversal import evaluate_stack
-from . import rtlil, replace, equivalence
+from . import rtlil, replace, equivalence, frontend
 from .failures import classify
 
 
@@ -34,9 +33,10 @@ def needed(condition,code,detail):
 def prepare(context, args, work):
     """Elaborate and check scope, without synth/techmap/ABC on the new design."""
     config=context.manifest['configuration'];top=config['top']
-    native=shutil.which(args.native_yosys);stock=shutil.which(args.yosys)
-    require(native and stock,'automatic mode requires the pinned stock and native Yosys')
-    require(all(PIN in subprocess.check_output([tool,'-V'],text=True) for tool in (native,stock)), 'automatic mode requires pinned Yosys')
+    stock = shutil.which(args.yosys)
+    require(stock, 'stock Yosys is missing: '+str(args.yosys))
+    version = subprocess.check_output([stock, '-V'], text=True)
+    require(PIN in version and '-provenance' not in version, 'automatic mode requires pinned stock Yosys')
     sources=[Path(s).resolve(strict=True) for s in args.new_source]
     options=['-D'+s for s in config['defines']]+['-I'+s for s in config['include_dirs']]
     parameters=[]
@@ -45,21 +45,21 @@ def prepare(context, args, work):
     # Options were validated when the recorded run was created. Recheck that
     # none can become an extra Yosys command in this invocation.
     for value in [*options,*parameters]: token(value)
-    frontend='read_verilog -sv -defer '+' '.join([*options,*map(token,sources)])
-    frontend+='\nhierarchy -check -top '+top+' '+' '.join(parameters)
+    script = '\n'.join([
+        'read_verilog -sv -defer -dump_ast1 -no_dump_ptr '+' '.join([*options, *map(token, sources)]),
+        ' '.join(['hierarchy -check -top', top, *parameters]),
+        'write_rtlil new.frontend.il',
+    ])
     started_ns=time.time_ns()
-    replace.run_yosys(native,work,'new-frontend',
-        'flow_start new-frontend.jsonl '+uuid.uuid4().hex+'\n'+frontend+
-        '\nflow_hierarchy\nwrite_rtlil new.frontend.il\nflow_stop')
-    rows=[json.loads(s) for s in (work/'new-frontend.jsonl').read_text().splitlines()]
-    files=set(sources)|{(Path(p) if Path(p).is_absolute() else work/p).resolve() for p in rows[-1]['input_files']}
-    files.discard((work/'new-frontend.ys').resolve())
+    replace.run_yosys(stock, work, 'new-frontend', script,
+                      extra_args=('-E', 'new-frontend.d'), stream_log=frontend.check_ast_log)
+    files = frontend.input_files(work, sources)
     require(all(p.stat().st_mtime_ns<=started_ns for p in files),'new input changed during frontend elaboration')
     inputs={str(p):digest(p) for p in sorted(files)}
     replace.run_yosys(stock,work,'new-combinational-check',
         'read_rtlil new.frontend.il\nproc\ncheck -assert\nwrite_json new.coarse.json')
     coarse=json.loads((work/'new.coarse.json').read_text())['modules']
-    for module in coarse.values():require_combinational(module,coarse)
+    frontend.check_modules(coarse)
     return rtlil.parse((work/'new.frontend.il').read_text()),coarse,inputs
 
 
@@ -498,7 +498,8 @@ def _run(args):
             'includes edit-specific conditional input preservation; never subtract it from reported online time')
         report['timing_scope']['proof_timings']=(
             'old source certificate lookup is authenticated reuse; boundary/source proofs are required region evidence; '
-            'old_source_representation_seconds, old_source_cut_assembly_seconds and old_source_miter_and_sat_seconds '
+            'old_source_representation_seconds, old_source_cut_assembly_seconds, old_source_term_comparison_seconds '
+            'and old_source_miter_and_sat_seconds '
             'are contained in old_source_cut_proof_seconds, not additional costs; '
             'post_generation_validation_seconds remains the separate correctness audit; equivalence precheck is separately reported')
     report['timings']['total_seconds']=time.perf_counter()-started

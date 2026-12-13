@@ -79,6 +79,25 @@ class SourceRegionTests(unittest.TestCase):
         result=self.prove()
         self.assertEqual(result['status'],'not_proven')
 
+    def test_nonidentical_terms_defer_to_sat_only_in_online_mode(self):
+        source=(self.cells,self.aliases,{2,3})
+        self.context.proof_evidence=SimpleNamespace(source=source)
+        actual=self.document['region']['recorded_cell_functions']
+        for name,bit,new in [('na',2,6),('nb',3,7)]:
+            actual[name]={'type':'$_NOT_','parameters':{},'port_directions':{'A':'input','Y':'output'},
+                          'connections':{'A':[bit],'Y':[new]}}
+        # ~(~a | ~b) and a & b are equal but their structural terms differ.
+        actual['a'].update(type='$_NOR_',connections={'A':[6],'B':[7],'Y':[4]})
+        with patch.object(source_regions,'archived',return_value=source), \
+             patch.object(source_regions.Endpoints,'bit',side_effect=lambda p,w,o:self.aliases.get((p,w,o))), \
+             patch.object(source_regions,'prove_design',wraps=source_regions.prove_design) as solver:
+            offline=source_regions.prove(self.context,self.document,composition_only=True)
+            self.assertEqual(offline['status'],'not_proven')
+            solver.assert_not_called()
+            online=source_regions.prove(self.context,self.document)
+            self.assertEqual(online['status'],'verified',online)
+            solver.assert_called_once()
+
     def test_inverted_input_anchor_is_applied_and_wrong_phase_is_rejected(self):
         self.context._functional_partitions=[{'final_cell_refs':[], 'anchors':[
             {'instance':'top','wire':'a','offset':0,'final_bit':6,'inverted':True}]}]
@@ -149,6 +168,31 @@ end
 
 
 class StructuralCutTests(unittest.TestCase):
+    def test_term_composition_checks_all_outputs_polarity_and_definedness(self):
+        ports={n:{'direction':'input' if i<4 else 'output','bits':[i]}
+               for i,n in enumerate(('a','b','alarm','side'),2)}
+        gold={'ports':ports,'cells':{'a':gate('$_AND_',4),'s':gate('$_XOR_',5)}}
+        actual=deepcopy(gold)
+        design={'modules':{'gold':gold,'gate':actual}}
+        actual['cells']['a']['connections'].update(A=[3],B=[2])
+        self.assertTrue(source_regions.identical_cut_terms(design))
+        actual['cells']['s']['type']='$_XNOR_'
+        self.assertFalse(source_regions.identical_cut_terms(design))
+        actual['cells']['s']['type']='$_XOR_'
+        for module in (gold,actual):
+            module['cells']['s']['connections']['B']=['x']
+        self.assertFalse(source_regions.identical_cut_terms(design))
+
+    def test_composition_keeps_cut_inputs_independent(self):
+        # Even if two cut signals always coincide on the original primary inputs,
+        # an independent cut may not substitute one for the other.
+        ports={n:{'direction':'output' if n=='y' else 'input','bits':[i]}
+               for i,n in enumerate(('a','b','y'),2)}
+        gold={'ports':ports,'cells':{'y':gate('$_AND_',4)}}
+        actual=deepcopy(gold)
+        actual['cells']['y']['connections']['B']=[2]
+        self.assertFalse(source_regions.identical_cut_terms({'modules':{'gold':gold,'gate':actual}}))
+
     def test_large_structural_certificate_rejects_changed_side_output(self):
         cells={str(i):gate('$_AND_',i+4) for i in range(300)}
         boundary=[{'port':'a','direction':'input','original_bit':2},

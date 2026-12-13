@@ -2,7 +2,7 @@
 
 The reference is reconstructed only from manifest-bound frontend.il.  A
 candidate gate region is acceptable only when every cut output has an actual
-recorded source anchor and SAT proves equality and definedness at independent
+recorded source anchor and equality and definedness are proved at independent
 cut inputs.  No new RTL or full-new synthesis is used by this certificate.
 """
 from collections import defaultdict
@@ -248,7 +248,36 @@ def prove_design(binary, directory, design):
             'source cut SAT did not prove equality and definedness')
 
 
-def prove(context, document):
+COMPOSED_RULE = 'archived_source_independent_cut_term_identity_v1'
+
+
+def identical_cut_terms(design):
+    """A positive proof over independent port bits, including every output alias."""
+    gold,gate=(design['modules'][key] for key in ('gold','gate'))
+    ports=gold['ports']
+    if set(ports)!=set(gate['ports']):return False
+    manager=LogicDAG()
+    inputs=sorted(p for p,row in ports.items() if row['direction']=='input')
+    outputs=sorted(p for p,row in ports.items() if row['direction']=='output')
+    if not outputs or len(inputs)+len(outputs)!=len(ports):return False
+    variables=manager.variables(len(inputs))
+    results=[]
+    for module in (gold,gate):
+        if any(row['direction']!=ports[p]['direction'] or len(row['bits'])!=1
+               for p,row in module['ports'].items()):return False
+        bits=[module['ports'][p]['bits'][0] for p in inputs]
+        if not all(isinstance(b,int) for b in bits) or len(set(bits))!=len(bits):return False
+        try:
+            circuit=Circuit(module['cells'],dict(zip(bits,variables)),manager)
+            if circuit.drivers.keys() & set(bits):return False
+            results.append([circuit.value(module['ports'][p]['bits'][0]) for p in outputs])
+        except (UnsupportedFunction,KeyError,TraceError):
+            # Includes X/Z, unsupported cells, cycles, and unbound inputs.
+            return False
+    return results[0]==results[1]
+
+
+def prove(context, document, *, composition_only=False):
     from .contracts import fingerprint
     from .partition_store import region_certificate
     certificate=region_certificate(context,{c['ref'] for c in document['region'].get('cells',[])})
@@ -274,17 +303,32 @@ def prove(context, document):
             values=context.__dict__.setdefault('proof_timings',{})
             values[name]=values.get(name,0.0)+time.perf_counter()-started
     try:
-        version=subprocess.check_output([binary,'-V'],text=True,timeout=10).strip()
-        require(PIN in version,'source proof requires pinned Yosys')
-        result['tool_sha256']=digest(binary)
+        stored=getattr(getattr(context,'proof_evidence',None),'source',None)
+        if composition_only:require(stored is not None,'archived source representation unavailable')
+        if stored is None:
+            version=subprocess.check_output([binary,'-V'],text=True,timeout=10).strip()
+            require(PIN in version,'source proof requires pinned Yosys')
         with tempfile.TemporaryDirectory(prefix='source-cut-') as tmp:
             directory=Path(tmp)
             with timing('old_source_representation_seconds'):
                 source=archived(context,directory,binary)
             with timing('old_source_cut_assembly_seconds'):
                 design,anchors=make_cut(context,document,source)
-            with timing('old_source_miter_and_sat_seconds'):
-                prove_design(binary,directory,design)
+            composed=False
+            if stored is not None and source is stored:
+                with timing('old_source_term_comparison_seconds'):
+                    composed=identical_cut_terms(design)
+            if composed:
+                result.update(rule=COMPOSED_RULE,source_representation_sha256=stored.document['sha256'],
+                              tool_sha256=stored.document['tool'])
+                del result['command_timeout_seconds'],result['solver_timeout_seconds']
+            else:
+                require(not composition_only,'independent output term identity not established')
+                result['tool_sha256']=digest(binary)
+                require(result['tool_sha256']==context.manifest['tool'].get('stock_sha256',result['tool_sha256']),
+                        'source proof tool changed')
+                with timing('old_source_miter_and_sat_seconds'):
+                    prove_design(binary,directory,design)
             result.update(status='verified',all_outputs=True,anchors=anchors,
                           cut_sha256=fingerprint(design),output_count=sum(p['direction']=='output'
                               for p in design['modules']['gold']['ports'].values()))

@@ -24,7 +24,7 @@ def attach(context, directory=None):
         context.proof_evidence = Reader(context, path)
 
 
-def prove_source(context, document):
+def prove_source(context, document, *, composition_only=False):
     from .source_regions import prove
     from .partition_store import region_certificate
     from .conditioned_regions import RULE, certificate
@@ -42,7 +42,8 @@ def prove_source(context, document):
     proof = None
     try:
         from .online_evidence import scope
-        with scope(context,'old_rtl_to_independent_region',document):proof = prove(context, document)
+        with scope(context,'old_rtl_to_independent_region',document):
+            proof = prove(context, document, composition_only=composition_only)
         return proof
     finally:
         key = ('old_source_certificate_lookup_seconds' if proof and proof.get('reused_from_authenticated_partition')
@@ -106,7 +107,7 @@ def install(context, row):
     context._operation_descendants.clear()
 
 
-def derive(context, roots):
+def derive(context, roots, *, composition_only=False):
     """No full graph normalization, BLIF parse, or raw witness replay here."""
     store = getattr(context, 'proof_evidence', None)
     if store is None or not roots: return None
@@ -157,7 +158,7 @@ def derive(context, roots):
             limit=getattr(getattr(context,'evidence_budget',None),'node_limit',4096)
             try:proof = engine.region(sorted(seeds),limit=limit)
             except ProofBudgetExceeded as exc:
-                if store.source_bridge is None:raise
+                if composition_only or store.source_bridge is None:raise
                 from .conditioned_regions import region as conditioned_region
                 context.notify('compose_conditioned_region',invocation=inv,independent_cut_reason=str(exc))
                 proof=conditioned_region(engine,sorted(seeds),limit=limit)
@@ -182,7 +183,7 @@ def derive(context, roots):
                     'connections': [], 'recorded_cell_functions': {n: context.module['cells'][n] for n in names}}}
         context.notify('prove_missing_old_source_cut', gates=len(names), ports=len(boundary))
         enter('old_rtl_to_independent_region')
-        source_proof = prove_source(context, document)
+        source_proof = prove_source(context, document, composition_only=composition_only)
         require(source_proof['status'] == 'verified' and source_proof['all_outputs'],
                 'stored functions do not certify the old source cut: '+source_proof.get('reason', 'unknown'))
         row.update(source_proof=source_proof, source_cut_sha256=cut_signature(document), boundary=boundary)
